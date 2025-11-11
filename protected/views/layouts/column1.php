@@ -41,10 +41,10 @@
                                 </li>
                             <?php //endif; ?>
                                  
-                            <?php $isAuthorized = Yii::app()->user->checkAccess('saleEstimationFrontCreate') || 
+                            <?php /*$isAuthorized = Yii::app()->user->checkAccess('saleEstimationFrontCreate') || 
                                     Yii::app()->user->checkAccess('saleEstimationFrontEdit')
                             ; ?>
-                            <?php if ($isAuthorized): ?>
+                            <?php if ($isAuthorized):*/ ?>
                                 <?php $isActive = Yii::app()->controller->id === 'saleEstimation' && (
                                         Yii::app()->controller->action->id === 'create'
                                 ); ?>
@@ -55,12 +55,12 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php endif; ?>
+                            <?php //endif; ?>
                                 
-                            <?php $isAuthorized = Yii::app()->user->checkAccess('saleEstimationFrontCreate') || 
+                            <?php /*$isAuthorized = Yii::app()->user->checkAccess('saleEstimationFrontCreate') || 
                                     Yii::app()->user->checkAccess('saleEstimationFrontEdit')
                             ; ?>
-                            <?php if ($isAuthorized): ?>
+                            <?php if ($isAuthorized):*/ ?>
                                 <?php $isActive = Yii::app()->controller->id === 'saleEstimation' && (
                                         Yii::app()->controller->action->id === 'admin' ||
                                         Yii::app()->controller->action->id === 'view' ||
@@ -73,14 +73,14 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php endif; ?>
+                            <?php //endif; ?>
                                 
                             <li>----------------------------------------</li>
                                 
-                            <?php $isAuthorized = Yii::app()->user->checkAccess('registrationTransactionFrontCreate') || 
+                            <?php /*$isAuthorized = Yii::app()->user->checkAccess('registrationTransactionFrontCreate') || 
                                     Yii::app()->user->checkAccess('registrationTransactionFrontEdit')
                             ; ?>
-                            <?php if ($isAuthorized): ?>
+                            <?php if ($isAuthorized):*/ ?>
                                 <?php $isActive = Yii::app()->controller->id === 'registrationTransaction' && (
                                     Yii::app()->controller->action->id === 'admin' || 
                                     Yii::app()->controller->action->id === 'view' || 
@@ -96,12 +96,12 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php endif; ?>
+                            <?php //endif; ?>
                                 
-                            <?php $isAuthorized = Yii::app()->user->checkAccess('registrationTransactionFrontCreate') || 
+                            <?php /*$isAuthorized = Yii::app()->user->checkAccess('registrationTransactionFrontCreate') || 
                                     Yii::app()->user->checkAccess('registrationTransactionFrontEdit')
                             ; ?>
-                            <?php if ($isAuthorized): ?>
+                            <?php if ($isAuthorized):*/ ?>
                                 <?php $isActive = Yii::app()->controller->id === 'vehicleInspection' && (
                                     Yii::app()->controller->action->id === 'admin' || 
                                     Yii::app()->controller->action->id === 'create'
@@ -113,12 +113,12 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php endif; ?>
+                            <?php //endif; ?>
                                 
-                            <?php $isAuthorized = Yii::app()->user->checkAccess('saleInvoiceFrontCreate') || 
+                            <?php /*$isAuthorized = Yii::app()->user->checkAccess('saleInvoiceFrontCreate') || 
                                     Yii::app()->user->checkAccess('saleInvoiceFrontEdit')
                             ; ?>
-                            <?php if ($isAuthorized): ?>
+                            <?php if ($isAuthorized):*/ ?>
                                 <?php $isActive = Yii::app()->controller->id === 'invoice' && (
                                     Yii::app()->controller->action->id === 'admin' || 
                                     Yii::app()->controller->action->id === 'registrationList' || 
@@ -133,12 +133,12 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php endif; ?>
+                            <?php //endif; ?>
                                 
-                            <?php $isAuthorized = Yii::app()->user->checkAccess('cashierFrontCreate') || 
+                            <?php /*$isAuthorized = Yii::app()->user->checkAccess('cashierFrontCreate') || 
                                     Yii::app()->user->checkAccess('cashierFrontEdit')
                             ; ?>
-                            <?php if ($isAuthorized): ?>
+                            <?php if ($isAuthorized):*/ ?>
                                 <?php $isActive = Yii::app()->controller->id === 'cashier' && (
                                     Yii::app()->controller->action->id === 'admin' || 
                                     Yii::app()->controller->action->id === 'memo' || 
@@ -153,7 +153,7 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php endif; ?>
+                            <?php //endif; ?>
                                 
                             <?php $isActive = Yii::app()->controller->id === 'followUp' && (
                                     Yii::app()->controller->action->id === 'adminSales'
