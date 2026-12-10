@@ -25,7 +25,6 @@ class SaleEstimationController extends Controller {
 
         if (
             $filterChain->action->id === 'admin' ||
-            $filterChain->action->id === 'addProductService' ||
             $filterChain->action->id === 'generateInvoice' ||
             $filterChain->action->id === 'generateSalesOrder' ||
             $filterChain->action->id === 'generateWorkOrder' ||
@@ -164,109 +163,6 @@ class SaleEstimationController extends Controller {
             'vehicle' => $vehicle,
             'customer' => $customer,
             'branch' => $branch,
-        ));
-    }
-
-    public function actionAddProductService($registrationId) {
-        $saleEstimation = $this->instantiate($registrationId);
-        $customer = Customer::model()->findByPk($saleEstimation->header->customer_id);
-        $vehicle = Vehicle::model()->findByPk($saleEstimation->header->vehicle_id);
-        $branches = Branch::model()->findAll();
-        $saleEstimation->header->pph = 1;
-
-        $damage = new Service('search');
-        $damage->unsetAttributes();  // clear any default values
-        if (isset($_GET['Service'])) {
-            $damage->attributes = $_GET['Service'];
-        }
-
-        $damageCriteria = new CDbCriteria;
-        $damageCriteria->together = 'true';
-        $damageCriteria->with = array('serviceCategory', 'serviceType');
-
-        $damageCriteria->compare('t.name', $damage->name, true);
-        $damageCriteria->compare('t.code', $damage->code, true);
-        $damageCriteria->compare('t.service_category_id', $damage->service_category_id);
-        $damageCriteria->compare('t.service_type_id', 2);
-        $explodeKeyword = explode(" ", $damage->findkeyword);
-
-        foreach ($explodeKeyword as $key) {
-            $damageCriteria->compare('t.code', $key, true, 'OR');
-            $damageCriteria->compare('t.name', $key, true, 'OR');
-            $damageCriteria->compare('description', $key, true, 'OR');
-            $damageCriteria->compare('serviceCategory.name', $key, true, 'OR');
-            $damageCriteria->compare('serviceCategory.code', $key, true, 'OR');
-            $damageCriteria->compare('serviceType.name', $key, true, 'OR');
-            $damageCriteria->compare('serviceType.code', $key, true, 'OR');
-        }
-
-        $damageDataProvider = new CActiveDataProvider('Service', array(
-            'criteria' => $damageCriteria,
-        ));
-
-        $service = new Service('search');
-        $service->unsetAttributes();  // clear any default values
-        if (isset($_GET['Service'])) {
-            $service->attributes = $_GET['Service'];
-        }
-
-        $serviceCriteria = new CDbCriteria;
-        $serviceCriteria->together = 'true';
-        $serviceCriteria->with = array('serviceCategory', 'serviceType');
-
-        $serviceCriteria->compare('t.name', $service->name, true);
-        $serviceCriteria->compare('t.code', $service->code, true);
-        $serviceCriteria->compare('t.service_category_id', $service->service_category_id);
-        $serviceCriteria->compare('t.service_type_id', 2);
-        $explodeKeyword = explode(" ", $service->findkeyword);
-
-        foreach ($explodeKeyword as $key) {
-            $serviceCriteria->compare('t.code', $key, true, 'OR');
-            $serviceCriteria->compare('t.name', $key, true, 'OR');
-            $serviceCriteria->compare('description', $key, true, 'OR');
-            $serviceCriteria->compare('serviceCategory.name', $key, true, 'OR');
-            $serviceCriteria->compare('serviceCategory.code', $key, true, 'OR');
-            $serviceCriteria->compare('serviceType.name', $key, true, 'OR');
-            $serviceCriteria->compare('serviceType.code', $key, true, 'OR');
-        }
-
-        $serviceDataProvider = new CActiveDataProvider('Service', array(
-            'criteria' => $serviceCriteria,
-        ));
-
-        $serviceArray = array();
-
-        $product = new Product('search');
-        $product->unsetAttributes();  // clear any default values
-        if (isset($_GET['Product'])) {
-            $product->attributes = $_GET['Product'];
-        }
-
-        $productDataProvider = $product->search();
-
-        if (isset($_POST['Cancel'])) {
-            $this->redirect(array('view', 'id' => $saleEstimation->header->id));
-        }
-
-        if (isset($_POST['Submit']) && IdempotentManager::check()) {
-            $this->loadState($saleEstimation);
-
-            if ($saleEstimation->saveDetails(Yii::app()->db))
-                $this->redirect(array('view', 'id' => $saleEstimation->header->id));
-        }
-
-        $this->render('addProductService', array(
-            'saleEstimation' => $saleEstimation,
-            'vehicle' => $vehicle,
-            'customer' => $customer,
-            'damage' => $damage,
-            'damageDataProvider' => $damageDataProvider,
-            'service' => $service,
-            'serviceDataProvider' => $serviceDataProvider,
-            'product' => $product,
-            'productDataProvider' => $productDataProvider,
-            'serviceArray' => $serviceArray,
-            'branches' => $branches,
         ));
     }
 

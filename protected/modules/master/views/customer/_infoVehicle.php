@@ -21,7 +21,7 @@
                             <?php echo CHtml::encode(CHtml::value($vehicle, 'carModel.name')); ?> -
                             <?php echo CHtml::encode(CHtml::value($vehicle, 'carSubModel.name')); ?>
                         </td>
-                        <td><?php echo CHtml::encode(CHtml::value($vehicle, 'colors.name')); ?></td>
+                        <td><?php echo CHtml::encode(CHtml::value($vehicle, 'color.name')); ?></td>
                         <td><?php echo CHtml::encode(CHtml::value($vehicle, 'year')); ?></td>
                         <td><?php echo CHtml::encode(CHtml::value($vehicle, 'power')); ?></td>
                         <td><?php echo CHtml::encode(CHtml::value($vehicle, 'notes')); ?></td>

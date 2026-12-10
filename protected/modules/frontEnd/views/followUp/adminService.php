@@ -50,11 +50,7 @@ $this->breadcrumbs = array(
                 <th>
                     <?php echo CHtml::activeTextField($model, 'transaction_number', array(
                         'class' => 'form-control',
-                        'onchange' => CHtml::ajax(array(
-                            'type' => 'GET',
-                            'url' => CController::createUrl('ajaxHtmlUpdateSaleEstimationTable'),
-                            'update' => '#sale_estimation_data_container',
-                        )),
+                        'onchange' => 'var url = ' . CJSON::encode($this->createUrl('adminService')) . '; window.location.href = url + (url.indexOf("?") < 0 ? "?" : "&") + "RegistrationTransaction[transaction_number]=" + encodeURIComponent(this.value);',
                     )); ?>
                 </th>
                 <th></th>

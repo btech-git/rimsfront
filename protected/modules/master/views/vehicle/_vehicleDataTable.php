@@ -24,7 +24,7 @@
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'id')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'plate_number')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.name')); ?></td>
-                    <td><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.mobilePhone')); ?></td>
+                    <td><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.mobile_phone')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'carMake.name')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'carModel.name')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'carSubModel.name')); ?></td>

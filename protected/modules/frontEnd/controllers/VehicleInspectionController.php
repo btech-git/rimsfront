@@ -104,7 +104,7 @@ class VehicleInspectionController extends Controller {
         $vehicleInspectionDetail = new VehicleInspectionDetail('search');
         $vehicleInspectionDetail->unsetAttributes();  // clear any default values
         if (isset($_GET['VehicleInspectionDetail']))
-            $vehicleInspection->attributes = $_GET['VehicleInspectionDetail'];
+            $vehicleInspectionDetail->attributes = $_GET['VehicleInspectionDetail'];
 
         $vehicleInspectionDetailCriteria = new CDbCriteria;
         //$positionCriteria->compare('code',$position->code.'%',true,'AND', false);
@@ -211,6 +211,25 @@ class VehicleInspectionController extends Controller {
         ));
     }
 
+    public function actionPrintPdf($id) {
+        $vehicleInspection = $this->loadModel($id);
+
+        $vehicle = Vehicle::model()->findByPk($vehicleInspection->vehicle_id);
+        $registrationTransaction = RegistrationTransaction::model()->findByAttributes(array('work_order_number' => $vehicleInspection->work_order_number));
+        $modules = InspectionChecklistModule::model()->findAllByAttributes(array('id' => array(1, 2, 3, 4)));
+
+        $mPDF1 = Yii::app()->ePdf->mpdf('', 'A4');
+        $stylesheet = file_get_contents(Yii::getPathOfAlias('webroot') . '/css/pdf.css');
+        $mPDF1->WriteHTML($stylesheet, 1);
+        $mPDF1->WriteHTML($this->renderPartial('printPdf', array(
+            'vehicleInspection' => $vehicleInspection,
+            'vehicle' => $vehicle,
+            'modules' => $modules,
+            'registrationTransaction' => $registrationTransaction,
+        ), true));
+        $mPDF1->Output();
+    }
+
     public function actionAjaxHtmlUpdateRegistrationTable() {
         if (Yii::app()->request->isAjaxRequest) {
             
@@ -259,7 +278,7 @@ class VehicleInspectionController extends Controller {
             $inspection->removeDetailAt($index);
             Yii::app()->clientscript->scriptMap['jquery-ui.min.js'] = false;
             Yii::app()->clientscript->scriptMap['jquery.js'] = false;
-            $this->renderPartial('_detailSection', array('inspection' => $inspection), false, true);
+            $this->renderPartial('_detailVehicleInspectionDetail', array('vehicleInspection' => $inspection), false, true);
         }
     }
 

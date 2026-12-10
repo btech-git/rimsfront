@@ -37,15 +37,12 @@ $this->breadcrumbs = array(
                 <th style="min-width: 150px">Approval Status</th>
                 <th style="min-width: 150px">Tanggal Input</th>
                 <th style="min-width: 150px"></th>
+            </tr>
             <tr class="table-light">
                 <th>
                     <?php echo CHtml::activeTextField($model, 'payment_number', array(
                         'class' => 'form-control',
-                        'onchange' => CHtml::ajax(array(
-                            'type' => 'GET',
-                            'url' => CController::createUrl('ajaxHtmlUpdateSaleEstimationTable'),
-                            'update' => '#sale_estimation_data_container',
-                        )),
+                        'onchange' => 'var url = ' . CJSON::encode($this->createUrl('admin')) . '; window.location.href = url + (url.indexOf("?") < 0 ? "?" : "&") + "PaymentIn[payment_number]=" + encodeURIComponent(this.value);',
                     )); ?>
                 </th>
                 <th></th>

@@ -40,9 +40,9 @@ $this->breadcrumbs = array(
         <?php $ccontroller = Yii::app()->controller->id; ?>
         <?php $ccaction = Yii::app()->controller->action->id; ?>
 
-        <?php echo CHtml::link('<span class="fa fa-print"></span>Print Vehicle Inspection', Yii::app()->createUrl('/frontDesk/vehicleInspection/printPdf', array('id' => $vehicleInspection->header->id)), array('class' => 'button success', 'target' => '_blank', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.admin"))) ?>
-        <?php echo CHtml::link('<span class="fa fa-th-list"></span>Manage Vehicle Inspection', Yii::app()->baseUrl . '/frontDesk/vehicleInspection/admin', array('class' => 'button cbutton right', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.admin"))) ?>
-        <?php echo CHtml::link('<span class="fa fa-edit"></span>Edit', Yii::app()->createUrl('/frontDesk/' . $ccontroller . '/update', array('id' => $vehicleInspection->header->id)) . '&vehicleId=' . $vehicleInspection->header->vehicle_id . '&wonumber=' . $vehicleInspection->header->work_order_number, array('class' => 'button cbutton right', 'style' => 'margin-right: 10px', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.update"))) ?>
+        <?php echo CHtml::link('<span class="fa fa-print"></span>Print Vehicle Inspection', Yii::app()->createUrl('/frontEnd/vehicleInspection/printPdf', array('id' => $vehicleInspection->header->id)), array('class' => 'button success', 'target' => '_blank', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.admin"))) ?>
+        <?php echo CHtml::link('<span class="fa fa-th-list"></span>Manage Vehicle Inspection', Yii::app()->createUrl('/frontEnd/vehicleInspection/admin'), array('class' => 'button cbutton right', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.admin"))) ?>
+        <?php echo CHtml::link('<span class="fa fa-edit"></span>Edit', Yii::app()->createUrl('/frontEnd/vehicleInspection/update', array('id' => $vehicleInspection->header->id, 'vehicleId' => $vehicleInspection->header->vehicle_id, 'wonumber' => $vehicleInspection->header->work_order_number)), array('class' => 'button cbutton right', 'style' => 'margin-right: 10px', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.update"))) ?>
 
         <h1>View <?php echo $vehicleInspection->header->vehicle->plate_number ?></h1>
 

@@ -128,7 +128,11 @@ class ProductPricingRequestController extends Controller {
     }
 
     public function saveImageFile($model) {
-        $originalPath = dirname(Yii::app()->request->scriptFile) . '/images/product_pricing_request/' . $model->id . '.' . $model->extension;
+        $directory = dirname(Yii::app()->request->scriptFile) . '/images/product_pricing_request';
+        if (!is_dir($directory)) {
+            mkdir($directory, 0775, true);
+        }
+        $originalPath = $directory . '/' . $model->id . '.' . $model->extension;
         $model->file->saveAs($originalPath);
     }
 
