@@ -12,6 +12,7 @@
  * @property string $work_order_number
  * @property string $status
  * @property integer $service_advisor_id
+ * @property integer $registration_transaction_id
  *
  * The followings are the available model relations:
  * @property Inspection $inspection
@@ -37,7 +38,7 @@ class VehicleInspection extends CActiveRecord
 		// will receive user inputs.
 		return array(
 			array('vehicle_id, inspection_id, inspection_date, work_order_number, status, service_advisor_id', 'required'),
-			array('vehicle_id, inspection_id, service_advisor_id', 'numerical', 'integerOnly'=>true),
+			array('vehicle_id, inspection_id, service_advisor_id, registration_transaction_id', 'numerical', 'integerOnly'=>true),
 			array('work_order_number', 'length', 'max'=>30),
 			array('status', 'length', 'max'=>10),
 			array('inspection_date_after_service', 'safe'),
@@ -58,6 +59,8 @@ class VehicleInspection extends CActiveRecord
 			'inspection' => array(self::BELONGS_TO, 'Inspection', 'inspection_id'),
 			'vehicle' => array(self::BELONGS_TO, 'Vehicle', 'vehicle_id'),
 			'serviceAdvisor' => array(self::BELONGS_TO, 'Users', 'service_advisor_id'),
+			'registrationTransaction' => array(self::BELONGS_TO, 'RegistrationTransaction', 'registration_transaction_id'),
+			'vehicleInspectionDetails' => array(self::HAS_MANY, 'VehicleInspectionDetail', 'vehicle_inspection_id'),
 		);
 	}
 

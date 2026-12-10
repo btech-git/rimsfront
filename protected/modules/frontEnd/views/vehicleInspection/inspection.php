@@ -35,7 +35,7 @@ $('.search-form form').submit(function(){
 
 <div id="maincontent">
     <div class="clearfix page-action">
-        <?php echo CHtml::link('<span class="fa fa-plus"></span>New Vehicle Inspection', Yii::app()->baseUrl . '/frontDesk/vehicleInspection/create?vehicleId=' . $_GET['vehicleId'] . '&wonumber=' . $_GET['wonumber'], array('class' => 'button success right', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.create"))) ?>
+        <?php echo CHtml::link('<span class="fa fa-plus"></span>New Vehicle Inspection', Yii::app()->createUrl('/frontEnd/vehicleInspection/admin'), array('class' => 'button success right', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.create"))) ?>
         <h1>Manage Vehicle Inspections</h1>
 
         <?php echo $vehicle->customer->name . ' | ' . $vehicle->plate_number . ' | ' . $vehicle->frame_number ?>
@@ -79,7 +79,7 @@ $('.search-form form').submit(function(){
                         ),
                         'update' => array(
                             'label' => 'Update',
-                            'url' => 'Yii::app()->createUrl("frontDesk/vehicleInspection/update", array("id"=>$data->id)) . "&vehicleId=$_GET[vehicleId]&wonumber=$_GET[wonumber]"',
+                            'url' => 'Yii::app()->createUrl("frontEnd/vehicleInspection/update", array("id"=>$data->id, "vehicleId"=>$_GET["vehicleId"], "wonumber"=>$_GET["wonumber"]))',
                             'visible' => 'Yii::app()->user->checkAccess("frontDesk.vehicleInspection.update")'
                         ),
                         'delete' => array(

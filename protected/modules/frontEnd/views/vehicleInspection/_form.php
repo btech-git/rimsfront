@@ -1,5 +1,5 @@
 <div class="clearfix page-action">
-    <?php echo CHtml::link('<span class="fa fa-th-list"></span>Manage', Yii::app()->baseUrl . '/frontEnd/vehicleInspection/admin', array('class' => 'button cbutton right', 'visible' => Yii::app()->user->checkAccess("frontEnd.vehicleInspection.admin"))) ?>
+    <?php echo CHtml::link('<span class="fa fa-th-list"></span>Manage', Yii::app()->createUrl('/frontEnd/vehicleInspection/admin'), array('class' => 'button cbutton right', 'visible' => Yii::app()->user->checkAccess("frontEnd.vehicleInspection.admin"))) ?>
     <h1>
         <?php if ($vehicleInspection->header->isNewRecord) {
             echo "New Vehicle Inspection";

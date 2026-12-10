@@ -316,6 +316,26 @@ class VehicleController extends Controller {
         ));
     }
 
+    public function actionAjaxHtmlUpdateCarModelSelect() {
+        if (Yii::app()->request->isAjaxRequest) {
+            $carMakeId = isset($_GET['Vehicle']['car_make_id']) ? $_GET['Vehicle']['car_make_id'] : 0;
+
+            $this->renderPartial('//site/_carModelSelect', array(
+                'carMakeId' => $carMakeId,
+            ));
+        }
+    }
+
+    public function actionAjaxHtmlUpdateCarSubModelSelect() {
+        if (Yii::app()->request->isAjaxRequest) {
+            $carModelId = isset($_GET['Vehicle']['car_model_id']) ? $_GET['Vehicle']['car_model_id'] : 0;
+
+            $this->renderPartial('//site/_carSubModelSelect', array(
+                'carModelId' => $carModelId,
+            ));
+        }
+    }
+
     public function actionAjaxHtmlUpdateVehicleDataTable() {
         if (Yii::app()->request->isAjaxRequest) {
             

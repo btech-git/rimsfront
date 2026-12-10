@@ -474,6 +474,32 @@ class RegistrationTransactionController extends Controller {
         }
     }
 
+    public function actionAjaxHtmlRemoveServiceDetail($id, $index) {
+        if (Yii::app()->request->isAjaxRequest) {
+            $registrationTransaction = $this->instantiate($id);
+            $this->loadState($registrationTransaction);
+
+            $registrationTransaction->removeServiceDetailAt($index);
+
+            $this->renderPartial('_detailService', array(
+                'registrationTransaction' => $registrationTransaction,
+            ));
+        }
+    }
+
+    public function actionAjaxHtmlRemoveProductDetail($id, $index) {
+        if (Yii::app()->request->isAjaxRequest) {
+            $registrationTransaction = $this->instantiate($id);
+            $this->loadState($registrationTransaction);
+
+            $registrationTransaction->removeProductDetailAt($index);
+
+            $this->renderPartial('_detailProduct', array(
+                'registrationTransaction' => $registrationTransaction,
+            ));
+        }
+    }
+
     public function actionAjaxHtmlUpdateRegistrationTable() {
         if (Yii::app()->request->isAjaxRequest) {
             

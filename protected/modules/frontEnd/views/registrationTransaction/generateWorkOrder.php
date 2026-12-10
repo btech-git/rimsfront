@@ -26,32 +26,18 @@ $this->breadcrumbs=array(
                     <div class="row">
                         <?php $this->widget('zii.widgets.jui.CJuiTabs', array(
                             'tabs' => array(
-                                'Customer Info' => array(
+                                'Customer & Vehicle Info' => array(
                                     'id' => 'info1',
-                                    'content' => $this->renderPartial('_infoCustomer', array(
-                                        'bodyRepair' => $bodyRepair, 
+                                    'content' => $this->renderPartial('_infoCustomerVehicle', array(
+                                        'registrationTransaction' => $bodyRepair,
                                         'customer' => $customer,
-                                    ), true)
-                                ),
-                                'Vehicle Info' => array(
-                                    'id' => 'info2',
-                                    'content' => $this->renderPartial('_infoVehicle', array(
-                                        'bodyRepair' => $bodyRepair,
-                                        'vehicle' => $vehicle,
-                                    ), true)
-                                ),
-                                'Service Exception Rate' => array(
-                                    'id' => 'info3',
-                                    'content' => $this->renderPartial('_serviceException', array(
-                                        'bodyRepair' => $bodyRepair,
-                                        'customer' => $customer,
+                                        'vehicleData' => $vehicle,
                                     ), true)
                                 ),
                                 'History' => array(
-                                    'id' => 'info4',
-                                    'content' => $this->renderPartial('_historyTransaction', array(
-                                        'bodyRepair' => $bodyRepair,
-                                        'vehicle' => $vehicle,
+                                    'id' => 'info2',
+                                    'content' => $this->renderPartial('_infoHistory', array(
+                                        'model' => $vehicle,
                                     ), true)
                                 ),
                             ),

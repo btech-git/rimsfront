@@ -283,6 +283,19 @@ class CashierController extends Controller {
         return $model;
     }
 
+    public function actionAjaxHtmlRemoveProductDetail($id, $index) {
+        if (Yii::app()->request->isAjaxRequest) {
+            $paymentIn = $this->instantiate($id);
+            $this->loadState($paymentIn);
+
+            $paymentIn->removeDetailAt($index);
+
+            $this->renderPartial('_detail', array(
+                'paymentIn' => $paymentIn,
+            ));
+        }
+    }
+
     public function instantiate($id) {
         
         if (empty($id)) {
