@@ -26,6 +26,14 @@ return array(
         ),
         'frontEnd',
         'master',
+        'attendance' => array(
+            // Face distance at or below this counts as a match (face-api.js default 0.6, lower is stricter).
+            'matchThreshold' => 0.5,
+            // Reject clock in/out when the phone's GPS accuracy is worse than this (meters). 0 disables.
+            'maxLocationAccuracy' => 300,
+            // RBAC items allowed to enroll faces and read reports (superusers always can).
+            'adminRoles' => array('director', 'attendanceAdmin'),
+        ),
     ),
     // application components
     'components' => array(

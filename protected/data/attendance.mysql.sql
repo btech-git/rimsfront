@@ -1,0 +1,43 @@
+-- Attendance module (photo + face verification + GPS clock in/out)
+-- Run once against the RIMS database (raperind_db).
+
+CREATE TABLE IF NOT EXISTS `rims_employee_face_profile` (
+    `id` INT(11) NOT NULL AUTO_INCREMENT,
+    `employee_id` INT(11) NOT NULL,
+    `descriptors` MEDIUMTEXT NOT NULL COMMENT 'JSON array of 128-float face descriptors',
+    `photo_file` VARCHAR(100) NOT NULL COMMENT 'Reference photo file name in the attendance storage folder',
+    `created_datetime` DATETIME NOT NULL,
+    `created_user_id` INT(11) NOT NULL,
+    `updated_datetime` DATETIME NULL DEFAULT NULL,
+    `updated_user_id` INT(11) NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_face_profile_employee` (`employee_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `rims_employee_attendance_log` (
+    `id` INT(11) NOT NULL AUTO_INCREMENT,
+    `employee_id` INT(11) NOT NULL,
+    `user_id` INT(11) NOT NULL,
+    `branch_id` INT(11) NULL DEFAULT NULL,
+    `log_type` VARCHAR(3) NOT NULL COMMENT 'in | out',
+    `log_date` DATE NOT NULL,
+    `log_datetime` DATETIME NOT NULL COMMENT 'Server time (Asia/Jakarta)',
+    `device_datetime` VARCHAR(40) NULL DEFAULT NULL COMMENT 'Time reported by the phone, for audit only',
+    `latitude` DECIMAL(10,7) NOT NULL,
+    `longitude` DECIMAL(10,7) NOT NULL,
+    `location_accuracy` DECIMAL(10,2) NULL DEFAULT NULL COMMENT 'Meters',
+    `photo_file` VARCHAR(100) NOT NULL,
+    `face_distance` DECIMAL(6,4) NULL DEFAULT NULL COMMENT 'Euclidean distance to the enrolled face, lower is closer',
+    `verification_status` VARCHAR(20) NOT NULL COMMENT 'verified | rejected',
+    `ip_address` VARCHAR(45) NULL DEFAULT NULL,
+    `user_agent` VARCHAR(255) NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_attendance_employee_datetime` (`employee_id`, `log_datetime`),
+    KEY `idx_attendance_date` (`log_date`),
+    KEY `idx_attendance_branch_date` (`branch_id`, `log_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Optional: an RBAC role for HR staff who enroll faces and read attendance reports.
+-- Users with the 'director' role or the superuser flag already have access.
+INSERT IGNORE INTO `AuthItem2` (`name`, `type`, `description`, `bizrule`, `data`)
+VALUES ('attendanceAdmin', 2, 'Kelola absensi karyawan (daftar wajah, laporan)', NULL, 'N;');
