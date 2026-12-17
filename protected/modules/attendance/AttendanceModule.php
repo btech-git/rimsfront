@@ -17,6 +17,21 @@ class AttendanceModule extends CWebModule {
     /** @var integer reject a clock in/out whose GPS accuracy is worse than this many meters. 0 disables the check. */
     public $maxLocationAccuracy = 300;
 
+    /**
+     * @var float when identifying who is in the photo, the best match must be at least this much closer
+     * than the closest other employee, otherwise the attempt is rejected as ambiguous.
+     */
+    public $identifyMargin = 0.06;
+
+    /** @var integer ignore a repeat clock in/out by the same employee within this many minutes. */
+    public $repeatWindowMinutes = 2;
+
+    /**
+     * @var string optional secret that locks the public clock page to approved devices.
+     * When set, open attendance/clock/index&key=<secret> once on each device (it is remembered in a cookie).
+     */
+    public $kioskKey = '';
+
     /** @var integer maximum accepted photo size in bytes. */
     public $maxPhotoSize = 2097152;
 
@@ -45,7 +60,8 @@ class AttendanceModule extends CWebModule {
 
     public function beforeControllerAction($controller, $action) {
         if (parent::beforeControllerAction($controller, $action)) {
-            if (Yii::app()->user->isGuest) {
+            // The clock in/out page is public: the employee is identified from the photo.
+            if (Yii::app()->user->isGuest && $controller->id !== 'clock') {
                 Yii::app()->user->loginRequired();
                 return false;
             }
@@ -79,20 +95,15 @@ class AttendanceModule extends CWebModule {
     }
 
     /**
-     * @return Employee|null the employee linked to the logged in user.
+     * @return integer|null id of the login linked to the employee, if any.
      */
-    public function getCurrentEmployee() {
-        $userId = Yii::app()->user->id;
-        $user = Users::model()->findByPk($userId);
-
-        if ($user !== null && !empty($user->employee_id)) {
-            $employee = Employee::model()->findByPk($user->employee_id);
-            if ($employee !== null) {
-                return $employee;
-            }
+    public function findUserIdForEmployee($employee) {
+        $user = Users::model()->findByAttributes(array('employee_id' => $employee->id));
+        if ($user !== null) {
+            return (int) $user->id;
         }
 
-        return Employee::model()->findByAttributes(array('user_id' => $userId));
+        return empty($employee->user_id) ? null : (int) $employee->user_id;
     }
 
     public function getModelBaseUrl() {

@@ -134,6 +134,17 @@ class EnrollController extends AttendanceController {
             }
         }
 
+        // Clock in/out identifies people by face, so one face must not be enrolled under two employees.
+        $others = EmployeeFaceProfile::model()->findAll('t.employee_id <> :employee_id', array(':employee_id' => $employee->id));
+        foreach ($descriptors as $descriptor) {
+            $match = FaceMatcher::identify($descriptor, $others, $this->module->matchThreshold, 0);
+            if ($match['employee_id'] !== null) {
+                $other = EmployeeFaceProfile::model()->with('employee')->findByAttributes(array('employee_id' => $match['employee_id']));
+                $otherName = $other !== null && $other->employee !== null ? $other->employee->name : '#' . $match['employee_id'];
+                $this->renderJson(array('ok' => false, 'message' => 'Wajah ini sangat mirip dengan wajah yang sudah terdaftar atas nama ' . $otherName . '. Periksa kembali karyawan yang dipilih.'), 422);
+            }
+        }
+
         $store = $this->getPhotoStore();
         $photoFile = $store->saveUploadedPhoto(CUploadedFile::getInstanceByName('photo'), 'enroll', $this->module->maxPhotoSize * 3);
         if ($photoFile === null) {

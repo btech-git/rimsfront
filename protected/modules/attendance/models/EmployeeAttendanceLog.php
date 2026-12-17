@@ -4,8 +4,8 @@
  * This is the model class for table "rims_employee_attendance_log".
  *
  * @property integer $id
- * @property integer $employee_id
- * @property integer $user_id
+ * @property integer $employee_id null when the photo matched no enrolled employee
+ * @property integer $user_id login of the identified employee, if any
  * @property integer $branch_id
  * @property string $log_type in | out
  * @property string $log_date
@@ -41,9 +41,10 @@ class EmployeeAttendanceLog extends CActiveRecord {
 
     public function rules() {
         return array(
-            array('employee_id, user_id, log_type, log_date, log_datetime, latitude, longitude, photo_file, verification_status', 'required'),
+            array('log_date, log_datetime, latitude, longitude, photo_file, verification_status', 'required'),
             array('employee_id, user_id, branch_id', 'numerical', 'integerOnly' => true),
-            array('log_type', 'in', 'range' => array(self::TYPE_IN, self::TYPE_OUT)),
+            array('log_type', 'in', 'range' => array(self::TYPE_IN, self::TYPE_OUT), 'allowEmpty' => true),
+            array('employee_id, log_type', 'required', 'on' => 'verified'),
             array('verification_status', 'in', 'range' => array(self::STATUS_VERIFIED, self::STATUS_REJECTED)),
             array('latitude', 'numerical', 'min' => -90, 'max' => 90),
             array('longitude', 'numerical', 'min' => -180, 'max' => 180),
@@ -88,12 +89,24 @@ class EmployeeAttendanceLog extends CActiveRecord {
 
     public function getTypeLabel() {
         $labels = self::typeLabels();
+        if (empty($this->log_type)) {
+            return '-';
+        }
+
         return isset($labels[$this->log_type]) ? $labels[$this->log_type] : $this->log_type;
     }
 
     public function getStatusLabel() {
         $labels = self::statusLabels();
         return isset($labels[$this->verification_status]) ? $labels[$this->verification_status] : $this->verification_status;
+    }
+
+    public function getEmployeeName() {
+        if ($this->employee !== null) {
+            return $this->employee->name;
+        }
+
+        return empty($this->employee_id) ? 'Tidak dikenal' : '#' . $this->employee_id;
     }
 
     public function getMapUrl() {

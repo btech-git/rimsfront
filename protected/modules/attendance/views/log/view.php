@@ -13,15 +13,19 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlenco
 <div class="row g-3">
     <div class="col-md-4">
         <div class="small text-muted mb-1">Foto absensi</div>
-        <img src="<?php echo $this->createUrl('clock/photo', array('id' => $log->id)); ?>" class="img-fluid rounded border" alt="Foto absensi" />
+        <img src="<?php echo $this->createUrl('photo', array('id' => $log->id)); ?>" class="img-fluid rounded border" alt="Foto absensi" />
     </div>
     <div class="col-md-3">
         <div class="small text-muted mb-1">Foto referensi</div>
-        <img src="<?php echo $this->createUrl('enroll/photo', array('employeeId' => $log->employee_id)); ?>" class="img-fluid rounded border" alt="Foto referensi" onerror="this.replaceWith(document.createTextNode('Tidak ada foto referensi.'))" />
+        <?php if (!empty($log->employee_id)): ?>
+            <img src="<?php echo $this->createUrl('enroll/photo', array('employeeId' => $log->employee_id)); ?>" class="img-fluid rounded border" alt="Foto referensi" onerror="this.replaceWith(document.createTextNode('Tidak ada foto referensi.'))" />
+        <?php else: ?>
+            <p class="text-muted small">Wajah tidak cocok dengan karyawan mana pun.</p>
+        <?php endif; ?>
     </div>
     <div class="col-md-5">
         <table class="table table-sm">
-            <tr><th>Karyawan</th><td><?php echo CHtml::encode($log->employee ? $log->employee->name : '#' . $log->employee_id); ?></td></tr>
+            <tr><th>Karyawan</th><td><?php echo CHtml::encode($log->getEmployeeName()); ?></td></tr>
             <tr><th>Cabang</th><td><?php echo CHtml::encode($log->branch ? $log->branch->name : ''); ?></td></tr>
             <tr><th>Jenis</th><td><?php echo CHtml::encode($log->getTypeLabel()); ?></td></tr>
             <tr><th>Waktu server</th><td><?php echo CHtml::encode(date('d/m/Y H:i:s', strtotime($log->log_datetime))); ?></td></tr>
@@ -30,7 +34,7 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlenco
                 <th>Verifikasi wajah</th>
                 <td>
                     <span class="badge <?php echo $log->verification_status === EmployeeAttendanceLog::STATUS_VERIFIED ? 'bg-success' : 'bg-danger'; ?>"><?php echo CHtml::encode($log->getStatusLabel()); ?></span>
-                    jarak <?php echo CHtml::encode($log->face_distance); ?> (batas <?php echo CHtml::encode($threshold); ?>)
+                    jarak terdekat <?php echo CHtml::encode($log->face_distance); ?> (batas <?php echo CHtml::encode($threshold); ?>)
                 </td>
             </tr>
             <tr><th>Koordinat</th><td><?php echo CHtml::link(CHtml::encode($log->latitude . ', ' . $log->longitude), $log->getMapUrl(), array('target' => '_blank', 'rel' => 'noopener')); ?></td></tr>

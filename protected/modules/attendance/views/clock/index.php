@@ -1,34 +1,17 @@
 <?php
 /* @var $this ClockController */
-/* @var $employee Employee|null */
-/* @var $profile EmployeeFaceProfile|null */
-/* @var $nextType string */
-/* @var $recentLogs EmployeeAttendanceLog[] */
+/* @var $kioskAllowed boolean */
 $baseUrl = Yii::app()->request->baseUrl;
 ?>
 
-<?php if ($employee === null): ?>
+<?php if (!$kioskAllowed): ?>
     <div class="alert alert-warning">
-        Akun <strong><?php echo CHtml::encode(Yii::app()->user->name); ?></strong> belum terhubung dengan data karyawan.
-        Hubungi HRD untuk menghubungkan akun Anda.
-    </div>
-<?php elseif ($profile === null): ?>
-    <div class="alert alert-warning">
-        Halo <strong><?php echo CHtml::encode($employee->name); ?></strong>, wajah Anda belum didaftarkan.
-        Minta HRD untuk mendaftarkan foto wajah Anda sebelum melakukan absensi.
+        Perangkat ini belum diizinkan untuk absensi. Minta HRD membuka tautan absensi khusus perangkat di sini.
     </div>
 <?php else: ?>
-    <div class="d-flex justify-content-between align-items-baseline mb-2">
-        <div>
-            <div class="fs-5 fw-bold"><?php echo CHtml::encode($employee->name); ?></div>
-            <div class="text-muted small">
-                Jadwal: <?php echo CHtml::encode(substr($employee->clock_in_time, 0, 5)); ?> - <?php echo CHtml::encode(substr($employee->clock_out_time, 0, 5)); ?>
-            </div>
-        </div>
-        <div class="text-end">
-            <div id="clock-now" class="fs-4 fw-bold font-monospace"><?php echo date('H:i:s'); ?></div>
-            <div class="text-muted small"><?php echo Yii::app()->dateFormatter->format('EEEE, d MMMM yyyy', time()); ?></div>
-        </div>
+    <div class="text-center mb-2">
+        <div id="clock-now" class="display-6 fw-bold font-monospace"><?php echo date('H:i:s'); ?></div>
+        <div class="text-muted small"><?php echo Yii::app()->dateFormatter->format('EEEE, d MMMM yyyy', time()); ?></div>
     </div>
 
     <div class="position-relative bg-dark rounded overflow-hidden mb-2" style="aspect-ratio: 4 / 3">
@@ -45,46 +28,24 @@ $baseUrl = Yii::app()->request->baseUrl;
         <li id="status-location"><i class="bi-hourglass-split text-secondary"></i> Mencari lokasi GPS...</li>
     </ul>
 
+    <div id="attendance-result" class="card text-center mb-3 d-none">
+        <div class="card-body">
+            <div id="result-type" class="badge fs-6 mb-2"></div>
+            <div id="result-name" class="fs-4 fw-bold"></div>
+            <div id="result-time" class="text-muted"></div>
+        </div>
+    </div>
     <div id="attendance-message" class="alert d-none" role="alert"></div>
 
-    <div class="d-grid gap-2 mb-4">
-        <button type="button" id="btn-clock" class="btn btn-lg <?php echo $nextType === EmployeeAttendanceLog::TYPE_IN ? 'btn-success' : 'btn-danger'; ?>" data-type="<?php echo CHtml::encode($nextType); ?>" disabled>
-            <i class="bi-camera"></i>
-            <span id="btn-clock-label"><?php echo $nextType === EmployeeAttendanceLog::TYPE_IN ? 'Absen Masuk' : 'Absen Pulang'; ?></span>
+    <div class="d-grid gap-2 mb-2">
+        <button type="button" id="btn-clock" class="btn btn-lg btn-primary" disabled>
+            <i class="bi-camera"></i> Ambil Foto Absen
         </button>
     </div>
-<?php endif; ?>
+    <p class="text-muted small text-center">
+        Hadapkan wajah ke kamera lalu tekan tombol. Sistem mengenali Anda dari foto dan mencatat absen masuk atau pulang secara otomatis.
+    </p>
 
-<?php if ($employee !== null): ?>
-    <h6 class="border-bottom pb-1">Riwayat 7 hari terakhir</h6>
-    <?php if (empty($recentLogs)): ?>
-        <p class="text-muted small">Belum ada absensi.</p>
-    <?php else: ?>
-        <table class="table table-sm small align-middle" id="recent-logs">
-            <tbody>
-                <?php foreach ($recentLogs as $log): ?>
-                    <tr>
-                        <td><?php echo Yii::app()->dateFormatter->format('EEE d/MM HH:mm', strtotime($log->log_datetime)); ?></td>
-                        <td>
-                            <span class="badge <?php echo $log->log_type === EmployeeAttendanceLog::TYPE_IN ? 'bg-success' : 'bg-danger'; ?>"><?php echo CHtml::encode($log->getTypeLabel()); ?></span>
-                        </td>
-                        <td>
-                            <?php if ($log->verification_status === EmployeeAttendanceLog::STATUS_VERIFIED): ?>
-                                <i class="bi-check-circle-fill text-success"></i>
-                            <?php else: ?>
-                                <i class="bi-x-circle-fill text-danger"></i>
-                            <?php endif; ?>
-                            <?php echo CHtml::encode($log->getStatusLabel()); ?>
-                        </td>
-                        <td class="text-end"><?php echo CHtml::link('<i class="bi-geo-alt"></i>', $log->getMapUrl(), array('target' => '_blank', 'rel' => 'noopener', 'title' => 'Lihat lokasi')); ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    <?php endif; ?>
-<?php endif; ?>
-
-<?php if ($employee !== null && $profile !== null): ?>
 <script src="<?php echo $baseUrl; ?>/js/vendor/face-api/face-api.js"></script>
 <script src="<?php echo $baseUrl; ?>/js/attendance/face-capture.js"></script>
 <script>
@@ -95,25 +56,41 @@ $baseUrl = Yii::app()->request->baseUrl;
         modelUrl: <?php echo CJSON::encode($this->module->getModelBaseUrl()); ?>,
         submitUrl: <?php echo CJSON::encode($this->createUrl('submit')); ?>,
         maxAccuracy: <?php echo (int) $this->module->maxLocationAccuracy; ?>,
-        labels: { 'in': 'Absen Masuk', 'out': 'Absen Pulang' }
+        resetAfterMs: 6000
     };
 
     var video = document.getElementById('attendance-video');
     var snapshot = document.getElementById('attendance-snapshot');
     var overlay = document.getElementById('attendance-overlay');
     var button = document.getElementById('btn-clock');
-    var buttonLabel = document.getElementById('btn-clock-label');
     var messageBox = document.getElementById('attendance-message');
+    var resultCard = document.getElementById('attendance-result');
     var state = { camera: false, models: false, location: null, busy: false };
+    var resetTimer = null;
 
     function setStatus(id, ok, text) {
         var icon = ok === null ? 'bi-hourglass-split text-secondary' : (ok ? 'bi-check-circle-fill text-success' : 'bi-exclamation-triangle-fill text-danger');
-        document.getElementById(id).innerHTML = '<i class="' + icon + '"></i> ' + text;
+        document.getElementById(id).innerHTML = '<i class="' + icon + '"></i> ';
+        document.getElementById(id).appendChild(document.createTextNode(text));
     }
 
     function showMessage(type, text) {
         messageBox.className = 'alert alert-' + type;
         messageBox.textContent = text;
+    }
+
+    function clearResult() {
+        resultCard.classList.add('d-none');
+        messageBox.classList.add('d-none');
+    }
+
+    function showResult(data) {
+        var typeBadge = document.getElementById('result-type');
+        typeBadge.textContent = data.repeat ? 'Sudah absen ' + data.type.toLowerCase() : 'Absen ' + data.type;
+        typeBadge.className = 'badge fs-6 mb-2 ' + (data.type_code === 'in' ? 'bg-success' : 'bg-danger');
+        document.getElementById('result-name').textContent = data.employee;
+        document.getElementById('result-time').textContent = 'Pukul ' + data.time;
+        resultCard.classList.remove('d-none');
     }
 
     function hideOverlay() { overlay.classList.add('d-none'); }
@@ -125,13 +102,6 @@ $baseUrl = Yii::app()->request->baseUrl;
 
     function refreshButton() {
         button.disabled = state.busy || !state.camera || !state.models || !state.location;
-    }
-
-    function setNextType(type) {
-        button.setAttribute('data-type', type);
-        buttonLabel.textContent = config.labels[type];
-        button.classList.toggle('btn-success', type === 'in');
-        button.classList.toggle('btn-danger', type === 'out');
     }
 
     function updateLocation() {
@@ -182,13 +152,13 @@ $baseUrl = Yii::app()->request->baseUrl;
         if (state.busy) { return; }
         state.busy = true;
         refreshButton();
-        messageBox.classList.add('d-none');
+        clearResult();
+        if (resetTimer) { clearTimeout(resetTimer); }
 
-        var type = button.getAttribute('data-type');
         var canvas = AttendanceFace.captureFrame(video, 640);
         snapshot.src = canvas.toDataURL('image/jpeg', 0.8);
         snapshot.classList.remove('d-none');
-        showOverlay('<div class="spinner-border mb-2" role="status"></div><div>Memverifikasi wajah...</div>');
+        showOverlay('<div class="spinner-border mb-2" role="status"></div><div>Mengenali wajah...</div>');
 
         var face;
         AttendanceFace.describe(canvas).then(function (result) {
@@ -202,7 +172,6 @@ $baseUrl = Yii::app()->request->baseUrl;
             return AttendanceFace.canvasToBlob(canvas, 0.85);
         }).then(function (blob) {
             var form = new FormData();
-            form.append('log_type', type);
             form.append('latitude', state.location.latitude);
             form.append('longitude', state.location.longitude);
             form.append('accuracy', state.location.accuracy);
@@ -215,20 +184,18 @@ $baseUrl = Yii::app()->request->baseUrl;
                 throw new Error('Server tidak merespons dengan benar (' + response.status + ').');
             });
         }).then(function (data) {
-            if (data.next_type) {
-                setNextType(data.next_type);
-            }
             if (!data.ok) {
                 throw new Error(data.message || 'Absensi gagal.');
             }
-            showMessage('success', data.message);
-            setTimeout(function () { window.location.reload(); }, 2500);
+            showResult(data);
+            showMessage(data.repeat ? 'info' : 'success', data.message);
         }).catch(function (error) {
             showMessage('danger', error.message);
         }).then(function () {
             state.busy = false;
             hideOverlay();
             setTimeout(function () { snapshot.classList.add('d-none'); }, 1500);
+            resetTimer = setTimeout(clearResult, config.resetAfterMs);
             refreshButton();
         });
     });

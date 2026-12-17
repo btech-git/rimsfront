@@ -69,4 +69,46 @@ class FaceMatcher {
         return $best;
     }
 
+    /**
+     * Finds who is in the photo among all enrolled employees.
+     * @param array $probe descriptor of the live photo
+     * @param EmployeeFaceProfile[] $profiles
+     * @param float $threshold maximum distance that counts as a match
+     * @param float $margin required gap between the best employee and the next closest employee
+     * @return array keys: employee_id (null when nobody matched), distance, runner_up_distance, reason (matched | no_match | ambiguous | no_profiles)
+     */
+    public static function identify(array $probe, array $profiles, $threshold, $margin) {
+        $best = array('employee_id' => null, 'distance' => null);
+        $runnerUp = null;
+
+        foreach ($profiles as $profile) {
+            $distance = self::bestDistance($probe, $profile->getDescriptorList());
+            if ($distance === null) {
+                continue;
+            }
+            if ($best['distance'] === null || $distance < $best['distance']) {
+                if ($best['distance'] !== null) {
+                    $runnerUp = $best['distance'];
+                }
+                $best = array('employee_id' => (int) $profile->employee_id, 'distance' => $distance);
+            } elseif ($runnerUp === null || $distance < $runnerUp) {
+                $runnerUp = $distance;
+            }
+        }
+
+        $result = array('employee_id' => null, 'distance' => $best['distance'], 'runner_up_distance' => $runnerUp);
+        if ($best['distance'] === null) {
+            $result['reason'] = 'no_profiles';
+        } elseif ($best['distance'] > $threshold) {
+            $result['reason'] = 'no_match';
+        } elseif ($runnerUp !== null && $runnerUp - $best['distance'] < $margin) {
+            $result['reason'] = 'ambiguous';
+        } else {
+            $result['reason'] = 'matched';
+            $result['employee_id'] = $best['employee_id'];
+        }
+
+        return $result;
+    }
+
 }

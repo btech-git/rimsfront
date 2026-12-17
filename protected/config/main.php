@@ -33,6 +33,10 @@ return array(
             'maxLocationAccuracy' => 300,
             // RBAC items allowed to enroll faces and read reports (superusers always can).
             'adminRoles' => array('director', 'attendanceAdmin'),
+            // The best face match must beat the next closest employee by this much, otherwise it is rejected as ambiguous.
+            'identifyMargin' => 0.06,
+            // Optional: lock the public clock page to approved devices. Open attendance/clock/index&key=<value> once on each device.
+            'kioskKey' => '',
         ),
     ),
     // application components

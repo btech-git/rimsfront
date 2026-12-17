@@ -1,9 +1,13 @@
 <?php
 
 /**
- * Employee facing page: take a selfie, verify the face, record GPS + time for clock in / clock out.
+ * Public clock in / clock out page (no login).
+ * The employee takes a selfie; the server identifies who it is by comparing the face with every enrolled
+ * face in the employee master data, then stores the attendance with GPS + time under that employee.
  */
 class ClockController extends AttendanceController {
+
+    const KIOSK_COOKIE = 'rims_attendance_kiosk';
 
     public $layout = 'mobile';
 
@@ -14,63 +18,29 @@ class ClockController extends AttendanceController {
     }
 
     public function actionIndex() {
-        $employee = $this->module->getCurrentEmployee();
-        $profile = null;
-        $nextType = EmployeeAttendanceLog::TYPE_IN;
-        $recentLogs = array();
-
-        if ($employee !== null) {
-            $profile = EmployeeFaceProfile::model()->findByAttributes(array('employee_id' => $employee->id));
-            $nextType = EmployeeAttendanceLog::nextTypeFor($employee->id);
-            $recentLogs = EmployeeAttendanceLog::model()->findAll(array(
-                'condition' => 'employee_id = :employee_id AND log_date >= :since',
-                'params' => array(':employee_id' => $employee->id, ':since' => date('Y-m-d', strtotime('-6 days'))),
-                'order' => 'log_datetime DESC, id DESC',
-                'limit' => 20,
-            ));
-        }
+        $kioskAllowed = $this->checkKioskKey(true);
 
         $this->pageTitle = 'Absensi';
         $this->render('index', array(
-            'employee' => $employee,
-            'profile' => $profile,
-            'nextType' => $nextType,
-            'recentLogs' => $recentLogs,
+            'kioskAllowed' => $kioskAllowed,
         ));
     }
 
     /**
-     * Receives: log_type, latitude, longitude, accuracy, device_datetime, descriptor (JSON), photo (file).
+     * Receives: latitude, longitude, accuracy, device_datetime, descriptor (JSON), photo (file).
+     * Clock in or clock out is decided from the identified employee's last verified clock event.
      */
     public function actionSubmit() {
+        if (!$this->checkKioskKey(false)) {
+            $this->renderJson(array('ok' => false, 'message' => 'Perangkat ini belum diizinkan untuk absensi. Hubungi HRD.'), 403);
+        }
+
         $module = $this->module;
-        $employee = $module->getCurrentEmployee();
-        if ($employee === null) {
-            $this->renderJson(array('ok' => false, 'message' => 'Akun Anda belum terhubung dengan data karyawan. Hubungi HRD.'), 422);
-        }
+        $request = Yii::app()->request;
 
-        $profile = EmployeeFaceProfile::model()->findByAttributes(array('employee_id' => $employee->id));
-        $references = $profile === null ? array() : $profile->getDescriptorList();
-        if (empty($references)) {
-            $this->renderJson(array('ok' => false, 'message' => 'Wajah Anda belum didaftarkan. Minta HRD untuk mendaftarkan foto wajah Anda.'), 422);
-        }
-
-        $logType = Yii::app()->request->getPost('log_type');
-        if (!in_array($logType, array(EmployeeAttendanceLog::TYPE_IN, EmployeeAttendanceLog::TYPE_OUT), true)) {
-            $this->renderJson(array('ok' => false, 'message' => 'Jenis absensi tidak valid.'), 422);
-        }
-
-        $expectedType = EmployeeAttendanceLog::nextTypeFor($employee->id);
-        if ($logType !== $expectedType) {
-            $message = $logType === EmployeeAttendanceLog::TYPE_IN
-                ? 'Anda sudah absen masuk. Silakan absen pulang terlebih dahulu.'
-                : 'Anda belum absen masuk.';
-            $this->renderJson(array('ok' => false, 'message' => $message, 'next_type' => $expectedType), 422);
-        }
-
-        $latitude = Yii::app()->request->getPost('latitude');
-        $longitude = Yii::app()->request->getPost('longitude');
-        $accuracy = Yii::app()->request->getPost('accuracy');
+        $latitude = $request->getPost('latitude');
+        $longitude = $request->getPost('longitude');
+        $accuracy = $request->getPost('accuracy');
         if (!is_numeric($latitude) || !is_numeric($longitude) || abs($latitude) > 90 || abs($longitude) > 180) {
             $this->renderJson(array('ok' => false, 'message' => 'Lokasi GPS tidak tersedia. Aktifkan GPS dan izinkan akses lokasi.'), 422);
         }
@@ -78,9 +48,41 @@ class ClockController extends AttendanceController {
             $this->renderJson(array('ok' => false, 'message' => sprintf('Akurasi GPS terlalu rendah (%d m). Coba lagi di area terbuka.', round($accuracy))), 422);
         }
 
-        $descriptor = FaceMatcher::parseDescriptor(Yii::app()->request->getPost('descriptor'));
+        $descriptor = FaceMatcher::parseDescriptor($request->getPost('descriptor'));
         if ($descriptor === null) {
             $this->renderJson(array('ok' => false, 'message' => 'Wajah tidak terdeteksi. Pastikan wajah terlihat jelas di kamera.'), 422);
+        }
+
+        // Identify the employee from the photo.
+        $match = FaceMatcher::identify($descriptor, EmployeeFaceProfile::model()->findAll(), $module->matchThreshold, $module->identifyMargin);
+        if ($match['reason'] === 'no_profiles') {
+            $this->renderJson(array('ok' => false, 'message' => 'Belum ada wajah karyawan yang terdaftar. Hubungi HRD.'), 422);
+        }
+
+        $employee = null;
+        $logType = null;
+        if ($match['employee_id'] !== null) {
+            $employee = Employee::model()->findByPk($match['employee_id']);
+            if ($employee === null || (int) $employee->is_deleted === 1) {
+                $employee = null;
+                $match['reason'] = 'no_match';
+            }
+        }
+
+        if ($employee !== null) {
+            $last = EmployeeAttendanceLog::findLastVerified($employee->id);
+            if ($last !== null && $module->repeatWindowMinutes > 0 && strtotime($last->log_datetime) > time() - $module->repeatWindowMinutes * 60) {
+                $this->renderJson(array(
+                    'ok' => true,
+                    'repeat' => true,
+                    'message' => sprintf('%s, Anda sudah absen %s pada %s.', $employee->name, strtolower($last->getTypeLabel()), date('H:i', strtotime($last->log_datetime))),
+                    'employee' => $employee->name,
+                    'type' => $last->getTypeLabel(),
+                    'type_code' => $last->log_type,
+                    'time' => date('H:i', strtotime($last->log_datetime)),
+                ));
+            }
+            $logType = EmployeeAttendanceLog::nextTypeFor($employee->id);
         }
 
         $store = $this->getPhotoStore();
@@ -89,26 +91,23 @@ class ClockController extends AttendanceController {
             $this->renderJson(array('ok' => false, 'message' => 'Foto tidak valid. Silakan ambil foto ulang.'), 422);
         }
 
-        $distance = FaceMatcher::bestDistance($descriptor, $references);
-        $verified = $distance !== null && $distance <= $module->matchThreshold;
-
         $now = time();
-        $log = new EmployeeAttendanceLog;
-        $log->employee_id = $employee->id;
-        $log->user_id = Yii::app()->user->id;
-        $log->branch_id = $employee->branch_id;
+        $log = new EmployeeAttendanceLog($employee !== null ? 'verified' : 'insert');
+        $log->employee_id = $employee !== null ? $employee->id : null;
+        $log->user_id = $employee !== null ? $module->findUserIdForEmployee($employee) : null;
+        $log->branch_id = $employee !== null ? $employee->branch_id : null;
         $log->log_type = $logType;
         $log->log_date = date('Y-m-d', $now);
         $log->log_datetime = date('Y-m-d H:i:s', $now);
-        $log->device_datetime = substr((string) Yii::app()->request->getPost('device_datetime'), 0, 40);
+        $log->device_datetime = substr((string) $request->getPost('device_datetime'), 0, 40);
         $log->latitude = round((float) $latitude, 7);
         $log->longitude = round((float) $longitude, 7);
         $log->location_accuracy = is_numeric($accuracy) ? round((float) $accuracy, 2) : null;
         $log->photo_file = $photoFile;
-        $log->face_distance = round($distance, 4);
-        $log->verification_status = $verified ? EmployeeAttendanceLog::STATUS_VERIFIED : EmployeeAttendanceLog::STATUS_REJECTED;
-        $log->ip_address = Yii::app()->request->userHostAddress;
-        $log->user_agent = substr((string) Yii::app()->request->userAgent, 0, 255);
+        $log->face_distance = $match['distance'] === null ? null : round($match['distance'], 4);
+        $log->verification_status = $employee !== null ? EmployeeAttendanceLog::STATUS_VERIFIED : EmployeeAttendanceLog::STATUS_REJECTED;
+        $log->ip_address = $request->userHostAddress;
+        $log->user_agent = substr((string) $request->userAgent, 0, 255);
 
         if (!$log->save()) {
             $store->delete($photoFile);
@@ -116,39 +115,49 @@ class ClockController extends AttendanceController {
             $this->renderJson(array('ok' => false, 'message' => 'Gagal menyimpan absensi. Silakan coba lagi.'), 500);
         }
 
-        if (!$verified) {
-            $this->renderJson(array(
-                'ok' => false,
-                'message' => 'Wajah tidak cocok dengan data karyawan. Absensi ditolak, silakan coba lagi dengan pencahayaan yang baik.',
-                'distance' => $log->face_distance,
-            ), 422);
+        if ($employee === null) {
+            $message = $match['reason'] === 'ambiguous'
+                ? 'Wajah mirip dengan lebih dari satu karyawan. Silakan foto ulang dengan wajah menghadap kamera.'
+                : 'Wajah tidak dikenali. Pastikan wajah Anda sudah didaftarkan HRD, lalu coba lagi dengan pencahayaan yang baik.';
+            $this->renderJson(array('ok' => false, 'message' => $message), 422);
         }
 
         $this->renderJson(array(
             'ok' => true,
-            'message' => sprintf('Absen %s berhasil pada %s.', strtolower($log->getTypeLabel()), date('H:i', $now)),
-            'next_type' => EmployeeAttendanceLog::nextTypeFor($employee->id),
-            'log' => array(
-                'type' => $log->getTypeLabel(),
-                'time' => date('d/m/Y H:i:s', $now),
-                'distance' => $log->face_distance,
-            ),
+            'message' => sprintf('Absen %s berhasil: %s, %s.', strtolower($log->getTypeLabel()), $employee->name, date('H:i', $now)),
+            'employee' => $employee->name,
+            'type' => $log->getTypeLabel(),
+            'type_code' => $log->log_type,
+            'time' => date('H:i', $now),
         ));
     }
 
     /**
-     * Streams a clock in/out photo to its owner or to HR.
+     * When a kiosk key is configured, only devices that opened the page with ?key=<secret> may clock in/out.
+     * @param boolean $acceptQuery whether a key in the URL may register this device.
      */
-    public function actionPhoto($id) {
-        $log = EmployeeAttendanceLog::model()->findByPk((int) $id);
-        if ($log === null) {
-            throw new CHttpException(404, 'Data tidak ditemukan.');
-        }
-        if ((int) $log->user_id !== (int) Yii::app()->user->id && !$this->module->isAdmin()) {
-            throw new CHttpException(403, 'Anda tidak memiliki akses ke foto ini.');
+    private function checkKioskKey($acceptQuery) {
+        $secret = (string) $this->module->kioskKey;
+        if ($secret === '') {
+            return true;
         }
 
-        $this->getPhotoStore()->stream($log->photo_file);
+        $expected = hash_hmac('sha256', 'attendance-kiosk', $secret);
+        $cookies = Yii::app()->request->cookies;
+
+        if ($acceptQuery) {
+            $key = Yii::app()->request->getQuery('key');
+            if (is_string($key) && hash_equals($secret, $key)) {
+                $cookie = new CHttpCookie(self::KIOSK_COOKIE, $expected);
+                $cookie->expire = time() + 3600 * 24 * 365;
+                $cookie->httpOnly = true;
+                $cookie->secure = Yii::app()->request->isSecureConnection;
+                $cookies[self::KIOSK_COOKIE] = $cookie;
+                return true;
+            }
+        }
+
+        return isset($cookies[self::KIOSK_COOKIE]) && hash_equals($expected, (string) $cookies[self::KIOSK_COOKIE]->value);
     }
 
 }

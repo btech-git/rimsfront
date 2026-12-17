@@ -46,6 +46,18 @@ class LogController extends AttendanceController {
     }
 
     /**
+     * Streams a clock in/out photo.
+     */
+    public function actionPhoto($id) {
+        $log = EmployeeAttendanceLog::model()->findByPk((int) $id);
+        if ($log === null) {
+            throw new CHttpException(404, 'Data tidak ditemukan.');
+        }
+
+        $this->getPhotoStore()->stream($log->photo_file);
+    }
+
+    /**
      * @return EmployeeAttendanceLog
      */
     private function buildFilter() {

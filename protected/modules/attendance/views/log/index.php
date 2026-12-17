@@ -27,13 +27,13 @@
             <tr class="<?php echo $log->verification_status === EmployeeAttendanceLog::STATUS_REJECTED ? 'table-danger' : ''; ?>">
                 <td>
                     <a href="<?php echo $this->createUrl('view', array('id' => $log->id)); ?>">
-                        <img src="<?php echo $this->createUrl('clock/photo', array('id' => $log->id)); ?>" class="rounded" style="width: 48px; height: 48px; object-fit: cover" alt="" loading="lazy" />
+                        <img src="<?php echo $this->createUrl('photo', array('id' => $log->id)); ?>" class="rounded" style="width: 48px; height: 48px; object-fit: cover" alt="" loading="lazy" />
                     </a>
                 </td>
                 <td class="text-nowrap"><?php echo CHtml::encode(date('d/m/Y H:i:s', strtotime($log->log_datetime))); ?></td>
-                <td><?php echo CHtml::encode($log->employee ? $log->employee->name : '#' . $log->employee_id); ?></td>
+                <td><?php echo CHtml::encode($log->getEmployeeName()); ?></td>
                 <td><?php echo CHtml::encode($log->branch ? $log->branch->name : ''); ?></td>
-                <td><span class="badge <?php echo $log->log_type === EmployeeAttendanceLog::TYPE_IN ? 'bg-success' : 'bg-danger'; ?>"><?php echo CHtml::encode($log->getTypeLabel()); ?></span></td>
+                <td><span class="badge <?php echo $log->log_type === EmployeeAttendanceLog::TYPE_IN ? 'bg-success' : ($log->log_type === EmployeeAttendanceLog::TYPE_OUT ? 'bg-danger' : 'bg-secondary'); ?>"><?php echo CHtml::encode($log->getTypeLabel()); ?></span></td>
                 <td>
                     <?php echo CHtml::encode($log->getStatusLabel()); ?>
                     <span class="text-muted">(<?php echo CHtml::encode($log->face_distance); ?>)</span>

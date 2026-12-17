@@ -1,4 +1,5 @@
--- Attendance module (photo + face verification + GPS clock in/out)
+-- Attendance module (photo + face identification + GPS clock in/out)
+-- Clock in/out needs no login: the employee is identified by matching the photo against enrolled faces.
 -- Run once against the RIMS database (raperind_db).
 
 CREATE TABLE IF NOT EXISTS `rims_employee_face_profile` (
@@ -16,10 +17,10 @@ CREATE TABLE IF NOT EXISTS `rims_employee_face_profile` (
 
 CREATE TABLE IF NOT EXISTS `rims_employee_attendance_log` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
-    `employee_id` INT(11) NOT NULL,
-    `user_id` INT(11) NOT NULL,
+    `employee_id` INT(11) NULL DEFAULT NULL COMMENT 'Employee identified from the photo; NULL when no enrolled face matched',
+    `user_id` INT(11) NULL DEFAULT NULL COMMENT 'Login of the identified employee, if they have one',
     `branch_id` INT(11) NULL DEFAULT NULL,
-    `log_type` VARCHAR(3) NOT NULL COMMENT 'in | out',
+    `log_type` VARCHAR(3) NULL DEFAULT NULL COMMENT 'in | out, chosen from the employee''s last clock event; NULL for unrecognised faces',
     `log_date` DATE NOT NULL,
     `log_datetime` DATETIME NOT NULL COMMENT 'Server time (Asia/Jakarta)',
     `device_datetime` VARCHAR(40) NULL DEFAULT NULL COMMENT 'Time reported by the phone, for audit only',
@@ -41,3 +42,9 @@ CREATE TABLE IF NOT EXISTS `rims_employee_attendance_log` (
 -- Users with the 'director' role or the superuser flag already have access.
 INSERT IGNORE INTO `AuthItem2` (`name`, `type`, `description`, `bizrule`, `data`)
 VALUES ('attendanceAdmin', 2, 'Kelola absensi karyawan (daftar wajah, laporan)', NULL, 'N;');
+
+-- Upgrade from the first version of this module (login-based clock in/out):
+-- ALTER TABLE `rims_employee_attendance_log`
+--     MODIFY `employee_id` INT(11) NULL DEFAULT NULL,
+--     MODIFY `user_id` INT(11) NULL DEFAULT NULL,
+--     MODIFY `log_type` VARCHAR(3) NULL DEFAULT NULL;
