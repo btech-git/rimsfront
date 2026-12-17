@@ -55,7 +55,7 @@ $baseUrl = Yii::app()->request->baseUrl;
     var config = {
         modelUrl: <?php echo CJSON::encode($this->module->getModelBaseUrl()); ?>,
         submitUrl: <?php echo CJSON::encode($this->createUrl('submit')); ?>,
-        maxAccuracy: <?php echo (int) $this->module->maxLocationAccuracy; ?>,
+        warnAccuracy: <?php echo (int) $this->module->warnLocationAccuracy; ?>,
         resetAfterMs: 6000
     };
 
@@ -107,9 +107,9 @@ $baseUrl = Yii::app()->request->baseUrl;
     function updateLocation() {
         return AttendanceFace.getLocation(20000).then(function (location) {
             state.location = location;
-            var good = !config.maxAccuracy || location.accuracy <= config.maxAccuracy;
-            setStatus('status-location', good, 'Lokasi: ' + location.latitude.toFixed(5) + ', ' + location.longitude.toFixed(5) +
-                ' (akurasi ' + Math.round(location.accuracy) + ' m)' + (good ? '' : ' - kurang akurat'));
+            var precise = !config.warnAccuracy || location.accuracy <= config.warnAccuracy;
+            setStatus('status-location', true, 'Lokasi: ' + location.latitude.toFixed(5) + ', ' + location.longitude.toFixed(5) +
+                ' (akurasi ' + Math.round(location.accuracy) + ' m' + (precise ? '' : ', perkiraan') + ')');
             refreshButton();
             return location;
         }, function (error) {

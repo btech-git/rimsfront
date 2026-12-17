@@ -6,7 +6,7 @@
  * Configure in protected/config/main.php, for example:
  *   'attendance' => array(
  *       'matchThreshold' => 0.5,
- *       'maxLocationAccuracy' => 300,
+ *       'maxLocationAccuracy' => 0,
  *   ),
  */
 class AttendanceModule extends CWebModule {
@@ -14,8 +14,14 @@ class AttendanceModule extends CWebModule {
     /** @var float maximum Euclidean descriptor distance that counts as the same person (face-api default is 0.6; lower is stricter). */
     public $matchThreshold = 0.5;
 
-    /** @var integer reject a clock in/out whose GPS accuracy is worse than this many meters. 0 disables the check. */
-    public $maxLocationAccuracy = 300;
+    /**
+     * @var integer reject a clock in/out whose GPS accuracy is worse than this many meters. 0 (default) never rejects:
+     * laptops and phones indoors often report Wi-Fi/IP location with an accuracy of 1-5 km.
+     */
+    public $maxLocationAccuracy = 0;
+
+    /** @var integer accuracy (meters) above which a location is flagged as approximate to the employee and in HR reports. */
+    public $warnLocationAccuracy = 300;
 
     /**
      * @var float when identifying who is in the photo, the best match must be at least this much closer

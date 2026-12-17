@@ -41,7 +41,8 @@
                 <td class="text-nowrap">
                     <?php echo CHtml::link('<i class="bi-geo-alt"></i> ' . CHtml::encode(round($log->latitude, 5) . ', ' . round($log->longitude, 5)), $log->getMapUrl(), array('target' => '_blank', 'rel' => 'noopener')); ?>
                     <?php if ($log->location_accuracy !== null): ?>
-                        <span class="text-muted">&plusmn;<?php echo (int) round($log->location_accuracy); ?> m</span>
+                        <?php $approximate = $this->module->warnLocationAccuracy > 0 && $log->location_accuracy > $this->module->warnLocationAccuracy; ?>
+                        <span class="<?php echo $approximate ? 'badge bg-warning text-dark' : 'text-muted'; ?>" title="<?php echo $approximate ? 'Lokasi perkiraan (bukan GPS)' : ''; ?>">&plusmn;<?php echo (int) round($log->location_accuracy); ?> m</span>
                     <?php endif; ?>
                 </td>
                 <td><?php echo CHtml::link('Detail', array('view', 'id' => $log->id), array('class' => 'btn btn-sm btn-outline-secondary')); ?></td>

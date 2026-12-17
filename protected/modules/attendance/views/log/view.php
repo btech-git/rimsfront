@@ -38,7 +38,15 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlenco
                 </td>
             </tr>
             <tr><th>Koordinat</th><td><?php echo CHtml::link(CHtml::encode($log->latitude . ', ' . $log->longitude), $log->getMapUrl(), array('target' => '_blank', 'rel' => 'noopener')); ?></td></tr>
-            <tr><th>Akurasi GPS</th><td><?php echo $log->location_accuracy !== null ? (int) round($log->location_accuracy) . ' m' : '-'; ?></td></tr>
+            <tr>
+                <th>Akurasi GPS</th>
+                <td>
+                    <?php echo $log->location_accuracy !== null ? (int) round($log->location_accuracy) . ' m' : '-'; ?>
+                    <?php if ($this->module->warnLocationAccuracy > 0 && $log->location_accuracy > $this->module->warnLocationAccuracy): ?>
+                        <span class="badge bg-warning text-dark">Lokasi perkiraan</span>
+                    <?php endif; ?>
+                </td>
+            </tr>
             <tr><th>IP</th><td><?php echo CHtml::encode($log->ip_address); ?></td></tr>
             <tr><th>Perangkat</th><td class="small text-break"><?php echo CHtml::encode($log->user_agent); ?></td></tr>
         </table>

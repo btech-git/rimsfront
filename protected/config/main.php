@@ -29,8 +29,10 @@ return array(
         'attendance' => array(
             // Face distance at or below this counts as a match (face-api.js default 0.6, lower is stricter).
             'matchThreshold' => 0.5,
-            // Reject clock in/out when the phone's GPS accuracy is worse than this (meters). 0 disables.
-            'maxLocationAccuracy' => 300,
+            // Reject clock in/out when GPS accuracy is worse than this (meters). 0 = never reject, just record and flag it.
+            'maxLocationAccuracy' => 0,
+            // Locations less accurate than this (meters) are flagged as approximate in the HR log.
+            'warnLocationAccuracy' => 300,
             // RBAC items allowed to enroll faces and read reports (superusers always can).
             'adminRoles' => array('director', 'attendanceAdmin'),
             // The best face match must beat the next closest employee by this much, otherwise it is rejected as ambiguous.
