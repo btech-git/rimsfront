@@ -6,7 +6,8 @@
  * @property integer $id
  * @property integer $employee_id null when the photo matched no enrolled employee
  * @property integer $user_id login of the identified employee, if any
- * @property integer $branch_id
+ * @property integer $branch_id branch of the clock device
+ * @property integer $device_id
  * @property string $log_type in | out
  * @property string $log_date
  * @property string $log_datetime
@@ -42,7 +43,7 @@ class EmployeeAttendanceLog extends CActiveRecord {
     public function rules() {
         return array(
             array('log_date, log_datetime, latitude, longitude, photo_file, verification_status', 'required'),
-            array('employee_id, user_id, branch_id', 'numerical', 'integerOnly' => true),
+            array('employee_id, user_id, branch_id, device_id', 'numerical', 'integerOnly' => true),
             array('log_type', 'in', 'range' => array(self::TYPE_IN, self::TYPE_OUT), 'allowEmpty' => true),
             array('employee_id, log_type', 'required', 'on' => 'verified'),
             array('verification_status', 'in', 'range' => array(self::STATUS_VERIFIED, self::STATUS_REJECTED)),
@@ -61,6 +62,7 @@ class EmployeeAttendanceLog extends CActiveRecord {
         return array(
             'employee' => array(self::BELONGS_TO, 'Employee', 'employee_id'),
             'branch' => array(self::BELONGS_TO, 'Branch', 'branch_id'),
+            'device' => array(self::BELONGS_TO, 'AttendanceDevice', 'device_id'),
         );
     }
 
@@ -141,7 +143,7 @@ class EmployeeAttendanceLog extends CActiveRecord {
 
     public function search() {
         $criteria = new CDbCriteria;
-        $criteria->with = array('employee', 'branch');
+        $criteria->with = array('employee', 'branch', 'device');
         $criteria->together = true;
 
         $criteria->compare('t.employee_id', $this->employee_id);

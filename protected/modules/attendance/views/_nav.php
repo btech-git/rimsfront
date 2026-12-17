@@ -10,6 +10,9 @@
     <li class="nav-item">
         <?php echo CHtml::link('Daftar Wajah', array('/attendance/enroll/index'), array('class' => 'nav-link' . ($this->id === 'enroll' ? ' active' : ''))); ?>
     </li>
+    <li class="nav-item">
+        <?php echo CHtml::link('Perangkat', array('/attendance/device/index'), array('class' => 'nav-link' . ($this->id === 'device' ? ' active' : ''))); ?>
+    </li>
     <li class="nav-item ms-auto">
         <?php echo CHtml::link('<i class="bi-camera"></i> Halaman Absen', array('/attendance/clock/index'), array('class' => 'nav-link')); ?>
     </li>

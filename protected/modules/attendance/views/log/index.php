@@ -32,7 +32,10 @@
                 </td>
                 <td class="text-nowrap"><?php echo CHtml::encode(date('d/m/Y H:i:s', strtotime($log->log_datetime))); ?></td>
                 <td><?php echo CHtml::encode($log->getEmployeeName()); ?></td>
-                <td><?php echo CHtml::encode($log->branch ? $log->branch->name : ''); ?></td>
+                <td>
+                    <?php echo CHtml::encode($log->branch ? $log->branch->name : ''); ?>
+                    <?php if ($log->device): ?><div class="text-muted"><?php echo CHtml::encode($log->device->name); ?></div><?php endif; ?>
+                </td>
                 <td><span class="badge <?php echo $log->log_type === EmployeeAttendanceLog::TYPE_IN ? 'bg-success' : ($log->log_type === EmployeeAttendanceLog::TYPE_OUT ? 'bg-danger' : 'bg-secondary'); ?>"><?php echo CHtml::encode($log->getTypeLabel()); ?></span></td>
                 <td>
                     <?php echo CHtml::encode($log->getStatusLabel()); ?>

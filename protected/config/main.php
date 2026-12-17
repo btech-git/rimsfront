@@ -37,8 +37,8 @@ return array(
             'adminRoles' => array('director', 'attendanceAdmin'),
             // The best face match must beat the next closest employee by this much, otherwise it is rejected as ambiguous.
             'identifyMargin' => 0.06,
-            // Optional: lock the public clock page to approved devices. Open attendance/clock/index&key=<value> once on each device.
-            'kioskKey' => '',
+            // false: a clock device only recognises employees of its own branch. true: all enrolled employees.
+            'matchAllBranches' => false,
         ),
     ),
     // application components

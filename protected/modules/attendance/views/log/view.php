@@ -26,7 +26,7 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlenco
     <div class="col-md-5">
         <table class="table table-sm">
             <tr><th>Karyawan</th><td><?php echo CHtml::encode($log->getEmployeeName()); ?></td></tr>
-            <tr><th>Cabang</th><td><?php echo CHtml::encode($log->branch ? $log->branch->name : ''); ?></td></tr>
+            <tr><th>Cabang (perangkat)</th><td><?php echo CHtml::encode(($log->branch ? $log->branch->name : '') . ($log->device ? ' - ' . $log->device->name : '')); ?></td></tr>
             <tr><th>Jenis</th><td><?php echo CHtml::encode($log->getTypeLabel()); ?></td></tr>
             <tr><th>Waktu server</th><td><?php echo CHtml::encode(date('d/m/Y H:i:s', strtotime($log->log_datetime))); ?></td></tr>
             <tr><th>Waktu perangkat</th><td><?php echo CHtml::encode($log->device_datetime); ?></td></tr>

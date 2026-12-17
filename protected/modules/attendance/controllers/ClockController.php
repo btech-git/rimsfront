@@ -1,13 +1,11 @@
 <?php
 
 /**
- * Public clock in / clock out page (no login).
- * The employee takes a selfie; the server identifies who it is by comparing the face with every enrolled
- * face in the employee master data, then stores the attendance with GPS + time under that employee.
+ * Public clock in / clock out page (no login), used on phones or tablets that HR registered for a branch.
+ * The employee takes a selfie; the server identifies who it is by comparing the face with the enrolled
+ * faces of that branch's employees, then stores the attendance with GPS + time + branch under that employee.
  */
 class ClockController extends AttendanceController {
-
-    const KIOSK_COOKIE = 'rims_attendance_kiosk';
 
     public $layout = 'mobile';
 
@@ -18,11 +16,9 @@ class ClockController extends AttendanceController {
     }
 
     public function actionIndex() {
-        $kioskAllowed = $this->checkKioskKey(true);
-
         $this->pageTitle = 'Absensi';
         $this->render('index', array(
-            'kioskAllowed' => $kioskAllowed,
+            'device' => AttendanceDevice::findCurrent(),
         ));
     }
 
@@ -31,8 +27,9 @@ class ClockController extends AttendanceController {
      * Clock in or clock out is decided from the identified employee's last verified clock event.
      */
     public function actionSubmit() {
-        if (!$this->checkKioskKey(false)) {
-            $this->renderJson(array('ok' => false, 'message' => 'Perangkat ini belum diizinkan untuk absensi. Hubungi HRD.'), 403);
+        $device = AttendanceDevice::findCurrent();
+        if ($device === null) {
+            $this->renderJson(array('ok' => false, 'message' => 'Perangkat ini belum didaftarkan untuk absensi. Hubungi HRD.'), 403);
         }
 
         $module = $this->module;
@@ -54,9 +51,9 @@ class ClockController extends AttendanceController {
         }
 
         // Identify the employee from the photo.
-        $match = FaceMatcher::identify($descriptor, EmployeeFaceProfile::model()->findAll(), $module->matchThreshold, $module->identifyMargin);
+        $match = FaceMatcher::identify($descriptor, $this->candidateProfiles($device), $module->matchThreshold, $module->identifyMargin);
         if ($match['reason'] === 'no_profiles') {
-            $this->renderJson(array('ok' => false, 'message' => 'Belum ada wajah karyawan yang terdaftar. Hubungi HRD.'), 422);
+            $this->renderJson(array('ok' => false, 'message' => 'Belum ada wajah karyawan cabang ' . $device->getBranchName() . ' yang terdaftar. Hubungi HRD.'), 422);
         }
 
         $employee = null;
@@ -95,7 +92,8 @@ class ClockController extends AttendanceController {
         $log = new EmployeeAttendanceLog($employee !== null ? 'verified' : 'insert');
         $log->employee_id = $employee !== null ? $employee->id : null;
         $log->user_id = $employee !== null ? $module->findUserIdForEmployee($employee) : null;
-        $log->branch_id = $employee !== null ? $employee->branch_id : null;
+        $log->branch_id = $device->branch_id;
+        $log->device_id = $device->id;
         $log->log_type = $logType;
         $log->log_date = date('Y-m-d', $now);
         $log->log_datetime = date('Y-m-d H:i:s', $now);
@@ -109,6 +107,8 @@ class ClockController extends AttendanceController {
         $log->ip_address = $request->userHostAddress;
         $log->user_agent = substr((string) $request->userAgent, 0, 255);
 
+        $device->touch();
+
         if (!$log->save()) {
             $store->delete($photoFile);
             Yii::log('Attendance log not saved: ' . CJSON::encode($log->getErrors()), CLogger::LEVEL_ERROR, 'attendance');
@@ -118,7 +118,9 @@ class ClockController extends AttendanceController {
         if ($employee === null) {
             $message = $match['reason'] === 'ambiguous'
                 ? 'Wajah mirip dengan lebih dari satu karyawan. Silakan foto ulang dengan wajah menghadap kamera.'
-                : 'Wajah tidak dikenali. Pastikan wajah Anda sudah didaftarkan HRD, lalu coba lagi dengan pencahayaan yang baik.';
+                : ($this->module->matchAllBranches
+                    ? 'Wajah tidak dikenali. Pastikan wajah Anda sudah didaftarkan HRD, lalu coba lagi dengan pencahayaan yang baik.'
+                    : 'Wajah tidak dikenali sebagai karyawan cabang ' . $device->getBranchName() . '. Pastikan Anda absen di cabang sendiri dan wajah sudah didaftarkan HRD.');
             $this->renderJson(array('ok' => false, 'message' => $message), 422);
         }
 
@@ -133,31 +135,16 @@ class ClockController extends AttendanceController {
     }
 
     /**
-     * When a kiosk key is configured, only devices that opened the page with ?key=<secret> may clock in/out.
-     * @param boolean $acceptQuery whether a key in the URL may register this device.
+     * @return EmployeeFaceProfile[] enrolled faces this device may recognise.
      */
-    private function checkKioskKey($acceptQuery) {
-        $secret = (string) $this->module->kioskKey;
-        if ($secret === '') {
-            return true;
+    private function candidateProfiles($device) {
+        if ($this->module->matchAllBranches) {
+            return EmployeeFaceProfile::model()->findAll();
         }
 
-        $expected = hash_hmac('sha256', 'attendance-kiosk', $secret);
-        $cookies = Yii::app()->request->cookies;
-
-        if ($acceptQuery) {
-            $key = Yii::app()->request->getQuery('key');
-            if (is_string($key) && hash_equals($secret, $key)) {
-                $cookie = new CHttpCookie(self::KIOSK_COOKIE, $expected);
-                $cookie->expire = time() + 3600 * 24 * 365;
-                $cookie->httpOnly = true;
-                $cookie->secure = Yii::app()->request->isSecureConnection;
-                $cookies[self::KIOSK_COOKIE] = $cookie;
-                return true;
-            }
-        }
-
-        return isset($cookies[self::KIOSK_COOKIE]) && hash_equals($expected, (string) $cookies[self::KIOSK_COOKIE]->value);
+        return EmployeeFaceProfile::model()->with(array(
+            'employee' => array('select' => false, 'joinType' => 'INNER JOIN'),
+        ))->findAll('employee.branch_id = :branch_id AND (employee.is_deleted = 0 OR employee.is_deleted IS NULL)', array(':branch_id' => $device->branch_id));
     }
 
 }

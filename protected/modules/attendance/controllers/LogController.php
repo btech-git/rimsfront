@@ -33,7 +33,7 @@ class LogController extends AttendanceController {
     }
 
     public function actionView($id) {
-        $log = EmployeeAttendanceLog::model()->with('employee', 'branch')->findByPk((int) $id);
+        $log = EmployeeAttendanceLog::model()->with('employee', 'branch', 'device')->findByPk((int) $id);
         if ($log === null) {
             throw new CHttpException(404, 'Data tidak ditemukan.');
         }

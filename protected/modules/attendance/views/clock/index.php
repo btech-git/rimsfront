@@ -1,15 +1,22 @@
 <?php
 /* @var $this ClockController */
-/* @var $kioskAllowed boolean */
+/* @var $device AttendanceDevice|null */
 $baseUrl = Yii::app()->request->baseUrl;
 ?>
 
-<?php if (!$kioskAllowed): ?>
+<?php if ($device === null): ?>
     <div class="alert alert-warning">
-        Perangkat ini belum diizinkan untuk absensi. Minta HRD membuka tautan absensi khusus perangkat di sini.
+        Perangkat ini belum didaftarkan sebagai perangkat absensi.
+        HRD perlu login di perangkat ini lalu mendaftarkannya ke cabang.
+    </div>
+    <div class="d-grid">
+        <?php echo CHtml::link('<i class="bi-tablet"></i> Daftarkan perangkat ini (HRD)', array('device/register'), array('class' => 'btn btn-outline-primary')); ?>
     </div>
 <?php else: ?>
     <div class="text-center mb-2">
+        <div class="badge bg-primary-subtle text-primary-emphasis mb-1">
+            <i class="bi-building"></i> <?php echo CHtml::encode($device->getBranchName()); ?> &middot; <?php echo CHtml::encode($device->name); ?>
+        </div>
         <div id="clock-now" class="display-6 fw-bold font-monospace"><?php echo date('H:i:s'); ?></div>
         <div class="text-muted small"><?php echo Yii::app()->dateFormatter->format('EEEE, d MMMM yyyy', time()); ?></div>
     </div>

@@ -33,10 +33,10 @@ class AttendanceModule extends CWebModule {
     public $repeatWindowMinutes = 2;
 
     /**
-     * @var string optional secret that locks the public clock page to approved devices.
-     * When set, open attendance/clock/index&key=<secret> once on each device (it is remembered in a cookie).
+     * @var boolean false (default): a clock device only recognises employees of its own branch.
+     * true: it recognises every enrolled employee (for staff who move between branches).
      */
-    public $kioskKey = '';
+    public $matchAllBranches = false;
 
     /** @var integer maximum accepted photo size in bytes. */
     public $maxPhotoSize = 2097152;
