@@ -26,7 +26,21 @@ class SiteController extends Controller {
         if (Yii::app()->user->isGuest) {
             $this->redirect(array('login'));
         }
-                
+
+        // Attendance is the only module in use for now. Users who don't manage it go to the clock page.
+        if (Yii::app()->hasModule('attendance')) {
+            $isAdmin = Yii::app()->getModule('attendance')->isAdmin();
+            $this->redirect(array($isAdmin ? '/attendance/log/index' : '/attendance/clock/index'));
+        }
+
+        $this->actionDashboard();
+    }
+
+    public function actionDashboard() {
+        if (Yii::app()->user->isGuest) {
+            $this->redirect(array('login'));
+        }
+
         $vehicle = Search::bind(new Vehicle('search'), isset($_GET['Vehicle']) ? $_GET['Vehicle'] : '');
         $product = Search::bind(new Product('search'), isset($_GET['Product']) ? $_GET['Product'] : '');
         $customer = Search::bind(new Customer('search'), isset($_GET['Customer']) ? $_GET['Customer'] : '');
@@ -54,7 +68,7 @@ class SiteController extends Controller {
         }
 
         if (isset($_GET['Product'])) {
-            $vehicle->attributes = $_GET['Product'];
+            $product->attributes = $_GET['Product'];
         }
         
         if (isset($_GET['Service'])) {
@@ -62,7 +76,7 @@ class SiteController extends Controller {
         }
         
         if (isset($_GET['ResetFilter'])) {
-            $this->redirect(array('marketing'));
+            $this->redirect(array('dashboard'));
         }
         
         $this->render('index', array(
@@ -210,8 +224,10 @@ class SiteController extends Controller {
         if ($error = Yii::app()->errorHandler->error) {
             if (Yii::app()->request->isAjaxRequest)
                 echo $error['message'];
-            else
+            else {
+                $this->layout = '//layouts/app';
                 $this->render('error', $error);
+            }
         }
     }
 
@@ -242,7 +258,7 @@ class SiteController extends Controller {
      * Displays the login page
      */
     public function actionLogin() {
-        $this->layout = '//layouts/main';
+        $this->layout = '//layouts/app';
         
         $model = new LoginForm;
 
