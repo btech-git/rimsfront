@@ -75,6 +75,27 @@
                                 </li>
                             <?php //endif; ?>
                                 
+                            <?php $isActive = Yii::app()->controller->module !== null && Yii::app()->controller->module->id === 'attendance' && Yii::app()->controller->id === 'clock'; ?>
+                            <li class="w-100 <?php if ($isActive): ?><?php echo $activeClass; ?><?php endif ;?>">
+                                <a href="<?php echo Yii::app()->createUrl('attendance/clock/index'); ?>" class="nav-link px-0 align-middle">
+                                    <span class="ps-1 d-none d-sm-inline <?php if ($isActive): ?><?php echo $activeTextClass; ?><?php else: ?><?php echo $inactiveTextClass; ?><?php endif ;?>">
+                                        Absensi
+                                    </span>
+                                </a>
+                            </li>
+
+                            <?php $attendanceModule = Yii::app()->hasModule('attendance') ? Yii::app()->getModule('attendance') : null; ?>
+                            <?php if (!Yii::app()->user->isGuest && $attendanceModule !== null && $attendanceModule->isAdmin()): ?>
+                                <?php $isActive = Yii::app()->controller->module !== null && Yii::app()->controller->module->id === 'attendance' && Yii::app()->controller->id !== 'clock'; ?>
+                                <li class="w-100 <?php if ($isActive): ?><?php echo $activeClass; ?><?php endif ;?>">
+                                    <a href="<?php echo Yii::app()->createUrl('attendance/log/index'); ?>" class="nav-link px-0 align-middle">
+                                        <span class="ps-1 d-none d-sm-inline <?php if ($isActive): ?><?php echo $activeTextClass; ?><?php else: ?><?php echo $inactiveTextClass; ?><?php endif ;?>">
+                                            Laporan Absensi
+                                        </span>
+                                    </a>
+                                </li>
+                            <?php endif; ?>
+
                             <li>----------------------------------------</li>
                                 
                             <?php /*$isAuthorized = Yii::app()->user->checkAccess('registrationTransactionFrontCreate') || 

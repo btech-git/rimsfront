@@ -26,6 +26,20 @@ return array(
         ),
         'frontEnd',
         'master',
+        'attendance' => array(
+            // Face distance at or below this counts as a match (face-api.js default 0.6, lower is stricter).
+            'matchThreshold' => 0.5,
+            // Reject clock in/out when GPS accuracy is worse than this (meters). 0 = never reject, just record and flag it.
+            'maxLocationAccuracy' => 0,
+            // Locations less accurate than this (meters) are flagged as approximate in the HR log.
+            'warnLocationAccuracy' => 300,
+            // RBAC items allowed to enroll faces and read reports (superusers always can).
+            'adminRoles' => array('director', 'attendanceAdmin'),
+            // The best face match must beat the next closest employee by this much, otherwise it is rejected as ambiguous.
+            'identifyMargin' => 0.06,
+            // false: a clock device only recognises employees of its own branch. true: all enrolled employees.
+            'matchAllBranches' => false,
+        ),
     ),
     // application components
     'components' => array(
