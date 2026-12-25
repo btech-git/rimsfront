@@ -20,7 +20,7 @@ return array(
 
         'gii' => array(
             'class' => 'system.gii.GiiModule',
-            'password' => 'rims123',
+            'password' => '',
             // If removed, Gii defaults to localhost only. Edit carefully to taste.
             'ipFilters' => array('127.0.0.1', '::1'),
         ),
@@ -73,7 +73,7 @@ return array(
             'connectionString' => 'mysql:host=localhost;dbname=raperind_db',
             'emulatePrepare' => true,
             'username' => 'root',
-            'password' => 'Strike*Force1',
+            'password' => '',
             'charset' => 'utf8',
         ),
         'errorHandler' => array(
