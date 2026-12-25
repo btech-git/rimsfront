@@ -7,7 +7,7 @@
 <div class="page-header">
     <h1 class="page-title">Log Absensi</h1>
 </div>
-<?php $this->renderPartial('/_nav'); ?>
+<?php $this->renderPartial('/_messages'); ?>
 <?php $this->renderPartial('_filter', array('model' => $model, 'branches' => $branches, 'showStatus' => true)); ?>
 
 <div class="table-responsive table-list">
@@ -60,4 +60,4 @@
 </table>
 </div>
 <div class="text-muted small mb-2">Total <?php echo (int) $dataProvider->getTotalItemCount(); ?> data. Angka dalam kurung adalah jarak wajah (batas cocok: <?php echo CHtml::encode($this->module->matchThreshold); ?>, makin kecil makin mirip).</div>
-<?php $this->widget('CLinkPager', array('pages' => $dataProvider->pagination, 'header' => '', 'htmlOptions' => array('class' => 'pagination pagination-sm'), 'selectedPageCssClass' => 'active', 'cssFile' => false)); ?>
+<?php $this->widget('CLinkPager', array('pages' => $dataProvider->pagination, 'header' => '', 'htmlOptions' => array('class' => 'yiiPager'), 'cssFile' => false)); ?>

@@ -1,11 +1,11 @@
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($saleEstimationHeaderDataProvider); ?>
 </div>
 
-<div class="table-responsive table-list" id="sale-estimation-data-grid">
+<div class="table-responsive" id="sale-estimation-data-grid">
     <table class="table table-sm table-bordered table-hover" id="sale-estimation-data-table">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th>Estimasi #</th>
                 <th>Tanggal</th>
                 <th>Customer</th>
@@ -30,7 +30,7 @@
                     </td>
                     <td><?php echo CHtml::encode(CHtml::value($saleEstimationHeader, 'vehicle_mileage')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($saleEstimationHeader, 'problem')); ?></td>
-                    <td><?php echo CHtml::link('<i class="bi-plus-lg"></i> Tambah', array("create", "estimationId" => $saleEstimationHeader->id), array('class' => 'btn btn-primary btn-sm')); ?></td>
+                    <td><?php echo CHtml::link('<i class="bi-plus"></i> Add', array("create", "estimationId" => $saleEstimationHeader->id), array('class' => 'btn btn-primary btn-sm')); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

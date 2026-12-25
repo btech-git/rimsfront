@@ -13,12 +13,7 @@ $this->menu=array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Tambah Kendaraan</h1>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('admin'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
-    </div>
-</div>
+<h1>Create Vehicle</h1>
 
 <?php $this->renderPartial('_form', array(
     'model'=>$model,

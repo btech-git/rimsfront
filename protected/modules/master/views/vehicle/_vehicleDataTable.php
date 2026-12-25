@@ -1,19 +1,19 @@
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($vehicleDataProvider); ?>
 </div>
 
-<div class="table-responsive table-list" id="vehicle-data-grid">
+<div class="table-responsive" id="vehicle-data-grid">
     <table class="table table-sm table-bordered table-hover" id="vehicle-data-table">
         <thead>
-            <tr>
-                <th>ID</th>
-                <th>Plat #</th>
-                <th>Customer</th>
-                <th>Phone</th>
-                <th>Merk</th>
-                <th>Model</th>
-                <th>Tipe</th>
-                <th>Warna</th>
+            <tr class="table-primary">
+                <th style="text-align: center">ID</th>
+                <th style="text-align: center">Plat #</th>
+                <th style="text-align: center">Customer</th>
+                <th style="text-align: center">Phone</th>
+                <th style="text-align: center">Merk</th>
+                <th style="text-align: center">Model</th>
+                <th style="text-align: center">Tipe</th>
+                <th style="text-align: center">Warna</th>
                 <th></th>
             </tr>
         </thead>
@@ -30,8 +30,8 @@
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'carSubModel.name')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'color.name')); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-eye"></i>', array("view", "id" => $vehicle->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Lihat detail', 'aria-label' => 'Lihat detail')); ?>
-                        <?php echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $vehicle->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Ubah', 'aria-label' => 'Ubah')); ?>
+                        <?php echo CHtml::link('<i class="bi-search"></i>', array("view", "id" => $vehicle->id), array('class' => 'btn btn-info btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $vehicle->id), array('class' => 'btn btn-warning btn-sm')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

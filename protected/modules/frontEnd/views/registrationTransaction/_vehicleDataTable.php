@@ -1,19 +1,19 @@
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($vehicleDataProvider); ?>
 </div>
 
-<div class="table-responsive table-list" id="vehicle-data-grid">
+<div class="table-responsive" id="vehicle-data-grid">
     <table class="table table-sm table-bordered table-hover" id="vehicle-data-table">
         <thead>
-            <tr>
-                <th>ID</th>
-                <th>Plat #</th>
-                <th>Kendaraan</th>
-                <th>Warna</th>
-                <th>KM</th>
-                <th>Customer</th>
-                <th>Tipe</th>
-                <th>Status</th>
+            <tr class="table-primary">
+                <th style="text-align: center">ID</th>
+                <th style="text-align: center">Plat #</th>
+                <th style="text-align: center">Kendaraan</th>
+                <th style="text-align: center">Warna</th>
+                <th style="text-align: center">KM</th>
+                <th style="text-align: center">Customer</th>
+                <th style="text-align: center">Tipe</th>
+                <th style="text-align: center">Status</th>
                 <th style="width: 6%"></th>
             </tr>
         </thead>
@@ -35,8 +35,8 @@
                     </td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.name')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.customer_type')); ?></td>
-                    <td><?php echo Ui::status(CHtml::value($vehicle, 'status_location')); ?></td>
-                    <td><?php echo CHtml::link('<i class="bi-plus-lg"></i> Masuk', array("entryVehicle", "vehicleId" => $vehicle->id), array('class' => 'btn btn-primary btn-sm')); ?></td>
+                    <td><?php echo CHtml::encode(CHtml::value($vehicle, 'status_location')); ?></td>
+                    <td><?php echo CHtml::link('<i class="bi-plus"></i> Masuk', array("entryVehicle", "vehicleId" => $vehicle->id), array('class' => 'btn btn-success btn-sm')); ?></td>
 
                 </tr>
             <?php endforeach; ?>

@@ -10,7 +10,7 @@ $baseUrl = Yii::app()->request->baseUrl;
         <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('index'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
     </div>
 </div>
-<?php $this->renderPartial('/_nav'); ?>
+<?php $this->renderPartial('/_messages'); ?>
 
 <div class="row g-3">
     <div class="col-lg-6">

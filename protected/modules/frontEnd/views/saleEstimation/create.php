@@ -7,12 +7,18 @@ $this->breadcrumbs=array(
 	'Create',
 );
 ?>
-<div class="page-header d-print-none">
-    <h1 class="page-title">Buat Estimasi</h1>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("admin"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Create Estimasi Penjualan</h4>
+    </div>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php echo CHtml::link('Manage', array("admin"), array('class' => 'btn btn-info btn-sm')); ?>
+        </div>
     </div>
 </div>
+
+<hr />
 
 <div id="maincontent">
     <?php echo $this->renderPartial('_list', array(

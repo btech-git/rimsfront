@@ -53,8 +53,7 @@ class VehicleInspections extends CComponent {
 
         if (!empty($this->vehicleInspectionDetails)) {
             foreach ($this->vehicleInspectionDetails as $vehicleInspectionDetail) {
-                // The header id is filled in by flush(), after the header itself is saved.
-                $valid = $vehicleInspectionDetail->validate(array('section_id', 'module_id', 'checklist_type_id', 'checklist_module_id')) && $valid;
+                $valid = $vehicleInspectionDetail->validate() && $valid;
             }
         } else {
             $valid = true;
@@ -97,10 +96,7 @@ class VehicleInspections extends CComponent {
             $registration = RegistrationTransaction::model()->findByAttributes(array('work_order_number' => $this->header->work_order_number));
             if (!empty($registration)) {
                 $registrationRealization = RegistrationRealizationProcess::model()->findByAttributes(array('registration_transaction_id' => $registration->id, 'name' => 'Vehicle Inspection'));
-                if ($registrationRealization === null) {
-                    $registrationRealization = new RegistrationRealizationProcess();
-                }
-                $registrationRealization->registration_transaction_id = $registration->id;
+                $registrationRealization->registration_transaction_id = $this->header->id;
                 $registrationRealization->name = 'Vehicle Inspection';
                 $registrationRealization->checked = 1;
                 $registrationRealization->checked_by = Yii::app()->user->id;

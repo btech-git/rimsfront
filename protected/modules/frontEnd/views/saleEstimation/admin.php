@@ -8,9 +8,18 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Daftar Estimasi</h1>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Manage Estimasi</h4>
+    </div>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php //echo CHtml::link('Add', array("create"), array('class' => 'btn btn-success btn-sm')); ?>
+        </div>
+    </div>
 </div>
+
+<hr />
 
 <div id="sale_estimation_data_container">
     <?php $this->renderPartial('_saleEstimationDataTable', array(

@@ -443,15 +443,10 @@ class SaleEstimationController extends Controller {
             $dataProvider = $model->search();
 //            $dataProvider->criteria->addCondition('t.branch_id = :branch_id');
 //            $dataProvider->criteria->params[':branch_id'] = Yii::app()->user->branch_id;
-            $customerName = (isset($_POST['CustomerName'])) ? $_POST['CustomerName'] : '';
-            $plateNumber = (isset($_POST['PlateNumber'])) ? $_POST['PlateNumber'] : '';
-            Search::filterByCustomerAndPlate($dataProvider->criteria, $customerName, $plateNumber);
 
             $this->renderPartial('_saleEstimationDataTable', array(
                 'model' => $model,
                 'dataProvider' => $dataProvider,
-                'customerName' => $customerName,
-                'plateNumber' => $plateNumber,
             ));
         }
     }

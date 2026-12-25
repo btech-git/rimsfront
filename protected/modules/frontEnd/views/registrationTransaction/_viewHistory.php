@@ -1,9 +1,9 @@
 <fieldset>
     <?php $historyTransactions = RegistrationTransaction::model()->findAllByAttributes(array('vehicle_id'=>$model->vehicle_id), array('order' => 't.id DESC', 'limit' => 10)); ?>
 	
-    <table class="table table-bordered">
+    <table class="table table-bordered table-primary">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th>Transaction Number</th>
                 <th>Tanggal</th>
                 <th>Quick Service</th>

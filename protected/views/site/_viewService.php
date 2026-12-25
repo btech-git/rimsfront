@@ -1,12 +1,12 @@
 <?php echo CHtml::beginForm(); ?>
-    <div class="filter-bar">
+    <div class="row">
         <h2>Data Jasa</h2>
         <div class="col">
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Nama</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">Nama</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($service, 'name', array(
-                        'class' => 'form-control',
+                        'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
                             'url' => CController::createUrl('ajaxHtmlUpdateServiceDataTable'),
@@ -14,10 +14,10 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Kode</label>
+                <label class="col col-form-label">Kode</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($service, 'code', array(
-                        'class' => 'form-control',
+                        'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
                             'url' => CController::createUrl('ajaxHtmlUpdateServiceDataTable'),
@@ -26,11 +26,11 @@
                     )); ?>
                 </div>
             </div>
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Kategori</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">Kategori</label>
+                <div class="col">
                     <?php echo CHtml::activeDropDownList($service, 'service_category_id', CHtml::listData(ServiceCategory::model()->findAll(), 'id', 'name'), array(
-                        'empty' => 'Semua',
+                        'empty' => '-- All --',
                         'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
@@ -39,10 +39,10 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Tipe</label>
+                <label class="col col-form-label">Tipe</label>
+                <div class="col">
                     <?php echo CHtml::activeDropDownList($service, 'service_type_id', CHtml::listData(ServiceType::model()->findAll(), 'id', 'name'), array(
-                        'empty' => 'Semua',
+                        'empty' => '-- All --',
                         'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
@@ -53,10 +53,10 @@
                 </div>
             </div>
         </div>
-        <div class="filter-actions">
-            <span class="filter-hint">Daftar diperbarui otomatis setelah filter diisi.</span>
-            <?php echo CHtml::submitButton('Reset Filter', array('name' => 'ResetFilter', 'class' => 'btn btn-outline-secondary btn-sm')); ?>
-        </div>
+    </div>
+
+    <div class="text-center">
+        <?php echo CHtml::submitButton('Hapus', array('name' => 'ResetFilter', 'class' => 'btn btn-danger'));  ?>
     </div>
 
     <hr />

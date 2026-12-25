@@ -3,15 +3,21 @@
     'Create',
 ); ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Feedback Customer</h1>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("adminSales"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Feedback Customer</h4>
+    </div>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php echo CHtml::link('Manage', array("adminSales"), array('class' => 'btn btn-info btn-sm')); ?>
+        </div>
     </div>
 </div>
 
+<hr />
+
 <?php echo CHtml::beginForm(); ?>
-    <table class="table detail-table">
+    <table class="table table-bordered table-striped">
         <tbody>
             <tr>
                 <th>Transaction #</th>
@@ -45,19 +51,19 @@
                 <th>Sales Person</th>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'employeeIdSalesPerson.name')); ?></td>
                 <th>Status</th>
-                <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'status')); ?></td>
             </tr>
             <tr>
                 <th>Repair Type</th>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'repair_type')); ?></td>
                 <th>Service Status</th>
-                <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'service_status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'service_status')); ?></td>
             </tr>
             <tr>
                 <th>Payment Status</th>
-                <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'payment_status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'payment_status')); ?></td>
                 <th>Vehicle Status</th>
-                <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'vehicle_status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'vehicle_status')); ?></td>
             </tr>
             <tr>
                 <th>Sales Order #</th>
@@ -84,11 +90,11 @@
     </table>
 
     <?php if (!empty($registrationTransaction->registrationProducts)): ?>
-        <fieldset class="form-section">
-            <legend class="form-section-title">Produk</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">Produk</legend>
             <table class="table table-bordered table-striped">
                 <thead>
-                    <tr>
+                    <tr class="bg-info">
                         <th>Code</th>
                         <th>Name</th>
                         <th>Quantity</th>
@@ -126,11 +132,11 @@
     <?php endif; ?>
 
     <?php if (!empty($registrationTransaction->registrationServices)): ?>
-        <fieldset class="form-section">
-            <legend class="form-section-title">Jasa</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">Jasa</legend>
             <table class="table table-bordered table-striped">
                 <thead>
-                    <tr>
+                    <tr class="bg-info">
                         <th>Name</th>
                         <th>Claim</th>
                         <th>Price</th>
@@ -142,12 +148,12 @@
                 <tbody>
                     <?php foreach ($registrationTransaction->registrationServices as $i => $serviceDetail): ?>
                         <tr>
-                            <td><?php echo $serviceDetail->service->name; ?></td>
-                            <td><?php echo $serviceDetail->claim; ?></td>
-                            <td class="text-end"><?php echo number_format($serviceDetail->price,2); ?></td>
-                            <td><?php echo $serviceDetail->discount_type; ?></td>
-                            <td><?php echo $serviceDetail->discount_type == 'Percent' ? $serviceDetail->discount_price : number_format($serviceDetail->discount_price,2);; ?></td>
-                            <td class="text-end"><?php echo number_format($serviceDetail->total_price,2); ?></td>
+                            <td><?php echo $service->service->name; ?></td>
+                            <td><?php echo $service->claim; ?></td>
+                            <td class="text-end"><?php echo number_format($service->price,2); ?></td>
+                            <td><?php echo $service->discount_type; ?></td>
+                            <td><?php echo $service->discount_type == 'Percent' ? $service->discount_price : number_format($service->discount_price,2);; ?></td>
+                            <td class="text-end"><?php echo number_format($service->total_price,2); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -161,8 +167,8 @@
         </fieldset>
     <?php endif; ?>
 
-    <fieldset class="form-section">
-        <legend class="form-section-title">Feedback Customer</legend>
+    <fieldset class="border border-secondary rounded mb-3 p-3">
+        <legend class="float-none w-auto text-dark px-1">Customer Feedback</legend>
         <div>
             <?php echo CHtml::activeTextArea($registrationTransaction, 'feedback', array(
                 'class' => 'form-control',
@@ -170,10 +176,15 @@
             )); ?>
         </div>
 
-        
-        <div class="form-actions">
-            <?php echo CHtml::link('Batal', array('adminSales'), array('class' => 'btn btn-outline-secondary', 'onclick' => 'return confirm("Batalkan? Data yang belum disimpan akan hilang.");')); ?>
-            <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
+        <br /><br />
+
+        <div class="d-grid">
+            <div class="row">
+                <div class="col text-center">
+                    <?php echo CHtml::submitButton('Cancel', array('name' => 'Cancel', 'confirm' => 'Are you sure you want to cancel?', 'class'=>'btn btn-danger')); ?>
+                    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class'=>'btn btn-success')); ?>
+                </div>
+            </div>
             <?php echo IdempotentManager::generate(); ?>
         </div>
     </fieldset>

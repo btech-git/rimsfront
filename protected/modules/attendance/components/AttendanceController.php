@@ -5,7 +5,21 @@
  */
 class AttendanceController extends Controller {
 
-    public $layout = '//layouts/column1';
+    public $layout = 'column';
+
+    /**
+     * Pager labels, set here so they don't depend on each server's protected/config/main.php.
+     */
+    public function init() {
+        parent::init();
+        Yii::app()->widgetFactory->widgets['CLinkPager'] = array(
+            'maxButtonCount' => 7,
+            'firstPageLabel' => '&laquo;',
+            'prevPageLabel' => '&lsaquo; Sebelumnya',
+            'nextPageLabel' => 'Berikutnya &rsaquo;',
+            'lastPageLabel' => '&raquo;',
+        );
+    }
 
     /**
      * @return AttendancePhotoStore

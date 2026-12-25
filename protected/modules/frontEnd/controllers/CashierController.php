@@ -40,7 +40,6 @@ class CashierController extends Controller {
         
         $invoiceCriteria = new CDbCriteria;
         $invoiceCriteria->compare('t.invoice_number', $invoice->invoice_number, true);
-        $invoiceCriteria->compare('t.invoice_date', $invoice->invoice_date);
         $invoiceCriteria->compare('t.status', $invoice->status);
         $invoiceCriteria->compare('t.branch_id', $invoice->branch_id);
         $invoiceCriteria->compare('t.insurance_company_id', $invoice->insurance_company_id);

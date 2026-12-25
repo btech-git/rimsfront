@@ -11,7 +11,7 @@ $formatTime = function ($datetime) {
 <div class="page-header">
     <h1 class="page-title">Rekap Absensi Harian</h1>
 </div>
-<?php $this->renderPartial('/_nav'); ?>
+<?php $this->renderPartial('/_messages'); ?>
 <?php $this->renderPartial('_filter', array('model' => $model, 'branches' => $branches, 'showStatus' => false)); ?>
 
 <div class="table-responsive table-list">

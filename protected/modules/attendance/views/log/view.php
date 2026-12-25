@@ -13,7 +13,7 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlenco
         <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('index'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
     </div>
 </div>
-<?php $this->renderPartial('/_nav'); ?>
+<?php $this->renderPartial('/_messages'); ?>
 
 <div class="row g-3">
     <div class="col-md-4">

@@ -4,8 +4,8 @@
     <div class="form">
         <?php echo CHtml::errorSummary($model); ?>
 
-        <fieldset class="form-section">
-            <legend class="form-section-title">Data Customer</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">FORM CUSTOMER</legend>
             <div class="row">
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'name', array('class' => 'form-label')); ?>
@@ -26,8 +26,8 @@
                         'Company' => 'Company', 
                         'Individual' => 'Individual',
                     ), array(
-                        'prompt' => 'Pilih Type',
-                        'class' => 'form-select',
+                        'prompt' => '[--Select Type--]',
+                        'class' => 'form-control',
                     )); ?>
                     <?php echo CHtml::error($model, 'customer_type'); ?>
                 </div>
@@ -55,8 +55,8 @@
                     <?php $range = range(10, 100, 5); ?>
                     <?php echo CHtml::activeLabelEx($model, 'tenor', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'tenor', array_combine($range, $range), array(
-                        'prompt' => 'Pilih Tenor',
-                        'class' => 'form-select',
+                        'prompt' => '[--Select Tenor--]',
+                        'class' => 'form-control',
                     )); ?>
                     <?php echo CHtml::error($model, 'tenor'); ?>
                 </div>
@@ -98,16 +98,16 @@
                         '2' => 'Down Payment',
                         '3' => 'Terms of Payment',
                     ), array(
-                        'prompt' => 'Pilih Payment Type',
-                        'class' => 'form-select',
+                        'prompt' => '[--Select Payment Type--]',
+                        'class' => 'form-control',
                     )); ?>
                     <?php echo CHtml::error($model, 'default_payment_type'); ?>
                 </div>
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'city_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'city_id', CHtml::listData(City::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => 'Pilih City',
-                        'class' => 'form-select',
+                        'prompt' => '[--Select City--]',
+                        'class' => 'form-control',
                     )); ?>
                     <?php echo CHtml::error($model, 'city_id'); ?>
                 </div>
@@ -119,16 +119,16 @@
                         'Active' => 'Active',
                         'Inactive' => 'Inactive',
                     ), array(
-                        'prompt' => 'Pilih Status',
-                        'class' => 'form-select',
+                        'prompt' => '[--Select Status--]',
+                        'class' => 'form-control',
                     )); ?>
                     <?php echo CHtml::error($model, 'status'); ?>
                 </div>
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'province_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'province_id', CHtml::listData(Province::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => 'Pilih Propinsi',
-                        'class' => 'form-select',
+                        'prompt' => '[--Select Propinsi--]',
+                        'class' => 'form-control',
                     )); ?>
                     <?php echo CHtml::error($model, 'province_id'); ?>
                 </div>
@@ -147,9 +147,13 @@
             </div>
         </fieldset>
 
-        <div class="form-actions">
-            <?php echo CHtml::link('Batal', array('admin'), array('class' => 'btn btn-outline-secondary', 'onclick' => 'return confirm("Batalkan? Data yang belum disimpan akan hilang.");')); ?>
-            <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
+        <div class="d-grid">
+            <div class="row">
+                <div class="col text-center">
+                    <?php echo CHtml::submitButton('Cancel', array('name' => 'Cancel', 'confirm' => 'Are you sure you want to cancel?', 'class'=>'btn btn-danger')); ?>
+                    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class'=>'btn btn-success')); ?>
+                </div>
+            </div>
             <?php echo IdempotentManager::generate(); ?>
         </div>
     </div>

@@ -122,7 +122,7 @@
 	</div>
 
 	<div class="row buttons">
-		<?php echo CHtml::submitButton('Cari', array('class' => 'btn btn-primary')); ?>
+		<?php echo CHtml::submitButton('Search'); ?>
 	</div>
 
 <?php $this->endWidget(); ?>

@@ -16,12 +16,7 @@ $this->menu=array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Ubah Kendaraan <?php echo CHtml::encode($model->plate_number); ?></h1>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Detail', array('view', 'id' => $model->id), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
-    </div>
-</div>
+<h1>Update Vehicle <?php echo $model->id; ?></h1>
 
 <?php $this->renderPartial('_form', array(
     'model'=>$model,

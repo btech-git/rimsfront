@@ -7,7 +7,7 @@
 <div class="page-header">
     <h1 class="page-title">Daftar Wajah Karyawan</h1>
 </div>
-<?php $this->renderPartial('/_nav'); ?>
+<?php $this->renderPartial('/_messages'); ?>
 
 <?php echo CHtml::beginForm(array('index'), 'get', array('class' => 'filter-bar row g-2')); ?>
     <div class="col-md-4">
@@ -74,4 +74,4 @@
     </tbody>
 </table>
 </div>
-<?php $this->widget('CLinkPager', array('pages' => $dataProvider->pagination, 'header' => '', 'htmlOptions' => array('class' => 'pagination pagination-sm'), 'selectedPageCssClass' => 'active', 'cssFile' => false)); ?>
+<?php $this->widget('CLinkPager', array('pages' => $dataProvider->pagination, 'header' => '', 'htmlOptions' => array('class' => 'yiiPager'), 'cssFile' => false)); ?>

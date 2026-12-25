@@ -119,7 +119,7 @@ class VehicleController extends Controller {
         $masterLog->table_name = $model->tableName();
         $masterLog->table_id = $model->id;
         $masterLog->user_id = Yii::app()->user->id;
-        $masterLog->username = Yii::app()->user->name;
+        $masterLog->username = Yii::app()->user->username;
         $masterLog->controller_class = Yii::app()->controller->module->id  . '/' . Yii::app()->controller->id;
         $masterLog->action_name = Yii::app()->controller->action->id;
         
@@ -209,7 +209,6 @@ class VehicleController extends Controller {
         $this->render('updateLocation', array(
             'model' => $model,
             'statusErrorMessage' => $statusErrorMessage,
-            'nextStatus' => $statusLocation,
         ));
     }
 

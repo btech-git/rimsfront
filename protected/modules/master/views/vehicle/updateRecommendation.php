@@ -5,12 +5,16 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Detail Kendaraan #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h1>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Show Vehicle #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h4>
+    </div>
 </div>
+
+<hr />
 <div>
 <?php echo CHtml::beginForm(); ?>
-    <table class="table detail-table">
+    <table class="table table-bordered table-striped">
         <tbody>
             <tr>
                 <th>Mesin #</th>
@@ -60,7 +64,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <th>Lokasi</th>
-                <td><?php echo Ui::status(CHtml::value($model, 'status_location')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($model, 'status_location')); ?></td>
                 <th>Note</th>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'notes')); ?></td>
             </tr>
@@ -69,7 +73,7 @@ $this->breadcrumbs = array(
 
     <hr />
 
-    <table class="table detail-table">
+    <table class="table table-bordered table-responsive">
         <tbody>
             <tr>
                 <td>Kondisi Awal</td>
@@ -94,6 +98,6 @@ $this->breadcrumbs = array(
         </tbody>
     </table>
     
-    <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
+    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class' => 'btn btn-success')); ?>
     <?php echo IdempotentManager::generate(); ?>
 </div>

@@ -1,12 +1,10 @@
 <?php echo CHtml::beginForm(); ?>
-    <div class="filter-bar">
+    <div class="row">
         <h2>Data Kendaraan</h2>
         <div class="col">
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Tanggal</label>
-                    <div class="filter-range">
-                        <div>
+            <div class="my-2 row">
+            <label class="col col-form-label">Tanggal</label>
+                <div class="col">
                     <?php $this->widget('zii.widgets.jui.CJuiDatePicker', array(
                         'name'=>'StartDate6',
                         'value' => $startDate6,
@@ -14,9 +12,9 @@
                             'dateFormat'=>'yy-mm-dd',
                         ),
                         'htmlOptions'=>array(
-                            'class' => 'form-control',
+                            'class' => 'form-select',
                             'style'=>'margin-bottom:0px;',
-                            'placeholder'=>'Dari',
+                            'placeholder'=>'Date From',
                             'onchange' => CHtml::ajax(array(
                                 'type' => 'GET',
                                 'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTransactionBranch6DataTable'),
@@ -24,8 +22,8 @@
                             )),
                         ),
                     )); ?>
-                        </div>
-                        <div>
+                </div>
+                <div class="col">
                     <?php $this->widget('zii.widgets.jui.CJuiDatePicker', array(
                         'name'=>'EndDate6',
                         'value' => $endDate6,
@@ -33,9 +31,9 @@
                             'dateFormat'=>'yy-mm-dd',
                         ),
                         'htmlOptions'=>array(
-                            'class' => 'form-control',
+                            'class' => 'form-select',
                             'style'=>'margin-bottom:0px;',
-                            'placeholder'=>'Sampai',
+                            'placeholder'=>'Date To',
                             'onchange' => CHtml::ajax(array(
                                 'type' => 'GET',
                                 'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTransactionBranch6DataTable'),
@@ -43,15 +41,13 @@
                             )),
                         ),
                     )); ?>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
-        <div class="filter-actions">
-            <span class="filter-hint">Daftar diperbarui otomatis setelah filter diisi.</span>
-            <?php echo CHtml::submitButton('Reset Filter', array('name' => 'ResetFilter', 'class' => 'btn btn-outline-secondary btn-sm')); ?>
-        </div>
+    </div>
+
+    <div class="text-center">
+        <?php echo CHtml::submitButton('Hapus', array('name' => 'ResetFilter', 'class' => 'btn btn-danger'));  ?>
     </div>
 
     <hr />

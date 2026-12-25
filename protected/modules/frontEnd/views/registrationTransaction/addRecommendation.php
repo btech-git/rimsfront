@@ -8,12 +8,16 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Detail Registrasi GR/BR #<?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'id')); ?></h1>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Show BR/GR #<?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'id')); ?></h4>
+    </div>
 </div>
+
+<hr />
 <div>
 <?php echo CHtml::beginForm(); ?>
-    <table class="table detail-table">
+    <table class="table table-bordered table-striped">
         <tbody>
             <tr>
                 <td>Transaction #</td>
@@ -23,7 +27,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Date</td>
-                <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy HH:mm", CHtml::value($registrationTransaction->header, 'transaction_date'))); ?></td>
+                <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy H:m:s", CHtml::value($registrationTransaction->header, 'transaction_date'))); ?></td>
                 <td>Type</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'customer.customer_type')); ?></td>
             </tr>
@@ -35,7 +39,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Document Status</td>
-                <td><?php echo Ui::status(CHtml::value($registrationTransaction->header, 'status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'status')); ?></td>
                 <td>Mobile Phone</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'customer.mobile_phone')); ?></td>
             </tr>
@@ -47,7 +51,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Vehicle Status</td>
-                <td><?php echo Ui::status(CHtml::value($registrationTransaction->header, 'vehicle.status_location')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'vehicle.status_location')); ?></td>
                 <td>Plate #</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'vehicle.plate_number')); ?></td>
             </tr>
@@ -75,7 +79,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Status Service</td>
-                <td><?php echo Ui::status(CHtml::value($registrationTransaction->header, 'service_status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'service_status')); ?></td>
                 <td>SO #</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'sales_order_number')); ?></td>
             </tr>
@@ -93,7 +97,7 @@ $this->breadcrumbs = array(
 
     <hr />
 
-    <table class="table detail-table">
+    <table class="table table-bordered table-responsive">
         <tbody>
             <tr>
                 <td>Kondisi Awal</td>
@@ -114,6 +118,6 @@ $this->breadcrumbs = array(
         </tbody>
     </table>
     
-    <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
+    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class' => 'btn btn-success')); ?>
     <?php echo IdempotentManager::generate(); ?>
 </div>

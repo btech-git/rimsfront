@@ -1,16 +1,22 @@
-<div class="page-header d-print-none">
-    <h1 class="page-title">Estimasi Belum Diproses</h1>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("admin"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>List Outstanding  Estimasi</h4>
+    </div>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php echo CHtml::link('Manage', array("admin"), array('class' => 'btn btn-info btn-sm')); ?>
+        </div>
     </div>
 </div>
 
+<hr />
+
 <?php echo CHtml::beginForm(); ?>
-    <div class="filter-bar">
+    <div class="row">
         <div class="col">
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Transaksi #</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">Transaksi #</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($saleEstimationHeader, 'transaction_number', array(
                         'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
@@ -20,8 +26,8 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Tanggal</label>
+                <label class="col col-form-label">Tanggal</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($saleEstimationHeader, 'transaction_date', array(
                         'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
@@ -32,9 +38,9 @@
                     )); ?>
                 </div>
             </div>
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Customer</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">Customer</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($saleEstimationHeader, 'customer_id', array(
                         'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
@@ -44,8 +50,8 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Plat #</label>
+                <label class="col col-form-label">Plat #</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($saleEstimationHeader, 'transaction_date', array(
                         'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
@@ -57,10 +63,10 @@
                 </div>
             </div>
         </div>
-        <div class="filter-actions">
-            <span class="filter-hint">Daftar diperbarui otomatis setelah filter diisi.</span>
-            <?php echo CHtml::submitButton('Reset Filter', array('name' => 'ResetFilter', 'class' => 'btn btn-outline-secondary btn-sm')); ?>
-        </div>
+    </div>
+
+    <div class="text-center">
+        <?php echo CHtml::submitButton('Hapus', array('name' => 'ResetFilter', 'class' => 'btn btn-danger'));  ?>
     </div>
 
     <hr />

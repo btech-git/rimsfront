@@ -1,13 +1,13 @@
 <?php echo CHtml::beginForm(); ?>
-    <div class="filter-bar">
+    <div class="row">
         <h2>List Produk</h2>
         <div class="col">
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Brand</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">Brand</label>
+                <div class="col">
                     <?php echo CHtml::activeDropDownList($product, 'brand_id', CHtml::listData(Brand::model()->findAll(array('order' => 'name ASC')), 'id', 'name'), array(
                         'class' => 'form-select',
-                        'empty' => 'Semua',
+                        'empty' => '-- All --',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
                             'url' => CController::createUrl('ajaxHtmlUpdateProductSubBrandSelect'),
@@ -20,16 +20,16 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Sub Brand</label>
+                <label class="col col-form-label">Sub Brand</label>
+                <div class="col">
                     <div id="product_sub_brand">
                         <?php $this->renderPartial('_productSubBrandSelect', array(
                             'product' => $product,
                         )); ?>
                     </div>
                 </div>
-                <div class="filter-field">
-                    <label>Sub Brand Series</label>
+                <label class="col col-form-label">Sub Brand Series</label>
+                <div class="col">
                     <div id="product_sub_brand_series">
                         <?php $this->renderPartial('_productSubBrandSeriesSelect', array(
                             'product' => $product,
@@ -37,11 +37,11 @@
                     </div>
                 </div>
             </div>
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Master Kategori</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">Master Kategori</label>
+                <div class="col">
                     <?php echo CHtml::activeDropDownList($product, 'product_master_category_id', CHtml::listData(ProductMasterCategory::model()->findAll(array('order' => 'name ASC')), 'id', 'name'), array(
-                        'empty' => 'Semua',
+                        'empty' => '-- All --',
                         'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
@@ -55,16 +55,16 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Sub Master Kategori</label>
+                <label class="col col-form-label">Sub Master Kategori</label>
+                <div class="col">
                     <div id="product_sub_master_category">
                         <?php $this->renderPartial('_productSubMasterCategorySelect', array(
                             'product' => $product,
                         )); ?>
                     </div>
                 </div>
-                <div class="filter-field">
-                    <label>Sub Kategori</label>
+                <label class="col col-form-label">Sub Kategori</label>
+                <div class="col">
                     <div id="product_sub_category">
                         <?php $this->renderPartial('_productSubCategorySelect', array(
                             'product' => $product,
@@ -72,9 +72,9 @@
                     </div>
                 </div>
             </div>
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>ID</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">ID</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($product, 'id', array(
                         'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
@@ -84,8 +84,8 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Code</label>
+                <label class="col col-form-label">Code</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($product, 'manufacturer_code', array(
                         'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
@@ -95,8 +95,8 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Name</label>
+                <label class="col col-form-label">Name</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($product, 'name', array(
                         'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
@@ -108,10 +108,10 @@
                 </div>
             </div>
         </div>
-        <div class="filter-actions">
-            <span class="filter-hint">Daftar diperbarui otomatis setelah filter diisi.</span>
-            <?php echo CHtml::submitButton('Reset Filter', array('name' => 'ResetFilter', 'class' => 'btn btn-outline-secondary btn-sm')); ?>
-        </div>
+    </div>
+
+    <div class="text-center">
+        <?php echo CHtml::submitButton('Hapus', array('name' => 'ResetFilter', 'class' => 'btn btn-danger'));  ?>
     </div>
 
     <hr />

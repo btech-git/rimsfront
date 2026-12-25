@@ -1,12 +1,12 @@
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($dataProvider); ?>
 </div>
 
-<div class="table-responsive table-list">
+<div class="table-responsive">
     <?php echo CHtml::beginForm(); ?>
     <table class="table table-sm table-bordered table-striped">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th style="min-width: 200px">Transaction #</th>
                 <th style="min-width: 150px">Tanggal</th>
                 <th style="min-width: 250px">Customer</th>
@@ -57,11 +57,11 @@
                 <th></th>
                 <th>
                     <?php echo CHtml::activeDropDownList($model, 'repair_type', array(
-                        '' => 'Semua',
+                        '' => '-- All --',
                         'GR' => 'GR',
                         'BR' => 'BR',
                     ), array(
-                        'class' => 'form-select',
+                        'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'POST',
                             'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTable'),
@@ -71,13 +71,8 @@
                 </th>
                 <th>
                     <?php echo CHtml::activeDropDownlist($model, 'insurance_company_id', CHtml::listData(InsuranceCompany::model()->findAll(), "id", "name"), array(
-                        'onchange' => CHtml::ajax(array(
-                            'type' => 'POST',
-                            'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTable'),
-                            'update' => '#registration_data_container',
-                        )),
-                        'class' => 'form-select',
-                        "empty" => "Pilih Asuransi"
+                        'class' => 'form-control',
+                        "empty" => "--Pilih Asuransi--"
                     )); ?>
                 </th>
                 <th></th>
@@ -88,12 +83,7 @@
                     <?php echo CHtml::activeDropDownlist($model, 'employee_id_sales_person', CHtml::listData(Employee::model()->findAllByAttributes(array(
                         "position_id" => 2,
                     )), "id", "name"), array(
-                        'onchange' => CHtml::ajax(array(
-                            'type' => 'POST',
-                            'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTable'),
-                            'update' => '#registration_data_container',
-                        )),
-                        'class' => 'form-select',
+                        'class' => 'form-control',
                         "empty" => "--Salesman--"
                     )); ?>
                 </th>
@@ -126,9 +116,9 @@
                     </td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'problem')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'employeeIdSalesPerson.name')); ?></td>
-                    <td><?php echo Ui::status(CHtml::value($data, 'status')); ?></td>
+                    <td><?php echo CHtml::encode(CHtml::value($data, 'status')); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-eye"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Lihat detail', 'aria-label' => 'Lihat detail')); ?>
+                        <?php echo CHtml::link('<i class="bi-search"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-info btn-sm')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

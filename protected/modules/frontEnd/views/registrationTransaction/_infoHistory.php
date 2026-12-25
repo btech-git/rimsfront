@@ -3,11 +3,11 @@
     'limit' => 30
 )); ?>
 <?php if (count($historyTransactions) > 0): ?>
-    <fieldset class="form-section">
-        <legend class="form-section-title">Riwayat Transaksi</legend>
+    <fieldset class="border border-secondary rounded mb-3 p-3">
+        <legend class="float-none w-auto text-dark px-1">Produk</legend>
         <table class="table table-bordered table-striped">
             <thead>
-                <tr>
+                <tr class="table-info">
                     <th>Transaction #</th>
                     <th>Tanggal</th>
                     <th>Repair Type</th>
@@ -24,7 +24,7 @@
                     </tr>
                     <tr>
                         <td colspan="4">
-                            <table class="table table-bordered">
+                            <table class="table table-bordered table-bordered">
                                 <tr>
                                     <td>Problem</td>
                                     <td><?php echo $historyTransaction->problem; ?></td>
@@ -79,7 +79,7 @@
                 <?php endforeach; ?>
             </tbody>
         </table>
-    </fieldset>
+    </div>
 <?php else: ?>
-    <p class="page-note">Belum ada riwayat transaksi.</p>
+    <?php echo "NO HISTORY"; ?>
 <?php endif; ?>

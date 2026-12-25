@@ -1,5 +1,5 @@
 <?php echo CHtml::activeDropDownList(Vehicle::model(), 'car_model_id', CHtml::listData(VehicleCarModel::model()->findAllByAttributes(array('car_make_id' => $carMakeId), array('order' => 'name')), 'id', 'name'), array(
-    'empty' => 'Pilih Car Model',
+    'empty' => '-- Pilih Car Model --',
     'class' => 'form-select',
     'onchange' =>  CHtml::ajax(array(
         'type' => 'GET',

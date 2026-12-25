@@ -3,7 +3,7 @@
     <div>
         <table class="table table-bordered table-striped">
             <thead>
-                <tr>
+                <tr class="table-info">
                     <th>Transaction #</th>
                     <th>Tanggal</th>
                     <th>Repair Type</th>
@@ -20,7 +20,7 @@
                     </tr>
                     <tr>
                         <td colspan="4">
-                            <table class="table table-bordered">
+                            <table class="table table-bordered table-bordered">
                                 <tr>
                                     <td style="width: 15%">Problem</td>
                                     <td><?php echo $historyTransaction->problem; ?></td>

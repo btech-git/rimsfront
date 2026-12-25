@@ -237,9 +237,8 @@ class VehicleInspectionController extends Controller {
             $registrationTransactionDataProvider = $registrationTransaction->search();
 //            $dataProvider->criteria->addCondition('t.branch_id = :branch_id');
 //            $dataProvider->criteria->params[':branch_id'] = Yii::app()->user->branch_id;
-            $customerName = (isset($_POST['CustomerName'])) ? $_POST['CustomerName'] : '';
-            $plateNumber = (isset($_POST['PlateNumber'])) ? $_POST['PlateNumber'] : '';
-            Search::filterByCustomerAndPlate($registrationTransactionDataProvider->criteria, $customerName, $plateNumber);
+            $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
+            $plateNumber = (isset($_GET['PlateNumber'])) ? $_GET['PlateNumber'] : '';
 
             $this->renderPartial('_vehicleInspectionDataTable', array(
                 'registrationTransaction' => $registrationTransaction,

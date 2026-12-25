@@ -2,15 +2,15 @@
     <h3>Data Mobil Masuk Bengkel</h3>
 </div>
 
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($vehicleEntryDataprovider); ?>
 </div>
 
-<div class="table-responsive table-list">
+<div class="table-responsive">
     <?php echo CHtml::beginForm(); ?>
     <table class="table table-bordered table-striped">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th class="text-center" style="min-width: 50px">#</th>
                 <th class="text-center" style="min-width: 150px">Tanggal Masuk</th>
                 <th class="text-center" style="min-width: 100px">Plat #</th>
@@ -39,7 +39,7 @@
             <?php foreach ($vehicleEntryDataprovider->data as $i => $data): ?>
                 <tr>
                     <td class="text-center"><?php echo CHtml::encode($i + 1); ?></td>
-                    <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMM yyyy HH:mm", CHtml::value($data, 'entry_datetime'))); ?></td>
+                    <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMM yyyy H:m:s", CHtml::value($data, 'entry_datetime'))); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'plate_number')); ?></td>
                     <td>
                         <?php echo CHtml::encode(CHtml::value($data, 'carMake.name')); ?> -
@@ -91,23 +91,23 @@
                     </td>
                     <td>
                         <?php if(!empty($invoiceHeader) && !empty($registrationTransaction)): ?>
-                            <?php $paymentInDetail = PaymentInDetail::model()->findByAttributes(array('invoice_header_id' => CHtml::value($invoiceHeader, 'id'))); ?>
+                            <?php $paymentInDetail = PaymentInDetail::model()->findByAttributes(array('invoice_header_id' => $invoiceHeader->id)); ?>
                             <?php echo CHtml::encode(CHtml::value($paymentInDetail, 'paymentIn.payment_number')); ?>
                         <?php endif; ?>
                     </td>
-                    <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'status')); ?></td>
-                    <td><?php echo Ui::status(CHtml::value($data, 'status_location')); ?></td>
+                    <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'status')); ?></td>
+                    <td><?php echo CHtml::encode(CHtml::value($data, 'status_location')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'entryUser.username')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'startServiceUser.username')); ?></td>
-                    <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMM yyyy HH:mm", CHtml::value($data, 'start_service_datetime'))); ?></td>
+                    <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMM yyyy H:m:s", CHtml::value($data, 'start_service_datetime'))); ?></td>
                     <td>
                         <?php if (empty($saleEstimationHeader)): ?>
-                            <?php echo CHtml::link('<i class="bi-plus-lg"></i> Estimasi Baru', array("/frontEnd/saleEstimation/createWithVehicle", "vehicleId" => $data->id), array('class' => 'btn btn-primary btn-sm')); ?>
-                            <?php echo CHtml::link('<i class="bi-search"></i> Cari Estimasi', array("/frontEnd/saleEstimation/outstandingWithVehicle", "vehicleId" => $data->id), array('class' => 'btn btn-primary btn-sm')); ?>
+                            <?php echo CHtml::link('<i class="bi-plus"></i> New', array("/frontEnd/saleEstimation/createWithVehicle", "vehicleId" => $data->id), array('class' => 'btn btn-success btn-sm')); ?>
+                            <?php echo CHtml::link('<i class="bi-search"></i> Find', array("/frontEnd/saleEstimation/outstandingWithVehicle", "vehicleId" => $data->id), array('class' => 'btn btn-primary btn-sm')); ?>
                         <?php endif; ?>
                     </td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-geo-alt"></i> Lokasi', array("/master/vehicle/updateLocation", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+                        <?php echo CHtml::link('Adv', array("/master/vehicle/updateLocation", "id" => $data->id), array('class' => 'btn btn-warning btn-sm')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

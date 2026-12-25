@@ -16,7 +16,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'invoice_number', array('class' => 'prefix')); ?>
                     </div>
@@ -29,7 +29,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'invoice_date', array('class' => 'prefix')); ?>
                     </div>
@@ -53,7 +53,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'due_date', array('class' => 'prefix')); ?>
                     </div>
@@ -77,7 +77,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'reference_type', array('class' => 'prefix')); ?>
                     </div>
@@ -90,7 +90,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'sales_order_id', array('class' => 'prefix')); ?>
                     </div>
@@ -103,7 +103,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'registration_transaction_id', array('class' => 'prefix')); ?>
                     </div>
@@ -116,7 +116,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'customer_id', array('class' => 'prefix')); ?>
                     </div>
@@ -129,7 +129,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'vehicle_id', array('class' => 'prefix')); ?>
                     </div>
@@ -142,7 +142,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'ppn', array('class' => 'prefix')); ?>
                     </div>
@@ -155,7 +155,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'pph', array('class' => 'prefix')); ?>
                     </div>
@@ -168,7 +168,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'branch_id', array('class' => 'prefix')); ?>
                     </div>
@@ -181,7 +181,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'user_id', array('class' => 'prefix')); ?>
                     </div>
@@ -194,7 +194,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'supervisor_id', array('class' => 'prefix')); ?>
                     </div>
@@ -207,7 +207,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'status', array('class' => 'prefix')); ?>
                     </div>
@@ -218,14 +218,14 @@
                             'Revised' => 'Need Revision',
                             'Rejected'=>'Rejected',
                             'Approved' => 'Approved',
-                        ), array('empty' => 'Semua')); ?>
+                        ), array('empty' => '-- all --')); ?>
                     </div>
                 </div>
             </div>	
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'service_price', array('class' => 'prefix')); ?>
                     </div>
@@ -238,7 +238,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'product_price', array('class' => 'prefix')); ?>
                     </div>
@@ -251,7 +251,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'pph_total', array('class' => 'prefix')); ?>
                     </div>
@@ -264,7 +264,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'ppn_total', array('class' => 'prefix')); ?>
                     </div>
@@ -277,7 +277,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'total_price', array('class' => 'prefix')); ?>
                     </div>
@@ -290,7 +290,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'in_words', array('class' => 'prefix')); ?>
                     </div>
@@ -303,7 +303,7 @@
 
             <!-- BEGIN FIELDS -->
             <div class="field">
-                <div class="field-pair">
+                <div class="row collapse">
                     <div class="small-4 columns">
                         <?php echo $form->label($model, 'note', array('class' => 'prefix')); ?>
                     </div>
@@ -315,7 +315,7 @@
             </div>	
 
             <div class="field buttons text-right">
-                <?php echo CHtml::submitButton('Cari', array('class' => 'btn btn-primary')); ?>
+                <?php echo CHtml::submitButton('Search', array('class' => 'button cbutton')); ?>
             </div>
         </div>
     </div>

@@ -8,50 +8,44 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Detail Registrasi GR/BR #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h1>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("admin"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
-        <?php echo CHtml::link('<i class="bi-pencil"></i> Ubah', array("update", 'id' => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-        <?php if (!empty($model->work_order_number) && $model->total_service > 0): ?>
-            <?php echo CHtml::link('<i class="bi-printer"></i> Cetak Work Order', array("pdfWorkOrder", "id" => $model->id), array(
-                'class' => 'btn btn-outline-secondary btn-sm',
-                'target' => '_blank'
-            )); ?>
-        <?php endif; ?>
-        <?php if (!empty($model->sales_order_number) && $model->status !== 'Finished'): ?>
-            <?php echo CHtml::link('<i class="bi-printer"></i> Cetak Sales Order', array("pdfSaleOrder", "id" => $model->id), array(
-                'class' => 'btn btn-outline-secondary btn-sm',
-                'target' => '_blank'
-            )); ?>
-        <?php endif; ?>
-        <?php if (empty($model->sales_order_number)): ?>
-            <?php echo CHtml::link('<i class="bi-plus-lg"></i> Buat Sales Order', array("generateSalesOrder", "id" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-        <?php endif; ?>
-
-        <?php if (count($model->registrationServices) > 0 && empty($model->work_order_number)): ?>
-            <?php echo CHtml::link('<i class="bi-plus-lg"></i> Buat Work Order', array("generateWorkOrder", "id" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-        <?php endif; ?>
-
-        <?php if (empty($invoices)): ?>
-            <?php if (!empty($model->registrationServices) && (!empty($model->registrationProducts) && $model->getTotalQuantityMovementLeft() == 0)): ?>
-                <?php echo CHtml::link('<i class="bi-check"></i> Persetujuan', array("updateApproval", "id" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-            <?php elseif (!empty($model->registrationServices) && empty($model->registrationProducts)): ?>
-                <?php echo CHtml::link('<i class="bi-check"></i> Persetujuan', array("updateApproval", "id" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-            <?php elseif (empty($model->registrationServices) && !empty($model->registrationProducts) && $model->getTotalQuantityMovementLeft() == 0): ?>
-                <?php echo CHtml::link('<i class="bi-check"></i> Persetujuan', array("updateApproval", "id" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Show BR/GR #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h4>
+    </div>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php echo CHtml::link('Manage', array("admin"), array('class' => 'btn btn-info btn-sm')); ?>
+            <?php echo CHtml::link('Edit', array("update", 'id' => $model->id), array('class' => 'btn btn-warning btn-sm')); ?>
+            <?php if (empty($model->sales_order_number)): ?>
+                <?php echo CHtml::link('<i class="bi-plus"></i> Generate Sales Order', array("generateSalesOrder", "id" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
             <?php endif; ?>
-        <?php endif; ?>
-        
-        <?php if ($model->status == "Approved" && $model->status !== 'CANCELLED!!!'): ?>
-            <?php echo CHtml::link('<i class="bi-plus-lg"></i> Buat Invoice', array("/frontEnd/invoice/create", "registrationId" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-        <?php endif; ?>
+
+            <?php if (count($model->registrationServices) > 0 && empty($model->work_order_number)): ?>
+                <?php echo CHtml::link('<i class="bi-plus"></i> Generate Work Order', array("generateWorkOrder", "id" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+            <?php endif; ?>
+
+            <?php if (empty($invoices)): ?>
+                <?php if (!empty($model->registrationServices) && (!empty($model->registrationProducts) && $model->getTotalQuantityMovementLeft() == 0)): ?>
+                    <?php echo CHtml::link('<i class="bi-check"></i> Approval', array("updateApproval", "id" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+                <?php elseif (!empty($model->registrationServices) && empty($model->registrationProducts)): ?>
+                    <?php echo CHtml::link('<i class="bi-check"></i> Approval', array("updateApproval", "id" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+                <?php elseif (empty($model->registrationServices) && !empty($model->registrationProducts) && $model->getTotalQuantityMovementLeft() == 0): ?>
+                    <?php echo CHtml::link('<i class="bi-check"></i> Approval', array("updateApproval", "id" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+                <?php endif; ?>
+            <?php endif; ?>
+            
+            <?php if ($model->status == "Approved" && $model->status !== 'CANCELLED!!!'): ?>
+                <?php echo CHtml::link('<i class="bi-plus"></i> Generate Invoice', array("/frontEnd/invoice/create", "registrationId" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+            <?php endif; ?>
+        </div>
     </div>
 </div>
 
+<hr />
+
 <div>
 <?php echo CHtml::beginForm(); ?>
-    <table class="table detail-table">
+    <table class="table table-bordered table-striped">
         <tbody>
             <tr>
                 <td>Transaction #</td>
@@ -60,20 +54,20 @@ $this->breadcrumbs = array(
                 <td><?php echo CHtml::encode(CHtml::value($model, 'customer.name')); ?></td>
             </tr>
             <tr>
-                <td>Tanggal</td>
-                <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy HH:mm", CHtml::value($model, 'transaction_date'))); ?></td>
-                <td>Tipe</td>
+                <td>Date</td>
+                <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy H:m:s", CHtml::value($model, 'transaction_date'))); ?></td>
+                <td>Type</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'customer.customer_type')); ?></td>
             </tr>
             <tr>
                 <td>Repair Type</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'repair_type')); ?></td>
-                <td>Alamat</td>
+                <td>Address</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'customer.address')); ?></td>
             </tr>
             <tr>
                 <td>Document Status</td>
-                <td><?php echo Ui::status(CHtml::value($model, 'status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($model, 'status')); ?></td>
                 <td>Mobile Phone</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'customer.mobile_phone')); ?></td>
             </tr>
@@ -85,14 +79,14 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Vehicle Status</td>
-                <td><?php echo Ui::status(CHtml::value($model, 'vehicle.status_location')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($model, 'vehicle.status_location')); ?></td>
                 <td>Plate #</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'vehicle.plate_number')); ?></td>
             </tr>
             <tr>
                 <td>Problem</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'problem')); ?></td>
-                <td>Kendaraan</td>
+                <td>Vehicle</td>
                 <td>
                     <?php echo CHtml::encode(CHtml::value($model, 'vehicle.carMake.name')); ?> -
                     <?php echo CHtml::encode(CHtml::value($model, 'vehicle.carModel.name')); ?> -
@@ -106,14 +100,14 @@ $this->breadcrumbs = array(
                 <td><?php echo CHtml::encode(CHtml::value($model, 'vehicle_mileage')); ?></td>
             </tr>
             <tr>
-                <td>Mekanik</td>
+                <td>Assigned Mechanic</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'employeeIdAssignMechanic.name')); ?></td>
                 <td>WO #</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'work_order_number')); ?></td>
             </tr>
             <tr>
                 <td>Status Service</td>
-                <td><?php echo Ui::status(CHtml::value($model, 'service_status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($model, 'service_status')); ?></td>
                 <td>SO #</td>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'sales_order_number')); ?></td>
             </tr>
@@ -143,33 +137,35 @@ $this->breadcrumbs = array(
 
     <hr />
 
-    <table class="table table-bordered">
+    <table class="table table-bordered table-responsive">
         <thead>
             <tr>
-                <th>Memo</th>
-                <th>Tanggal</th>
-                <th>Dikirim Oleh</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Sent By</th>
             </tr>
         </thead>
         <tbody>
             <?php if (count($registrationMemos) > 0): ?>
                 <?php foreach ($registrationMemos as $i => $registrationMemo): ?>
                     <tr>
-                        <td><?php echo CHtml::encode($registrationMemo->memo); ?></td>
+                        <td><?php echo $registrationMemo->memo; ?></td>
                         <td><?php echo $registrationMemo->date_time; ?></td>
                         <td><?php echo $registrationMemo->user->username; ?></td>
                     </tr>
                 <?php endforeach; ?>
             <?php else: ?>
                 <tr>
-                    <td colspan="3" class="text-center">Belum ada pesan</td>
+                    <td colspan="3" class="text-center">No Messages!</td>
                 </tr>
             <?php endif; ?>
         </tbody>
     </table>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-plus-lg"></i> Memo', array("addMemo", "id" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-        <?php //echo CHtml::link('<i class="bi-plus-lg"></i> Kondisi & Rekomendasi', array("addRecommendation", "id" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php echo CHtml::link('<i class="bi-plus"></i> Memo', array("addMemo", "id" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+            <?php //echo CHtml::link('<i class="bi-plus"></i> Kondisi & Rekomendasi', array("addRecommendation", "id" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+        </div>
     </div>
 </div>
 
@@ -177,7 +173,7 @@ $this->breadcrumbs = array(
 
 <div class="detail">
     <fieldset>
-        <legend class="form-section-title">Detail</legend>
+        <legend>Details</legend>
         <?php
         $tabsArray = array();
         $tabsArray['Billing'] = array(
@@ -210,6 +206,20 @@ $this->breadcrumbs = array(
     </fieldset>
 </div>
 
+<br />
+
+<?php if (!empty($model->work_order_number) && $model->total_service > 0): ?>
+    <?php echo CHtml::link('<i class="bi-printer"></i> Print Work Order', array("pdfWorkOrder", "id" => $model->id), array(
+        'class' => 'btn btn-secondary btn-sm',
+        'target' => '_blank'
+    )); ?>
+<?php endif; ?>
+<?php if (!empty($model->sales_order_number) && $model->status !== 'Finished'): ?>
+    <?php echo CHtml::link('<i class="bi-printer"></i> Print Sales Order', array("pdfSaleOrder", "id" => $model->id), array(
+        'class' => 'btn btn-secondary btn-sm',
+        'target' => '_blank'
+    )); ?>
+<?php endif; ?>
 <?php echo CHtml::endForm(); ?>
 
 <?php $this->beginWidget('zii.widgets.jui.CJuiDialog', array(

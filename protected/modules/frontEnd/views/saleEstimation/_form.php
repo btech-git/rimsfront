@@ -1,15 +1,11 @@
 <div class="<?php echo $isSubmitted ? '' : 'd-none'; ?>" id="transaction-form">
-    <ol class="steps">
-        <li><span>1</span> Pilih produk dan jasa</li>
-        <li class="is-current" aria-current="step"><span>2</span> Isi data estimasi</li>
-    </ol>
     <?php echo CHtml::beginForm(array(), 'POST'); ?>
     
     <div class="form">
         <?php echo CHtml::errorSummary($saleEstimation->header); ?>
 
-        <fieldset class="form-section">
-            <legend class="form-section-title">Data Estimasi</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">FORM ESTIMASI</legend>
             <div class="row">
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($saleEstimation->header, 'transaction_date', array('class' => 'form-label', 'label' => 'Tanggal')); ?>
@@ -85,7 +81,7 @@
                     <?php echo CHtml::activeLabelEx($saleEstimation->header, 'employee_id_sale_person', array('class' => 'form-label', 'label' => 'Salesman')); ?>
                     <?php echo CHtml::activeDropDownlist($saleEstimation->header, 'employee_id_sale_person', CHtml::listData(Employee::model()->findAllByAttributes(array(
                         "position_id" => 2,
-                    )), "id", "name"), array("empty" => "Pilih Sales", 'class' => 'form-select' . ($saleEstimation->header->hasErrors('employee_id_sale_person') ? ' is-invalid' : ''))); ?>
+                    )), "id", "name"), array("empty" => "--Assign Sales--", 'class' => 'form-select' . ($saleEstimation->header->hasErrors('employee_id_sale_person') ? ' is-invalid' : ''))); ?>
                     <?php echo CHtml::error($saleEstimation->header, 'employee_id_sale_person', array('class' => 'invalid-feedback d-block')); ?>
                 </div>
             </div>
@@ -103,8 +99,8 @@
             </div>
         </fieldset>
 
-        <fieldset class="form-section">
-            <legend class="form-section-title">Suku Cadang</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">SUKU CADANG - SPAREPARTS</legend>
             <div class="detail" id="detail-product">
                 <?php $this->renderPartial('_detailProduct', array(
                     'saleEstimation' => $saleEstimation,
@@ -113,24 +109,28 @@
             </div>
         </fieldset>
 
-        <fieldset class="form-section">
-            <legend class="form-section-title">Jasa</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">JASA PERBAIKAN - SERVICE</legend>
             <div class="detail" id="detail-service">
                 <?php $this->renderPartial('_detailService', array('saleEstimation' => $saleEstimation)); ?>
             </div>
         </fieldset>
 
-        <fieldset class="form-section">
-            <legend class="form-section-title">Total Transaksi</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">TOTAL TRANSAKSI</legend>
             <div class="detail" id="detail-total">
                 <?php $this->renderPartial('_detailTotal', array('saleEstimation' => $saleEstimation)); ?>
             </div>
         </fieldset>
 
-        <div class="form-actions">
-            <?php echo CHtml::htmlButton('<i class="bi-arrow-left"></i> Tambah item', array('id' => 'back-button', 'class' => 'btn btn-outline-secondary me-auto')); ?>
-            <?php echo CHtml::link('Batal', array('admin'), array('class' => 'btn btn-outline-secondary', 'onclick' => 'return confirm("Batalkan? Data yang belum disimpan akan hilang.");')); ?>
-            <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
+        <div class="d-grid">
+            <div class="row">
+                <div class="col text-center">
+                    <?php echo CHtml::htmlButton('Back', array('id' => 'back-button', 'class'=>'btn btn-warning btn-sm')); ?>
+                    <?php echo CHtml::submitButton('Cancel', array('name' => 'Cancel', 'confirm' => 'Are you sure you want to cancel?', 'class'=>'btn btn-danger btn-sm')); ?>
+                    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class'=>'btn btn-success btn-sm')); ?>
+                </div>
+            </div>
             <?php echo IdempotentManager::generate(); ?>
         </div>
     </div>
@@ -208,7 +208,6 @@
         $('#back-button').on('click', function() {
             $('#transaction-form').addClass('d-none');
             $('#master-list').removeClass('d-none');
-            window.scrollTo(0, 0);
         });
     });
 </script>

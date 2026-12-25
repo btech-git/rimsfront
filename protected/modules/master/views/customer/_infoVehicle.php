@@ -3,7 +3,7 @@
     <div>
         <table class="table table-bordered table-striped">
             <thead>
-                <tr>
+                <tr class="table-warning">
                     <th>Plat #</th>
                     <th>Car Model</th>
                     <th>Color</th>

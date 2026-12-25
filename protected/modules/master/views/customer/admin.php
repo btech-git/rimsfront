@@ -1,18 +1,24 @@
 <?php echo CHtml::beginForm(); ?>
-    <div class="page-header d-print-none">
-        <h1 class="page-title">Data Customer</h1>
-        <div class="page-actions">
-            <?php echo CHtml::link('<i class="bi-plus-lg"></i> Tambah', array("create"), array('class' => 'btn btn-primary btn-sm')); ?>
+    <div class="row d-print-none">
+        <div class="col d-flex justify-content-start">
+            <h4>Data Customer</h4>
+        </div>
+        <div class="col d-flex justify-content-end">
+            <div class="d-gap">
+                <?php echo CHtml::link('Add', array("create"), array('class' => 'btn btn-success btn-sm')); ?>
+            </div>
         </div>
     </div>
 
-    <div class="filter-bar">
+    <hr />
+
+    <div class="row">
         <div class="col">
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>Nama</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">Nama</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($customer, 'name', array(
-                        'class' => 'form-control',
+                        'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
                             'url' => CController::createUrl('ajaxHtmlUpdateCustomerDataTable'),
@@ -20,14 +26,14 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Type</label>
+                <label class="col col-form-label">Type</label>
+                <div class="col">
                     <?php echo CHtml::activeDropDownList($customer, 'customer_type', array(
                         'Individual' => 'Individual', 
                         'Company' => 'Company',
                     ), array(
                         'class' => 'form-select',
-                        'empty' => 'Semua',
+                        'empty' => '-- All --',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
                             'url' => CController::createUrl('ajaxHtmlUpdateCustomerDataTable'),
@@ -36,11 +42,11 @@
                     )); ?>
                 </div>
             </div>
-            <div class="filter-grid">
-                <div class="filter-field">
-                    <label>HP #</label>
+            <div class="my-2 row">
+                <label class="col col-form-label">HP #</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($customer, 'mobile_phone', array(
-                        'class' => 'form-control',
+                        'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
                             'url' => CController::createUrl('ajaxHtmlUpdateCustomerDataTable'),
@@ -48,10 +54,10 @@
                         )),
                     )); ?>
                 </div>
-                <div class="filter-field">
-                    <label>Email</label>
+                <label class="col col-form-label">Email</label>
+                <div class="col">
                     <?php echo CHtml::activeTextField($customer, 'email', array(
-                        'class' => 'form-control',
+                        'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'GET',
                             'url' => CController::createUrl('ajaxHtmlUpdateCustomerDataTable'),
@@ -61,10 +67,10 @@
                 </div>
             </div>
         </div>
-        <div class="filter-actions">
-            <span class="filter-hint">Daftar diperbarui otomatis setelah filter diisi.</span>
-            <?php echo CHtml::submitButton('Reset Filter', array('name' => 'ResetFilter', 'class' => 'btn btn-outline-secondary btn-sm')); ?>
-        </div>
+    </div>
+
+    <div class="text-center">
+        <?php echo CHtml::submitButton('Hapus', array('name' => 'ResetFilter', 'class' => 'btn btn-danger'));  ?>
     </div>
 
     <hr />

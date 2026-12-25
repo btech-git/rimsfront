@@ -1,7 +1,7 @@
 <fieldset>
-    <table class="table table-bordered">
+    <table class="table table-bordered table-primary">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th>ID</th>
                 <th>Code</th>
                 <th>Product name</th>
@@ -9,7 +9,7 @@
                 <th>Qty Movement</th>
                 <th>Qty Movement left</th>
             </tr>
-            <tr>
+            <tr class="table-secondary">
                 <th>Movement Number</th>
                 <th>Date</th>
                 <th>Status</th>
@@ -31,17 +31,17 @@
                 <?php $movementOutDetails = MovementOutDetail::model()->findAllByAttributes(array('registration_product_id'=>$product->id), array('order' => 't.id ASC')); ?>
                 <?php if (count($movementOutDetails) > 0): ?>
                     <?php foreach ($movementOutDetails as $i => $movementOutDetail): ?>
-                        <tr>
+                        <tr class="table-secondary">
                             <td><?php echo CHtml::encode(CHtml::value($movementOutDetail, 'movementOutHeader.movement_out_no')); ?></td>
                             <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy", CHtml::value($movementOutDetail, 'movementOutHeader.date_posting'))); ?></td>
-                            <td><?php echo Ui::status(CHtml::value($movementOutDetail, 'movementOutHeader.status')); ?></td>
+                            <td><?php echo CHtml::encode(CHtml::value($movementOutDetail, 'movementOutHeader.status')); ?></td>
                             <td class="text-center"><?php echo CHtml::encode(number_format(CHtml::value($movementOutDetail, 'quantity_transaction'),0)); ?></td>
                             <td class="text-center"><?php echo CHtml::encode(number_format(CHtml::value($movementOutDetail, 'quantity'),0)); ?></td>
                             <td class="text-center"><?php echo CHtml::encode(number_format(CHtml::value($movementOutDetail, 'quantity_stock'),0)); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr>
+                    <tr class="table-secondary">
                         <td colspan="6" class="text-center"><?php echo "NO Movement Out"; ?></td>
                     </tr>
                 <?php endif; ?>

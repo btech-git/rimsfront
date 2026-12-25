@@ -8,12 +8,18 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Daftar Invoice</h1>
-    <div class="page-actions">
-        <?php echo CHtml::link('<i class="bi-plus-lg"></i> Tambah', array("registrationList"), array('class' => 'btn btn-primary btn-sm')); ?>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Manage Invoice</h4>
+    </div>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php echo CHtml::link('Add', array("registrationList"), array('class' => 'btn btn-success btn-sm')); ?>
+        </div>
     </div>
 </div>
+
+<hr />
 
 <div id="invoice_data_container">
     <?php $this->renderPartial('_invoiceDataTable', array(

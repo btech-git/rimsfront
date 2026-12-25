@@ -1,12 +1,12 @@
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($dataProvider); ?>
 </div>
 
-<div class="table-responsive table-list">
+<div class="table-responsive">
     <?php echo CHtml::beginForm(); ?>
     <table class="table table-bordered table-striped">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th style="min-width: 200px">
                     Invoice #
                 </th>
@@ -69,8 +69,8 @@
                 <th></th>
                 <th>
                     <?php echo CHtml::activeDropDownlist($model, 'insurance_company_id', CHtml::listData(InsuranceCompany::model()->findAll(), "id", "name"), array(
-                        'class' => 'form-select',
-                        "empty" => "Pilih Asuransi",
+                        'class' => 'form-control',
+                        "empty" => "--Pilih Asuransi--",
                         'onchange' => CHtml::ajax(array(
                             'type' => 'POST',
                             'url' => CController::createUrl('ajaxHtmlUpdateInvoiceTable'),
@@ -96,10 +96,10 @@
                         <?php echo CHtml::encode(CHtml::value($data, 'vehicle.carSubModel.name')); ?>
                     </td>
                     <td class="text-end"><?php echo CHtml::encode(CHtml::value($data, 'insuranceCompany.name')); ?></td>
-                    <td><?php echo Ui::status(CHtml::value($data, 'status')); ?></td>
+                    <td><?php echo CHtml::encode(CHtml::value($data, 'status')); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-eye"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Lihat detail', 'aria-label' => 'Lihat detail')); ?>
-                        <?php //echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Ubah', 'aria-label' => 'Ubah')); ?>
+                        <?php echo CHtml::link('<i class="bi-search"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-info btn-sm')); ?>
+                        <?php //echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id), array('class' => 'btn btn-warning btn-sm')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

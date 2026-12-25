@@ -1,7 +1,7 @@
 <?php if (count($invoice->details) != 0): ?>
     <div class="table-responsive">
         <table class="table table-bordered">
-            <thead>
+            <thead class="table-secondary">
                 <th>Product / Service</th>
                 <th>Quantity</th>
                 <th>Unit Price</th>

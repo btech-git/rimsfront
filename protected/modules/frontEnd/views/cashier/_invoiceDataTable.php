@@ -1,11 +1,11 @@
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($invoiceDataProvider); ?>
 </div>
 
-<div class="table-responsive table-list" id="invoice-data-grid">
+<div class="table-responsive" id="invoice-data-grid">
     <table class="table table-sm table-bordered table-hover" id="invoice-data-table">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th>Invoice #</th>
                 <th>Tanggal</th>
                 <th>Registration #</th>
@@ -31,15 +31,15 @@
                     <td class="text-end"><?php echo CHtml::encode(Yii::app()->numberFormatter->format("#,##0.00", CHtml::value($invoice, 'payment_amount'))); ?></td>
                     <td class="text-end"><?php echo CHtml::encode(Yii::app()->numberFormatter->format("#,##0.00", CHtml::value($invoice, 'payment_left'))); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-cash-coin"></i> Bayar', array("create", "invoiceId" => $invoice->id), array('class' => 'btn btn-primary btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-currency-dollar"></i>', array("create", "invoiceId" => $invoice->id), array('class' => 'btn btn-primary btn-sm')); ?>
                         <?php if ($invoice->payment_left > 100): ?>
                             <?php echo CHtml::link('<i class="bi-printer"></i> Invoice', array("pdf", "id" => $invoice->id), array(
-                                'class' => 'btn btn-outline-secondary btn-sm',
+                                'class' => 'btn btn-success btn-sm',
                                 'target' => '_blank'
                             )); ?>
                         <?php else: ?>
                             <?php echo CHtml::link('<i class="bi-printer"></i> TT', array("pdfPayment", "id" => $invoice->id), array(
-                                'class' => 'btn btn-outline-secondary btn-sm',
+                                'class' => 'btn btn-success btn-sm',
                                 'target' => '_blank'
                             )); ?>
                         <?php endif; ?>

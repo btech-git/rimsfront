@@ -1,12 +1,12 @@
-<div class="result-count">
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($registrationTransactionDataProvider); ?>
 </div>
 
-<div class="table-responsive table-list">
+<div>
     <?php echo CHtml::beginForm(); ?>
     <table class="table table-bordered table-striped">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th style="min-width: 200px">
                     Transaction #
                 </th>
@@ -71,7 +71,7 @@
                         'GR' => 'GR',
                         'BR' => 'BR',
                     ), array(
-                        'class' => 'form-select',
+                        'class' => 'form-control',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'POST',
                             'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTable'),
@@ -81,8 +81,8 @@
                 </th>
                 <th>
                     <?php echo CHtml::activeDropDownlist($registrationTransaction, 'insurance_company_id', CHtml::listData(InsuranceCompany::model()->findAll(), "id", "name"), array(
-                        'class' => 'form-select',
-                        "empty" => "Pilih Asuransi",
+                        'class' => 'form-control',
+                        "empty" => "--Pilih Asuransi--",
                         'onchange' => CHtml::ajax(array(
                             'type' => 'POST',
                             'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTable'),
@@ -94,7 +94,7 @@
                     <?php echo CHtml::activeDropDownlist($registrationTransaction, 'employee_id_sales_person', CHtml::listData(Employee::model()->findAllByAttributes(array(
                         "position_id" => 2,
                     )), "id", "name"), array(
-                        'class' => 'form-select',
+                        'class' => 'form-control',
                         "empty" => "--Salesman--",
                         'onchange' => CHtml::ajax(array(
                             'type' => 'POST',
@@ -122,17 +122,18 @@
                     <td><?php echo CHtml::encode(CHtml::value($data, 'insuranceCompany.name')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'employeeIdSalesPerson.name')); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-plus-lg"></i> Tambah', array("create", "registrationId" => $data->id), array('class' => 'btn btn-primary btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-plus"></i> Add', array("create", "registrationId" => $data->id), array('class' => 'btn btn-success btn-sm')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
-    <?php echo CHtml::endForm(); ?>
-</div>
 
-<div class="text-end">
-    <?php $this->widget('system.web.widgets.pagers.CLinkPager', array(
-        'pages' => $registrationTransactionDataProvider->pagination,
-    )); ?>
+    <div class="text-end">
+        <?php $this->widget('system.web.widgets.pagers.CLinkPager', array(
+            'pages' => $registrationTransactionDataProvider->pagination,
+        )); ?>
+    </div>
+    <?php echo CHtml::endForm(); ?>
+    <br /> 
 </div>

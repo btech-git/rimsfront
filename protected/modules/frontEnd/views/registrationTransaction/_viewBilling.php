@@ -2,7 +2,7 @@
     <?php if (count($products) > 0): ?>
         <table class="table table-bordered table-striped">
             <thead>
-                <tr>
+                <tr class="table-primary">
                     <th>ID</th>
                     <th>Code</th>
                     <th>Product name</th>
@@ -45,7 +45,7 @@
     <?php if (count($services) > 0): ?>
         <table class="table table-bordered table-striped">
             <thead>
-                <tr>
+                <tr class="table-primary">
                     <th>Service name</th>
                     <th>Price</th>
                     <th>Disc Type</th>
@@ -74,7 +74,7 @@
         </table>
     <?php endif; ?>
 
-    <table class="table table-bordered">
+    <table class="table table-bordered table-bordered">
         <tr>
             <td class="text-end">Sub Total</td>
             <td class="text-end"><?php echo number_format($model->subtotal, 2); ?></td>

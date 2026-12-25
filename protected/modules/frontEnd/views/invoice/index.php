@@ -12,7 +12,7 @@ $this->menu=array(
 );
 ?>
 
-<h1>Invoice</h1>
+<h1>Invoice Headers</h1>
 
 <?php $this->widget('zii.widgets.CListView', array(
 	'dataProvider'=>$dataProvider,

@@ -8,18 +8,22 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Follow Up Service</h1>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Follow Up Service</h4>
+    </div>
 </div>
 
-<div class="result-count">
+<hr />
+
+<div style="text-align: right">
     <?php echo ReportHelper::summaryText($dataProvider); ?>
 </div>
 
-<div class="table-responsive table-list">
+<div class="table-responsive">
     <table class="table table-bordered table-striped">
         <thead>
-            <tr>
+            <tr class="table-primary">
                 <th style="min-width: 200px">
                     Transaction #
                 </th>

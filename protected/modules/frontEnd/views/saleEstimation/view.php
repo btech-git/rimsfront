@@ -8,20 +8,26 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="page-header d-print-none">
-    <h1 class="page-title">Detail Estimasi #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h1>
-    <div class="page-actions">
-        <?php $registrationTransaction = RegistrationTransaction::model()->findByAttributes(array('sale_estimation_header_id' => $model->id)); ?>
-        <?php if (empty($registrationTransaction)): ?>
-            <?php echo CHtml::link('<i class="bi-plus-lg"></i> Registration', array("/frontEnd/registrationTransaction/create", "estimationId" => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
-        <?php endif; ?>
-        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("admin"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
-        <?php echo CHtml::link('<i class="bi-pencil"></i> Ubah', array("update", 'id' => $model->id, 'vehicleId' => $model->vehicle_id), array('class' => 'btn btn-primary btn-sm')); ?>
+<div class="row d-print-none">
+    <div class="col d-flex justify-content-start">
+        <h4>Show Estimasi #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h4>
+    </div>
+    <div class="col d-flex justify-content-end">
+        <div class="d-gap">
+            <?php $registrationTransaction = RegistrationTransaction::model()->findByAttributes(array('sale_estimation_header_id' => $model->id)); ?>
+            <?php if (empty($registrationTransaction)): ?>
+                <?php echo CHtml::link('<i class="bi-plus"></i> Registration', array("/frontEnd/registrationTransaction/create", "estimationId" => $model->id), array('class' => 'btn btn-success btn-sm')); ?>
+            <?php endif; ?>
+            <?php echo CHtml::link('Manage', array("admin"), array('class' => 'btn btn-info btn-sm')); ?>
+            <?php echo CHtml::link('Edit', array("update", 'id' => $model->id, 'vehicleId' => $model->vehicle_id), array('class' => 'btn btn-warning btn-sm')); ?>
+        </div>
     </div>
 </div>
 
+<hr />
+
 <?php echo CHtml::beginForm(); ?>
-    <table class="table detail-table">
+    <table class="table table-bordered table-striped">
         <tbody>
             <tr>
                 <th>Estimasi #</th>
@@ -55,7 +61,7 @@ $this->breadcrumbs = array(
                 <th>Sales Person</th>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'employeeIdSalesPerson.name')); ?></td>
                 <th>Status</th>
-                <td><?php echo Ui::status(CHtml::value($model, 'status')); ?></td>
+                <td><?php echo CHtml::encode(CHtml::value($model, 'status')); ?></td>
             </tr>
             <tr>
                 <th>User Created</th>
@@ -73,11 +79,11 @@ $this->breadcrumbs = array(
     </table>
 
     <?php if (!empty($model->saleEstimationProductDetails)): ?>
-        <fieldset class="form-section">
-            <legend class="form-section-title">Produk</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">Produk</legend>
             <table class="table table-bordered table-striped">
                 <thead>
-                    <tr>
+                    <tr class="table-info">
                         <th>Deskripsi</th>
                         <th style="width: 10%">Quantity</th>
                         <th style="width: 5%">Satuan</th>
@@ -113,11 +119,11 @@ $this->breadcrumbs = array(
     <?php endif; ?>
 
     <?php if (!empty($model->saleEstimationServiceDetails)): ?>
-        <fieldset class="form-section">
-            <legend class="form-section-title">Jasa</legend>
+        <fieldset class="border border-secondary rounded mb-3 p-3">
+            <legend class="float-none w-auto text-dark px-1">Jasa</legend>
             <table class="table table-bordered table-striped">
                 <thead>
-                    <tr>
+                    <tr class="table-info">
                         <th>Deskripsi</th>
                         <th style="width: 15%">Harga Satuan</th>
                         <th style="width: 10%">Discount Type</th>
@@ -146,27 +152,27 @@ $this->breadcrumbs = array(
         </fieldset>
     <?php endif; ?>
 
-    <fieldset class="form-section">
-        <legend class="form-section-title">Total</legend>
+    <fieldset class="border border-secondary rounded mb-3 p-3">
+        <legend class="float-none w-auto text-dark px-1">Total</legend>
         <table class="table table-bordered table-striped">
             <thead>
-                <tr>
+                <tr class="table-info">
                     <th class="text-end fw-bold">Sub Total</th>
                     <th class="text-end fw-bold" style="width: 15%"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($model, "sub_total"))); ?></th>
                 </tr>
-                <tr>
+                <tr class="table-info">
                     <th class="text-end fw-bold">Total Discount</th>
                     <th class="text-end fw-bold" style="width: 15%"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($model, "totalDiscount"))); ?></th>
                 </tr>
-                <tr>
+                <tr class="table-info">
                     <th class="text-end fw-bold">PPn</th>
                     <th class="text-end fw-bold"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($model, "tax_product_amount"))); ?></th>
                 </tr>
-                <tr>
+                <tr class="table-info">
                     <th class="text-end fw-bold">PPh</th>
                     <th class="text-end fw-bold"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($model, "tax_service_amount"))); ?></th>
                 </tr>
-                <tr>
+                <tr class="table-info">
                     <th class="text-end fw-bold">Grand Total</th>
                     <th class="text-end fw-bold"><?php echo CHtml::encode(Yii::app()->numberFormatter->format('#,##0.00', CHtml::value($model, "grand_total"))); ?></th>
                 </tr>
@@ -174,8 +180,8 @@ $this->breadcrumbs = array(
         </table>
     </fieldset>
 
-    <?php echo CHtml::link('<i class="bi-printer"></i> Cetak Estimasi', array("pdf", 'id' => $model->id), array(
-        'class' => 'btn btn-outline-secondary btn-sm', 
+    <?php echo CHtml::link('<i class="bi-printer"></i> Print Estimasi', array("pdf", 'id' => $model->id), array(
+        'class' => 'btn btn-secondary btn-sm', 
         'target' => '_blank'
     )); ?>
     

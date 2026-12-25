@@ -9,7 +9,7 @@
         <?php echo CHtml::link('<i class="bi-plus-lg"></i> Daftarkan perangkat ini', array('register'), array('class' => 'btn btn-primary btn-sm')); ?>
     </div>
 </div>
-<?php $this->renderPartial('/_nav'); ?>
+<?php $this->renderPartial('/_messages'); ?>
 
 <p class="text-muted">
     <?php if ($current !== null): ?>

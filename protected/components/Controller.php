@@ -20,24 +20,4 @@ class Controller extends CController
 	 * for more details on how to specify this property.
 	 */
 	public $breadcrumbs=array();
-
-	/**
-	 * Defaults for the Yii widgets, set here so they don't depend on each server's protected/config/main.php.
-	 */
-	public function init()
-	{
-		parent::init();
-		Yii::app()->widgetFactory->widgets['CLinkPager'] = array(
-			'header' => '',
-			'maxButtonCount' => 7,
-			'firstPageLabel' => '&laquo;',
-			'prevPageLabel' => '&lsaquo; Sebelumnya',
-			'nextPageLabel' => 'Berikutnya &rsaquo;',
-			'lastPageLabel' => '&raquo;',
-		);
-		Yii::app()->widgetFactory->widgets['CGridView'] = Yii::app()->widgetFactory->widgets['CListView'] = array(
-			'summaryText' => 'Menampilkan {start}-{end} dari {count} data',
-			'emptyText' => 'Tidak ada data',
-		);
-	}
 }

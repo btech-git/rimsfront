@@ -12,7 +12,7 @@ $this->menu=array(
 );
 ?>
 
-<h1>Customer</h1>
+<h1>Customers</h1>
 
 <?php $this->widget('zii.widgets.CListView', array(
 	'dataProvider'=>$dataProvider,
