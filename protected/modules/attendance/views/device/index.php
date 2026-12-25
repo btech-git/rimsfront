@@ -3,21 +3,24 @@
 /* @var $devices AttendanceDevice[] */
 /* @var $current AttendanceDevice|null */
 ?>
-<h3>Perangkat Absensi</h3>
+<div class="page-header">
+    <h1 class="page-title">Perangkat Absensi</h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-plus-lg"></i> Daftarkan perangkat ini', array('register'), array('class' => 'btn btn-primary btn-sm')); ?>
+    </div>
+</div>
 <?php $this->renderPartial('/_nav'); ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <div class="small text-muted">
-        <?php if ($current !== null): ?>
-            Perangkat ini: <strong><?php echo CHtml::encode($current->name); ?></strong> (<?php echo CHtml::encode($current->getBranchName()); ?>)
-        <?php else: ?>
-            Perangkat ini belum didaftarkan.
-        <?php endif; ?>
-    </div>
-    <?php echo CHtml::link('<i class="bi-plus"></i> Daftarkan perangkat ini', array('register'), array('class' => 'btn btn-success btn-sm')); ?>
-</div>
+<p class="text-muted">
+    <?php if ($current !== null): ?>
+        Perangkat ini: <strong><?php echo CHtml::encode($current->name); ?></strong> (<?php echo CHtml::encode($current->getBranchName()); ?>)
+    <?php else: ?>
+        Perangkat ini belum didaftarkan.
+    <?php endif; ?>
+</p>
 
-<table class="table table-sm table-hover align-middle">
+<div class="table-responsive table-list">
+<table class="table table-hover align-middle">
     <thead>
         <tr>
             <th>Nama Perangkat</th>
@@ -55,6 +58,7 @@
         <?php endif; ?>
     </tbody>
 </table>
+</div>
 <p class="text-muted small">
     Cara mendaftarkan: buka RIMS di ponsel/tablet absensi, login sebagai HRD, buka menu ini lalu pilih "Daftarkan perangkat ini".
     Setelah itu boleh logout; perangkat akan tetap terdaftar untuk cabang yang dipilih.

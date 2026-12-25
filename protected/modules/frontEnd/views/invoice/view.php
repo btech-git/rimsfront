@@ -8,23 +8,28 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="row d-print-none">
-    <div class="col d-flex justify-content-start">
-        <h4>Show Invoice #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h4>
-    </div>
-    <div class="col d-flex justify-content-end">
-        <div class="d-gap">
-            <?php echo CHtml::link('Manage', array("admin"), array('class' => 'btn btn-info btn-sm')); ?>
-            <?php echo CHtml::link('Edit', array("update", 'id' => $model->id), array('class' => 'btn btn-warning btn-sm')); ?>
-        </div>
+<div class="page-header d-print-none">
+    <h1 class="page-title">Detail Invoice #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("admin"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+        <?php if ($model->status != 'PAID'): ?>
+            <?php echo CHtml::link('<i class="bi-printer"></i> Cetak Invoice', array("pdf", "id" => $model->id), array(
+                'class' => 'btn btn-outline-secondary btn-sm',
+                'target' => '_blank'
+            )); ?>
+        <?php else: ?>
+            <?php echo CHtml::link('<i class="bi-printer"></i> Cetak Tanda Terima', array("pdfPayment", "id" => $model->id), array(
+                'class' => 'btn btn-outline-secondary btn-sm',
+                'target' => '_blank'
+            )); ?>
+        <?php endif; ?>
+        <?php echo CHtml::link('<i class="bi-pencil"></i> Ubah', array("update", 'id' => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
     </div>
 </div>
 
-<hr />
-
 <?php echo CHtml::beginForm(); ?>
     <?php $registration = RegistrationTransaction::model()->findByPk($model->registration_transaction_id); ?>
-    <table class="table table-bordered table-striped">
+    <table class="table detail-table">
         <tbody>
             <tr>
                 <th>Invoice #</th>
@@ -52,7 +57,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <th>Status</th>
-                <td><?php echo CHtml::encode(CHtml::value($model, 'status')); ?></td>
+                <td><?php echo Ui::status(CHtml::value($model, 'status')); ?></td>
                 <th>Kendaraan</th>
                 <td>
                     <?php echo CHtml::encode(CHtml::value($model, 'vehicle.carMake.name')); ?> -
@@ -76,11 +81,11 @@ $this->breadcrumbs = array(
     </table>
 
     <?php if (!empty($model->invoiceDetails)): ?>
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">Produk/Jasa</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Produk dan Jasa</legend>
             <table class="table table-bordered table-striped">
                 <thead>
-                    <tr class="table-info">
+                    <tr>
                         <th>Deskripsi</th>
                         <th>Quantity</th>
                         <th>Unit Price</th>
@@ -129,16 +134,4 @@ $this->breadcrumbs = array(
             </table>
         </fieldset>
     <?php endif; ?>
-    <?php if ($model->status != 'PAID'): ?> 
-        <?php echo CHtml::link('<i class="bi-printer"></i> Print Invoice', array("pdf", "id" => $model->id), array(
-            'class' => 'btn btn-success btn-sm',
-            'target' => '_blank'
-        )); ?>
-    <?php else: ?>
-        <?php echo CHtml::link('<i class="bi-printer"></i> Print Tanda Terima', array("pdfPayment", "id" => $model->id), array(
-            'class' => 'btn btn-success btn-sm',
-            'target' => '_blank'
-        )); ?>
-    <?php endif; ?>
-
 <?php echo CHtml::endForm(); ?>

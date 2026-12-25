@@ -5,6 +5,7 @@ class RegistrationTransactionComponent extends CComponent {
     public $header;
     public $serviceDetails;
     public $productDetails;
+    public $actionType = '';
 
     public function __construct($header, array $serviceDetails, array $productDetails) {
         $this->header = $header;
@@ -141,6 +142,7 @@ class RegistrationTransactionComponent extends CComponent {
 
     public function flush() {
         $isNewRecord = $this->header->isNewRecord;
+        $this->actionType = $isNewRecord ? 'create' : 'update';
         $vehicle = Vehicle::model()->findByPk($this->header->vehicle_id);
         
         if ($isNewRecord) {
@@ -151,6 +153,8 @@ class RegistrationTransactionComponent extends CComponent {
             $this->header->repair_type = 'GR';
             $this->header->service_status = 'Pending';
             $this->header->product_status = 'Draft';
+            $this->header->total_quickservice = 0;
+            $this->header->total_quickservice_price = 0;
             $this->header->priority_level = 2;
             
             $vehicle->status_location = 'Masuk Lokasi';
@@ -171,8 +175,6 @@ class RegistrationTransactionComponent extends CComponent {
             $this->header->status = 'Update Registration';
         }
 
-        $this->header->total_quickservice = $this->totalQuickServiceQuantity;
-        $this->header->total_quickservice_price = $this->subTotalQuickService;
         $this->header->total_service = $this->totalQuantityService;
         $this->header->subtotal_service = $this->subTotalService;
         $this->header->discount_service = $this->totalDiscountService;
@@ -184,8 +186,6 @@ class RegistrationTransactionComponent extends CComponent {
         $this->header->grand_total = $this->grandTotalTransaction;
         $this->header->subtotal = $this->subTotalTransaction;
         $this->header->ppn_price = $this->taxItemAmount;
-        $this->header->total_quantity_package = $this->totalQuantityPackage;
-        $this->header->total_price_package = $this->totalPricePackage;
         $valid = $this->header->save(false);
         
         //save Service
@@ -278,7 +278,7 @@ class RegistrationTransactionComponent extends CComponent {
         if (count($this->productDetails) > 0) {
             foreach ($this->productDetails as $productDetail) {
                 $productDetail->registration_transaction_id = $this->header->id;
-                $productDetail->total_price = $productDetail->totalAmountProduct;
+                $productDetail->total_price = $productDetail->totalPrice;
                 $productDetail->quantity_movement_left = $productDetail->quantity - $productDetail->quantity_movement;
                 $productDetail->hpp = $productDetail->product->hpp;
 
@@ -317,7 +317,7 @@ class RegistrationTransactionComponent extends CComponent {
         $transactionLog->table_name = $this->header->tableName();
         $transactionLog->table_id = $this->header->id;
         $transactionLog->user_id = Yii::app()->user->id;
-        $transactionLog->username = Yii::app()->user->username;
+        $transactionLog->username = Yii::app()->user->name;
         $transactionLog->controller_class = Yii::app()->controller->module->id  . '/' . Yii::app()->controller->id;
         $transactionLog->action_name = Yii::app()->controller->action->id;
         $transactionLog->action_type = $this->actionType;
@@ -387,7 +387,7 @@ class RegistrationTransactionComponent extends CComponent {
         $total = 0.00;
 
         foreach ($this->productDetails as $detail) {
-            $total += $detail->totalAmountProduct;
+            $total += $detail->totalPrice;
         }
         
         switch($this->header->ppn) {
@@ -412,24 +412,11 @@ class RegistrationTransactionComponent extends CComponent {
         return $this->subTotalProduct; // - $this->totalDiscountProduct;
     }
 
-    public function getTotalQuantityPackage() {
-        $total = 0.00;
-
-        foreach ($this->packageDetails as $detail) {
-            $total += $detail->quantity;
-        }
-        
-        return $total;
-    }
-
+    /**
+     * Packages can't be edited here, so a registration that already has some keeps their price.
+     */
     public function getTotalPricePackage() {
-        $total = 0.00;
-
-        foreach ($this->packageDetails as $detail) {
-            $total += $detail->totalPrice;
-        }
-        
-        return $total;
+        return $this->header->hasAttribute('total_price_package') ? (float) $this->header->total_price_package : 0;
     }
 
     public function getSubTotalTransaction() {

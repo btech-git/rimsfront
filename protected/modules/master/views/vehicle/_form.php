@@ -4,16 +4,16 @@
     <div class="form">
         <?php echo CHtml::errorSummary($model); ?>
 
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">FORM KENDARAAN</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Data Kendaraan</legend>
             <div class="row">
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'plate_number', array('class' => 'form-label')); ?>
                     <div class="row">
                         <div class="col">
                             <?php echo CHtml::activeDropDownlist($model, "plate_number_prefix_id", CHtml::listData(VehiclePlateNumberPrefix::model()->findAll(array('order'=>'code')),'id','code'),  array(
-                                'prompt' => '[--Select Code--]',
-                                'class' => 'form-control',
+                                'prompt' => 'Pilih Code',
+                                'class' => 'form-select',
                             )); ?>
                             <?php echo CHtml::error($model, 'plate_number_prefix_id'); ?>
                         </div>
@@ -50,8 +50,8 @@
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'color_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'color_id', CHtml::listData(Colors::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => '[--Select Color--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Color',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'color_id'); ?>
                 </div>
@@ -61,8 +61,8 @@
                 <div class="col" id="customer_pic">
                     <?php echo CHtml::label('PIC', false, array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'customer_pic_id', CHtml::listData(CustomerPic::model()->findAll(array('condition' => 'status = "Active"', 'order' => 'name ASC')), 'id', 'name'), array(
-                        'prompt' => '[--Select PIC--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih PIC',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'customer_pic_id'); ?>
                 </div>
@@ -72,8 +72,8 @@
                         'Manual' => 'Manual', 
                         'Automatic' => 'Automatic',
                     ), array(
-                        'prompt' => '[--Select Transmisi--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Transmisi',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'transmission'); ?>
                 </div>
@@ -82,8 +82,8 @@
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'car_make_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'car_make_id', CHtml::listData(VehicleCarMake::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => '[--Select Car Make--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Car Make',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'car_make_id'); ?>
                 </div>
@@ -97,8 +97,8 @@
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'car_model_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'car_model_id', CHtml::listData(VehicleCarModel::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => '[--Select Car Model--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Car Model',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'car_model_id'); ?>
                 </div>
@@ -112,8 +112,8 @@
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'car_sub_model_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'car_sub_model_id', CHtml::listData(VehicleCarSubModel::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => '[--Select Car Sub Model--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Car Sub Model',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'car_sub_model_id'); ?>
                 </div>
@@ -127,8 +127,8 @@
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'car_sub_model_detail_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'car_sub_model_detail_id', CHtml::listData(VehicleCarSubModelDetail::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => '[--Select Car Sub Model Detail--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Car Sub Model Detail',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'car_sub_model_detail_id'); ?>
                 </div>
@@ -138,8 +138,8 @@
                         'Gasoline' => 'Gasoline', 
                         'Diesel' => 'Diesel',
                     ), array(
-                        'prompt' => '[--Select Fuel--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Fuel',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'fuel_type'); ?>
                 </div>
@@ -148,8 +148,8 @@
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($model, 'insurance_company_id', array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($model, 'insurance_company_id', CHtml::listData(InsuranceCompany::model()->findAll(array('order' => 'name')), 'id', 'name'), array(
-                        'prompt' => '[--Select Asuransi--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Asuransi',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($model, 'insurance_company_id'); ?>
                 </div>
@@ -173,13 +173,9 @@
             </div>
         </fieldset>
 
-        <div class="d-grid">
-            <div class="row">
-                <div class="col text-center">
-                    <?php echo CHtml::submitButton('Cancel', array('name' => 'Cancel', 'confirm' => 'Are you sure you want to cancel?', 'class'=>'btn btn-danger')); ?>
-                    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class'=>'btn btn-success')); ?>
-                </div>
-            </div>
+        <div class="form-actions">
+            <?php echo CHtml::link('Batal', array('admin'), array('class' => 'btn btn-outline-secondary', 'onclick' => 'return confirm("Batalkan? Data yang belum disimpan akan hilang.");')); ?>
+            <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
             <?php echo IdempotentManager::generate(); ?>
         </div>
     </div>

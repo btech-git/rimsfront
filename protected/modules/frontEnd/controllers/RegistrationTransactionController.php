@@ -147,7 +147,7 @@ class RegistrationTransactionController extends Controller {
 
         $this->render('update', array(
             'registrationTransaction' => $registrationTransaction,
-            'vehicle' => $vehicle,
+            'vehicleData' => $vehicle,
             'customer' => $customer,
         ));
     }
@@ -260,8 +260,10 @@ class RegistrationTransactionController extends Controller {
                 $registrationTransaction->status = $model->approval_type;
                 $registrationTransaction->save(false);
 
-                $this->saveTransactionLog('approval', $registrationTransaction);
-        
+                $transaction = new RegistrationTransactionComponent($registrationTransaction, $registrationTransaction->registrationServices, $registrationTransaction->registrationProducts);
+                $transaction->actionType = 'approval';
+                $transaction->saveTransactionLog();
+
                 $this->redirect(array('view', 'id' => $id));
             }
         }
@@ -507,8 +509,9 @@ class RegistrationTransactionController extends Controller {
             $dataProvider = $model->search();
 //            $dataProvider->criteria->addCondition('t.branch_id = :branch_id');
 //            $dataProvider->criteria->params[':branch_id'] = Yii::app()->user->branch_id;
-            $customerName = (isset($_GET['CustomerName'])) ? $_GET['CustomerName'] : '';
-            $plateNumber = (isset($_GET['PlateNumber'])) ? $_GET['PlateNumber'] : '';
+            $customerName = (isset($_POST['CustomerName'])) ? $_POST['CustomerName'] : '';
+            $plateNumber = (isset($_POST['PlateNumber'])) ? $_POST['PlateNumber'] : '';
+            Search::filterByCustomerAndPlate($dataProvider->criteria, $customerName, $plateNumber);
 
             $this->renderPartial('_registrationDataTable', array(
                 'model' => $model,

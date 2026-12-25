@@ -4,12 +4,14 @@
 /* @var $dataProvider CActiveDataProvider */
 /* @var $branches array */
 ?>
-<h3>Log Absensi</h3>
+<div class="page-header">
+    <h1 class="page-title">Log Absensi</h1>
+</div>
 <?php $this->renderPartial('/_nav'); ?>
 <?php $this->renderPartial('_filter', array('model' => $model, 'branches' => $branches, 'showStatus' => true)); ?>
 
-<div class="table-responsive">
-<table class="table table-sm table-hover align-middle">
+<div class="table-responsive table-list">
+<table class="table table-hover align-middle">
     <thead>
         <tr>
             <th style="width: 64px">Foto</th>

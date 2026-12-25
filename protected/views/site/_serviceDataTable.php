@@ -1,16 +1,16 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($serviceDataProvider); ?>
 </div>
 
-<div class="table-responsive" id="vehicle-data-grid">
+<div class="table-responsive table-list" id="vehicle-data-grid">
     <table class="table table-sm table-bordered table-hover" id="vehicle-data-table">
         <thead>
-            <tr class="table-primary">
-                <th style="text-align: center">ID</th>
-                <th style="text-align: center">Kode</th>
-                <th style="text-align: center">Jasa</th>
-                <th style="text-align: center">Kategori</th>
-                <th style="text-align: center">Tipe</th>
+            <tr>
+                <th>ID</th>
+                <th>Kode</th>
+                <th>Jasa</th>
+                <th>Kategori</th>
+                <th>Tipe</th>
             </tr>
         </thead>
 

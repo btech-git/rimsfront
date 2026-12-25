@@ -1,5 +1,5 @@
 <?php echo CHtml::activeDropDownList(Product::model(), 'product_sub_master_category_id', CHtml::listData(ProductSubMasterCategory::model()->findAllByAttributes(array('product_master_category_id' => $product->product_master_category_id), array('order' => 'name ASC')), 'id', 'name'), array(
-    'empty' => '-- Pilih Sub Master Category --',
+    'empty' => 'Pilih Sub Master Category',
     'class' => 'form-select',
     'onchange' => CHtml::ajax(array(
         'type' => 'GET',

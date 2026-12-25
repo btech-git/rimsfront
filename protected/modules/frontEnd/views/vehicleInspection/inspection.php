@@ -7,56 +7,17 @@ $this->breadcrumbs = array(
     'Manage',
 );
 
-/* $this->menu=array(
-  array('label'=>'List VehicleInspection', 'url'=>array('index')),
-  array('label'=>'Create VehicleInspection', 'url'=>array('create')),
-  ); */
-
-Yii::app()->clientScript->registerScript('search', "
-$('.search-button').click(function(){
-	$('.search-form').slideToggle(600);
-	$('.bulk-action').toggle();
-	$(this).toggleClass('active');
-	if($(this).hasClass('active')){
-		$(this).text('');
-	}else {
-		$(this).text('Advanced Search');
-	}
-	return false;
-});
-$('.search-form form').submit(function(){
-	$('#vehicle-inspection-grid').yiiGridView('update', {
-		data: $(this).serialize()
-	});
-	return false;
-});
-");
 ?>
 
+<div class="page-header d-print-none">
+    <h1 class="page-title">Riwayat Inspeksi <?php echo CHtml::encode($vehicle->plate_number); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('/frontEnd/vehicleInspection/admin'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+    </div>
+</div>
+
 <div id="maincontent">
-    <div class="clearfix page-action">
-        <?php echo CHtml::link('<span class="fa fa-plus"></span>New Vehicle Inspection', Yii::app()->createUrl('/frontEnd/vehicleInspection/admin'), array('class' => 'button success right', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.create"))) ?>
-        <h1>Manage Vehicle Inspections</h1>
-
-        <?php echo $vehicle->customer->name . ' | ' . $vehicle->plate_number . ' | ' . $vehicle->frame_number ?>
-
-        <div class="search-bar">
-            <div class="clearfix button-bar">
-                <div class="left clearfix bulk-action">
-                    <span class="checkbox"><span class="fa fa-reply fa-rotate-270"></span></span>
-                    <input type="submit" value="Archive" class="button secondary cbutton" name="archive">         
-                    <input type="submit" value="Delete" class="button secondary cbutton" name="delete">      
-                </div>
-                <a href="#" class="search-button right button cbutton secondary">Advanced Search</a>   
-            </div>
-
-            <div class="search-form" style="display:none">
-                <?php /* $this->renderPartial('_search',array(
-                  'model'=>$model,
-                  )); */ ?>
-            </div><!-- search-form -->
-        </div>
-
+    <p class="page-note"><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.name')); ?>, rangka # <?php echo CHtml::encode($vehicle->frame_number); ?></p>
         <?php $this->widget('zii.widgets.grid.CGridView', array(
             'id' => 'vehicle-inspection-grid',
             'dataProvider' => $vehicleInspectionDataProvider,
@@ -89,5 +50,4 @@ $('.search-form form').submit(function(){
                 ),
             ),
         )); ?>
-    </div>
 </div>

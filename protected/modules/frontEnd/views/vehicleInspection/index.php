@@ -12,7 +12,7 @@ $this->menu=array(
 );
 ?>
 
-<h1>Vehicle Inspections</h1>
+<h1>Inspeksi Kendaraan</h1>
 
 <?php $this->widget('zii.widgets.CListView', array(
 	'dataProvider'=>$dataProvider,

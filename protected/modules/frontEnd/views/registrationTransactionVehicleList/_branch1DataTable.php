@@ -1,11 +1,11 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($registrationTransactionVehicleList->dataProviderBranch1); ?>
 </div>
 
-<div class="table-responsive">
+<div class="table-responsive table-list">
     <table class="table table-sm table-bordered table-hover">
         <thead>
-            <tr class="table-primary">
+            <tr>
                 <th class="text-center" style="min-width: 150px">Plat #</th>
                 <th class="text-center" style="min-width: 200px">Kendaraan</th>
                 <th class="text-center" style="min-width: 100px">Warna</th>
@@ -48,13 +48,13 @@
                         <?php echo CHtml::encode(CHtml::value($invoiceHeader, 'invoice_number')); ?>
                     </td>
                     <td>
-                        <?php $paymentInDetail = PaymentInDetail::model()->findByAttributes(array('invoice_header_id' => $invoiceHeader->id)); ?>
+                        <?php $paymentInDetail = PaymentInDetail::model()->findByAttributes(array('invoice_header_id' => CHtml::value($invoiceHeader, 'id'))); ?>
                         <?php echo CHtml::encode(CHtml::value($paymentInDetail, 'paymentIn.payment_number')); ?>
                     </td>
-                    <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'status')); ?></td>
-                    <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'vehicle.status_location')); ?></td>
+                    <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'status')); ?></td>
+                    <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'vehicle.status_location')); ?></td>
                     <td>
-                        <?php echo CHtml::link('update', array("updateLocation", "id" => $registrationTransaction->id, "vehicleId" => $registrationTransaction->vehicle_id), array('class' => 'btn btn-warning btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-geo-alt"></i> Lokasi', array("updateLocation", "id" => $registrationTransaction->id, "vehicleId" => $registrationTransaction->vehicle_id), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

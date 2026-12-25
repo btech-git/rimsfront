@@ -4,7 +4,12 @@
 /* @var $current AttendanceDevice|null */
 /* @var $branches array */
 ?>
-<h3>Daftarkan Perangkat Ini</h3>
+<div class="page-header">
+    <h1 class="page-title">Daftarkan Perangkat Ini</h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('index'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+    </div>
+</div>
 <?php $this->renderPartial('/_nav'); ?>
 
 <?php if ($current !== null): ?>
@@ -15,16 +20,20 @@
     </div>
 <?php endif; ?>
 
-<?php echo CHtml::beginForm(array('register'), 'post', array('style' => 'max-width: 420px')); ?>
+<?php echo CHtml::beginForm(array('register'), 'post', array('class' => 'form-narrow')); ?>
     <?php echo CHtml::errorSummary($device, null, null, array('class' => 'alert alert-danger small')); ?>
-    <div class="mb-2">
+    <fieldset class="form-section">
+    <div class="mb-3">
         <?php echo CHtml::activeLabel($device, 'branch_id', array('class' => 'form-label')); ?>
-        <?php echo CHtml::activeDropDownList($device, 'branch_id', $branches, array('class' => 'form-select', 'empty' => '-- Pilih cabang --')); ?>
+        <?php echo CHtml::activeDropDownList($device, 'branch_id', $branches, array('class' => 'form-select', 'empty' => 'Pilih cabang')); ?>
     </div>
     <div class="mb-3">
         <?php echo CHtml::activeLabel($device, 'name', array('class' => 'form-label')); ?>
         <?php echo CHtml::activeTextField($device, 'name', array('class' => 'form-control', 'placeholder' => 'Contoh: Tablet lobi', 'maxlength' => 60)); ?>
     </div>
-    <button type="submit" class="btn btn-success">Daftarkan</button>
-    <?php echo CHtml::link('Batal', array('index'), array('class' => 'btn btn-link')); ?>
+    </fieldset>
+    <div class="form-actions">
+        <?php echo CHtml::link('Batal', array('index'), array('class' => 'btn btn-outline-secondary')); ?>
+        <button type="submit" class="btn btn-primary">Daftarkan</button>
+    </div>
 <?php echo CHtml::endForm(); ?>

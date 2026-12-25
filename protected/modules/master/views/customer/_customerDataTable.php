@@ -1,17 +1,17 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($customerDataProvider); ?>
 </div>
 
-<div class="table-responsive" id="vehicle-data-grid">
+<div class="table-responsive table-list" id="vehicle-data-grid">
     <table class="table table-sm table-bordered table-hover" id="vehicle-data-table">
         <thead>
-            <tr class="table-primary">
-                <th style="text-align: center">ID</th>
-                <th style="text-align: center">Customer</th>
-                <th style="text-align: center">HP #</th>
-                <th style="text-align: center">Email</th>
-                <th style="text-align: center">Tipe</th>
-                <th style="text-align: center">Status</th>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>HP #</th>
+                <th>Email</th>
+                <th>Tipe</th>
+                <th>Status</th>
                 <th style="width: 8%"></th>
             </tr>
         </thead>
@@ -24,10 +24,10 @@
                     <td><?php echo CHtml::encode(CHtml::value($customer, 'mobile_phone')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($customer, 'email')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($customer, 'customer_type')); ?></td>
-                    <td><?php echo CHtml::encode(CHtml::value($customer, 'status')); ?></td>
+                    <td><?php echo Ui::status(CHtml::value($customer, 'status')); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-search"></i>', array("view", "id" => $customer->id), array('class' => 'btn btn-info btn-sm')); ?>
-                        <?php echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $customer->id), array('class' => 'btn btn-warning btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-eye"></i>', array("view", "id" => $customer->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Lihat detail', 'aria-label' => 'Lihat detail')); ?>
+                        <?php echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $customer->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Ubah', 'aria-label' => 'Ubah')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

@@ -1,6 +1,6 @@
 <div class="table-responsive">
     <table class="table table-bordered">
-        <thead class="table-secondary">
+        <thead>
             <tr>
                 <th>Invoice #</th>
                 <th>Asuransi</th>
@@ -33,8 +33,8 @@
                             '1' => 'Add Pph', 
                             '2' => 'Non Pph',
                         ), array(
-                            'empty' => '-- Pilih Pph --',
-                            'class' => 'form-control',
+                            'empty' => 'Pilih Pph',
+                            'class' => 'form-select',
                             'onchange' => '$.ajax({
                                 type: "POST",
                                 dataType: "JSON",
@@ -85,8 +85,10 @@
                     </td>
                     <td>
                         <?php if ($paymentIn->header->isNewRecord): ?>
-                            <?php echo CHtml::button('X', array(
-                                'class' => "btn btn-outline-dark",
+                            <?php echo CHtml::htmlButton('<i class="bi-trash"></i>', array(
+                                'class' => 'btn btn-outline-secondary btn-sm btn-icon',
+                                'title' => 'Hapus baris',
+                                'aria-label' => 'Hapus baris',
                                 'onclick' => CHtml::ajax(array(
                                     'type' => 'POST',
                                     'url' => CController::createUrl('ajaxHtmlRemoveProductDetail', array('id' => $paymentIn->header->id, 'index' => $i)),
@@ -94,8 +96,10 @@
                                 )),
                             )); ?>
                         <?php else: ?>
-                            <?php echo CHtml::button('X', array(
-                                'class' => "btn btn-danger",
+                            <?php echo CHtml::htmlButton('<i class="bi-trash"></i>', array(
+                                'class' => 'btn btn-outline-secondary btn-sm btn-icon',
+                                'title' => 'Hapus baris',
+                                'aria-label' => 'Hapus baris',
                                 'onclick' => CHtml::ajax(array(
                                     'type' => 'POST',
                                     'url' => CController::createUrl('ajaxHtmlRemoveProductDetail', array('id' => $paymentIn->header->id, 'index' => $i)),

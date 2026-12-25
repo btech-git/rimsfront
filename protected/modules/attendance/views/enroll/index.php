@@ -4,25 +4,28 @@
 /* @var $profiles EmployeeFaceProfile[] keyed by employee_id */
 /* @var $branches array */
 ?>
-<h3>Daftar Wajah Karyawan</h3>
+<div class="page-header">
+    <h1 class="page-title">Daftar Wajah Karyawan</h1>
+</div>
 <?php $this->renderPartial('/_nav'); ?>
 
-<?php echo CHtml::beginForm(array('index'), 'get', array('class' => 'row g-2 mb-3')); ?>
+<?php echo CHtml::beginForm(array('index'), 'get', array('class' => 'filter-bar row g-2')); ?>
     <div class="col-md-4">
-        <?php echo CHtml::textField('name', $name, array('class' => 'form-control form-control-sm', 'placeholder' => 'Nama karyawan')); ?>
+        <?php echo CHtml::textField('name', $name, array('class' => 'form-control', 'placeholder' => 'Nama karyawan')); ?>
     </div>
     <div class="col-md-3">
-        <?php echo CHtml::dropDownList('branch_id', $branchId, $branches, array('class' => 'form-select form-select-sm', 'empty' => '-- Semua cabang --')); ?>
+        <?php echo CHtml::dropDownList('branch_id', $branchId, $branches, array('class' => 'form-select', 'empty' => '-- Semua cabang --')); ?>
     </div>
     <div class="col-md-3">
-        <?php echo CHtml::dropDownList('enrolled', $enrolled, array('1' => 'Sudah terdaftar', '0' => 'Belum terdaftar'), array('class' => 'form-select form-select-sm', 'empty' => '-- Semua status --')); ?>
+        <?php echo CHtml::dropDownList('enrolled', $enrolled, array('1' => 'Sudah terdaftar', '0' => 'Belum terdaftar'), array('class' => 'form-select', 'empty' => '-- Semua status --')); ?>
     </div>
     <div class="col-md-2 d-grid">
-        <?php echo CHtml::submitButton('Cari', array('class' => 'btn btn-primary btn-sm', 'name' => '')); ?>
+        <?php echo CHtml::submitButton('Cari', array('class' => 'btn btn-primary', 'name' => '')); ?>
     </div>
 <?php echo CHtml::endForm(); ?>
 
-<table class="table table-sm table-hover align-middle">
+<div class="table-responsive table-list">
+<table class="table table-hover align-middle">
     <thead>
         <tr>
             <th style="width: 64px">Foto</th>
@@ -70,4 +73,5 @@
         <?php endif; ?>
     </tbody>
 </table>
+</div>
 <?php $this->widget('CLinkPager', array('pages' => $dataProvider->pagination, 'header' => '', 'htmlOptions' => array('class' => 'pagination pagination-sm'), 'selectedPageCssClass' => 'active', 'cssFile' => false)); ?>

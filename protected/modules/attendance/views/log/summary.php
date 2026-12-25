@@ -8,12 +8,14 @@ $formatTime = function ($datetime) {
     return $datetime ? date('H:i', strtotime($datetime)) : '-';
 };
 ?>
-<h3>Rekap Absensi Harian</h3>
+<div class="page-header">
+    <h1 class="page-title">Rekap Absensi Harian</h1>
+</div>
 <?php $this->renderPartial('/_nav'); ?>
 <?php $this->renderPartial('_filter', array('model' => $model, 'branches' => $branches, 'showStatus' => false)); ?>
 
-<div class="table-responsive">
-<table class="table table-sm table-striped align-middle">
+<div class="table-responsive table-list">
+<table class="table table-hover align-middle">
     <thead>
         <tr>
             <th>Tanggal</th>

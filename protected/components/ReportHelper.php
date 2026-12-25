@@ -36,18 +36,20 @@ class ReportHelper extends CComponent
                     $end =  $totalItemCount;
                 }
 
-		$info = ($totalItemCount > 0) ? "Displaying {$start}-{$end} of {$totalItemCount} result(s)." : '';
+		$info = ($totalItemCount > 0) ? "Menampilkan {$start}-{$end} dari {$totalItemCount} data" : '';
 
 		return $info;
 	}
 
 	public static function summaryText($dataProvider)
 	{
+		// The current page is only known after the rows are loaded.
+		$count = $dataProvider->getItemCount(false);
 		$start = $dataProvider->pagination->getCurrentPage(false) * $dataProvider->pagination->pageSize + 1;
-		$end = $dataProvider->pagination->getCurrentPage(false) * $dataProvider->pagination->pageSize + $dataProvider->getItemCount(false);
+		$end = $start + $count - 1;
 		$total = $dataProvider->getTotalItemCount(false);
 
-		$text = ($total > 0) ? "Displaying {$start}-{$end} of {$total} result(s)." : '';
+		$text = ($total > 0) ? "Menampilkan {$start}-{$end} dari {$total} data" : '';
 
 		return $text;
 	}

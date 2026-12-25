@@ -8,7 +8,12 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<h1>Payment In</h1>
+<div class="page-header d-print-none">
+    <h1 class="page-title">Pembayaran Invoice</h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Kasir', array('invoiceList'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+    </div>
+</div>
 
 <div id="maincontent">
     <?php $this->renderPartial('_form', array(

@@ -1,11 +1,11 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($serviceDataProvider); ?>
 </div>
 
-<div class="table-responsive" id="service-data-grid">
+<div class="table-responsive table-list" id="service-data-grid">
     <table class="table table-sm table-bordered table-hover" id="service-data-table">
         <thead>
-            <tr class="table-primary">
+            <tr>
                 <th>ID</th>
                 <th>Code</th>
                 <th>Name</th>

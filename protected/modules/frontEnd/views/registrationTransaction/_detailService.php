@@ -1,6 +1,6 @@
 <div class="table-responsive">
     <table class="table table-bordered">
-        <thead class="table-secondary">
+        <thead>
             <tr>
                 <th>Service</th>
                 <th style="width: 15%">Price</th>
@@ -41,7 +41,7 @@
                         <?php echo CHtml::activeDropDownList($serviceDetail,"[$i]discount_type", array(
                             'Nominal' => 'Nominal',
                             'Percent' => '%'
-                        ), array('prompt'=>'[--Select Discount Type--]')); ?>
+                        ), array('prompt'=>'Pilih Discount Type')); ?>
                     </td>
                     <td>
                         <?php echo CHtml::activeTextField($serviceDetail,"[$i]discount_price", array(
@@ -70,8 +70,10 @@
                     </td>
                     <td>
                         <?php if ($registrationTransaction->header->isNewRecord): ?>
-                            <?php echo CHtml::button('X', array(
-                                'class' => "btn btn-outline-dark",
+                            <?php echo CHtml::htmlButton('<i class="bi-trash"></i>', array(
+                                'class' => 'btn btn-outline-secondary btn-sm btn-icon',
+                                'title' => 'Hapus baris',
+                                'aria-label' => 'Hapus baris',
                                 'onclick' => CHtml::ajax(array(
                                     'type' => 'POST',
                                     'url' => CController::createUrl('ajaxHtmlRemoveServiceDetail', array('id' => $registrationTransaction->header->id, 'index' => $i)),
@@ -79,8 +81,10 @@
                                 )),
                             )); ?>
                         <?php else: ?>
-                            <?php echo CHtml::button('X', array(
-                                'class' => "btn btn-danger",
+                            <?php echo CHtml::htmlButton('<i class="bi-trash"></i>', array(
+                                'class' => 'btn btn-outline-secondary btn-sm btn-icon',
+                                'title' => 'Hapus baris',
+                                'aria-label' => 'Hapus baris',
                                 'onclick' => CHtml::ajax(array(
                                     'type' => 'POST',
                                     'url' => CController::createUrl('ajaxHtmlRemoveServiceDetail', array('id' => $registrationTransaction->header->id, 'index' => $i)),

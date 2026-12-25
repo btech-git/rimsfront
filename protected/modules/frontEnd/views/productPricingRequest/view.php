@@ -8,21 +8,15 @@ $this->breadcrumbs=array(
 );
 ?>
 
-<div class="row d-print-none">
-    <div class="col d-flex justify-content-start">
-        <h4>Show Permintaan Harga #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h4>
-    </div>
-    <div class="col d-flex justify-content-end">
-        <div class="d-gap">
-            <?php echo CHtml::link('Manage', array("admin"), array('class' => 'btn btn-info btn-sm')); ?>
-            <?php echo CHtml::link('Edit', array("update", 'id' => $model->id), array('class' => 'btn btn-warning btn-sm')); ?>
-        </div>
+<div class="page-header d-print-none">
+    <h1 class="page-title">Detail Permintaan Harga #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("admin"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+        <?php echo CHtml::link('<i class="bi-pencil"></i> Ubah', array("update", 'id' => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
     </div>
 </div>
 
-<hr />
-
-<table class="table table-bordered table-striped">
+<table class="table detail-table">
     <tbody>
         <tr>
             <td>Nama Produk</td>
@@ -96,6 +90,6 @@ $this->breadcrumbs=array(
 <hr />
 
 <div style="text-align: center">
-    <h2>Uploaded Image</h2>
+    <h2>Foto Barang</h2>
     <?php echo CHtml::image(Yii::app()->baseUrl . '/images/product_pricing_request/' . $model->id . '.' . $model->extension, "image", array("width" => "30%")); ?>  
 </div>

@@ -1,17 +1,12 @@
 
 <div id="maincontent">
     <?php echo CHtml::beginForm(); ?>
-        <div class="row d-print-none">
-            <div class="col d-flex justify-content-start">
-            </div>
-            <div class="col d-flex justify-content-end">
-                <div class="d-gap">
-                    <?php echo CHtml::link('<i class="bi-plus"></i> Kendaraan', array("/master/vehicle/create"), array('class' => 'btn btn-success btn-sm')); ?>
-                </div>
+        <div class="page-header d-print-none">
+            <h1 class="page-title">Kendaraan per Branch</h1>
+            <div class="page-actions">
+                <?php echo CHtml::link('<i class="bi-plus-lg"></i> Kendaraan', array("/master/vehicle/create"), array('class' => 'btn btn-primary btn-sm')); ?>
             </div>
         </div>
-
-        <hr />
             
 	<div class="clearfix page-action">
             <?php $this->widget('zii.widgets.jui.CJuiTabs', array(

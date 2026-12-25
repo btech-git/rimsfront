@@ -1,4 +1,4 @@
-<table class="table table-bordered table-striped">
+<table class="table detail-table">
     <tbody>
         <tr>
             <th>Nama</th>

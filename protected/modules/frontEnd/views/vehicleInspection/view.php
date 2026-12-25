@@ -1,145 +1,86 @@
 <?php
 /* @var $this VehicleInspectionController */
-/* @var $model VehicleInspection */
+/* @var $vehicleInspection VehicleInspections */
+
+$header = $vehicleInspection->header;
 
 $this->breadcrumbs = array(
     'Vehicle Inspections' => array('admin'),
-    $vehicleInspection->header->id,
+    'View Vehicle Inspection ' . CHtml::value($header, 'vehicle.plate_number'),
 );
-
-$this->breadcrumbs = array(
-    'Front Desk',
-    'Vehicle Inspections' => array('admin'),
-    'View Vehicle Inspection ' . $vehicleInspection->header->vehicle->plate_number,
-);
-
-/* $this->menu=array(
-  array('label'=>'List VehicleInspection', 'url'=>array('index')),
-  array('label'=>'Create VehicleInspection', 'url'=>array('create')),
-  array('label'=>'Update VehicleInspection', 'url'=>array('update', 'id'=>$model->id)),
-  array('label'=>'Delete VehicleInspection', 'url'=>'#', 'linkOptions'=>array('submit'=>array('delete','id'=>$model->id),'confirm'=>'Are you sure you want to delete this item?')),
-  array('label'=>'Manage VehicleInspection', 'url'=>array('admin')),
-  ); */
 ?>
-<style>
-    input[type=radio].red{
-        outline: 1px solid red
-    }
-    input[type=radio].green{
-        outline: 1px solid green
-    }
-    input[type=radio].yellow{
-        outline: 1px solid yellow
-    }
-    input[type=radio].gray{
-        outline: 1px solid gray
-    }
-</style>
-<div id="maincontent">
-    <div class="clearfix page-action">
-        <?php $ccontroller = Yii::app()->controller->id; ?>
-        <?php $ccaction = Yii::app()->controller->action->id; ?>
 
-        <?php echo CHtml::link('<span class="fa fa-print"></span>Print Vehicle Inspection', Yii::app()->createUrl('/frontEnd/vehicleInspection/printPdf', array('id' => $vehicleInspection->header->id)), array('class' => 'button success', 'target' => '_blank', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.admin"))) ?>
-        <?php echo CHtml::link('<span class="fa fa-th-list"></span>Manage Vehicle Inspection', Yii::app()->createUrl('/frontEnd/vehicleInspection/admin'), array('class' => 'button cbutton right', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.admin"))) ?>
-        <?php echo CHtml::link('<span class="fa fa-edit"></span>Edit', Yii::app()->createUrl('/frontEnd/vehicleInspection/update', array('id' => $vehicleInspection->header->id, 'vehicleId' => $vehicleInspection->header->vehicle_id, 'wonumber' => $vehicleInspection->header->work_order_number)), array('class' => 'button cbutton right', 'style' => 'margin-right: 10px', 'visible' => Yii::app()->user->checkAccess("frontDesk.vehicleInspection.update"))) ?>
-
-        <h1>View <?php echo $vehicleInspection->header->vehicle->plate_number ?></h1>
-
-        <?php $this->widget('zii.widgets.CDetailView', array(
-            'data' => $vehicleInspection->header,
-            'attributes' => array(
-                'id',
-                array(
-                    'label' => 'Car Make',
-                    'value' => $vehicleInspection->header->vehicle->carMake->name,
-                ),
-                array(
-                    'label' => 'Car Model',
-                    'value' => $vehicleInspection->header->vehicle->carModel->name,
-                ),
-                array(
-                    'label' => 'Car Sub Model',
-                    'value' => $vehicleInspection->header->vehicle->carSubModel->name,
-                ),
-                array(
-                    'label' => 'Inspection Code',
-                    'value' => $vehicleInspection->header->inspection->code,
-                ),
-                array(
-                    'label' => 'Inspection Name',
-                    'value' => $vehicleInspection->header->inspection->name,
-                ),
-                'inspection_date',
-                'work_order_number',
-                array(
-                    'label' => 'Service Advisor',
-                    'value' => $vehicleInspection->header->serviceAdvisor->username,
-                ),
-                'status',
-            ),
-        )); ?>
-    </div>
-
-    <h2>Vehicle Report</h2>
-    <div class="grid-view" id="vehicleReport" >
-        <table class="items">
-            <thead>
-                <tr>
-                    <th colspan="2"></th>
-                </tr>
-            </thead>
-            <tbody >
-                <tr>
-                    <span style="color: green">Checked and Okay At This Time</span> | <span style="color: yellow">May Need Future Attention</span> | <span style="color: red">Requires Immediate Attention<span> | <span style="color: gray">Not Inspected At This Time</span>
-                </tr>
-                <tr>
-                    <td>
-                        <?php foreach ($vehicleInspection->vehicleInspectionDetails as $i => $vehicleInspectionDetail): ?>
-                            <!-- Start inspection loop -->
-                            <?php
-                            if ($i == 0) {
-                                $section = $vehicleInspectionDetail->section_id;
-                                echo '<p style="font-size: 1.5em; font-weight: bold; text-decoration: underline">' . $vehicleInspectionDetail->section->name . '<p>';
-                            }
-
-                            $currSection = $vehicleInspectionDetail->section_id;
-
-                            if ($currSection != $section) {
-                                $section = $vehicleInspectionDetail->section_id;
-                                echo '<p style="font-size: 1.5em; font-weight: bold; text-decoration: underline">' . $vehicleInspectionDetail->section->name . '<p>';
-                            }
-
-                            $checklistTypeModules = InspectionChecklistTypeModule::model()->findAllByAttributes(array('checklist_type_id' => $vehicleInspectionDetail->checklist_type_id));
-                            ?>
-
-                            <table>
-                                <tr>
-                                    <td style='width: 30%'><?php echo CHtml::encode(CHtml::value($vehicleInspectionDetail, 'module.name')); ?></td>
-                                        <?php if ($vehicleInspectionDetail->checklistModule->type == 'Text'): ?>
-                                            <td colspan="2"><?php echo CHtml::encode(CHtml::value($vehicleInspectionDetail, 'value')); ?></td>
-                                        <?php else: ?>
-                                        <td style='width: 30%'>
-                                            PRE: &nbsp; &nbsp;
-                                            <span style="color: <?php echo strtolower($vehicleInspectionDetail->checklistModule->color_indicator); ?>">
-                                                <?php echo CHtml::encode(CHtml::value($vehicleInspectionDetail, 'checklistModule.name')); ?>
-                                            </span>
-                                        </td>
-                                        <td style='width: 30%'>
-                                            POST: &nbsp; &nbsp;
-                                            <span style="color: <?php echo empty($vehicleInspectionDetail->checklist_module_id_after_service) ? 'black' : strtolower($vehicleInspectionDetail->checklistModuleAfterService->color_indicator); ?>">
-                                                <?php echo CHtml::encode(CHtml::value($vehicleInspectionDetail, 'checklistModuleAfterService.name')); ?>
-                                            </span>
-                                        </td>
-                                    <?php endif; ?>
-                                </tr>
-                            </table>
-                        <?php endforeach; ?>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <div class="clearfix"></div><div style="display:none" class="keys"></div>
+<div class="page-header d-print-none">
+    <h1 class="page-title">Inspeksi <?php echo CHtml::encode(CHtml::value($header, 'vehicle.plate_number')); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('/frontEnd/vehicleInspection/admin'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+        <?php echo CHtml::link('<i class="bi-printer"></i> Cetak', array('/frontEnd/vehicleInspection/printPdf', 'id' => $header->id), array('class' => 'btn btn-outline-secondary btn-sm', 'target' => '_blank')); ?>
+        <?php echo CHtml::link('<i class="bi-pencil"></i> Ubah', array('/frontEnd/vehicleInspection/update', 'id' => $header->id, 'vehicleId' => $header->vehicle_id, 'wonumber' => $header->work_order_number), array('class' => 'btn btn-primary btn-sm')); ?>
     </div>
 </div>
 
+<table class="table detail-table">
+    <tbody>
+        <tr>
+            <td>Mobil Tipe</td>
+            <td>
+                <?php echo CHtml::encode(CHtml::value($header, 'vehicle.carMake.name')); ?> -
+                <?php echo CHtml::encode(CHtml::value($header, 'vehicle.carModel.name')); ?> -
+                <?php echo CHtml::encode(CHtml::value($header, 'vehicle.carSubModel.name')); ?>
+            </td>
+            <td>Work Order #</td>
+            <td><?php echo CHtml::encode($header->work_order_number); ?></td>
+        </tr>
+        <tr>
+            <td>Jenis Inspeksi</td>
+            <td><?php echo CHtml::encode(CHtml::value($header, 'inspection.name')); ?></td>
+            <td>Kode Inspeksi</td>
+            <td><?php echo CHtml::encode(CHtml::value($header, 'inspection.code')); ?></td>
+        </tr>
+        <tr>
+            <td>Tanggal</td>
+            <td><?php echo CHtml::encode($header->inspection_date); ?></td>
+            <td>Service Advisor</td>
+            <td><?php echo CHtml::encode(CHtml::value($header, 'serviceAdvisor.username')); ?></td>
+        </tr>
+        <tr>
+            <td>Status</td>
+            <td><?php echo Ui::status($header->status); ?></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="panel">
+    <h2>Hasil Pemeriksaan</h2>
+    <?php $this->renderPartial('_legend'); ?>
+
+    <?php $section = null; ?>
+    <?php foreach ($vehicleInspection->vehicleInspectionDetails as $detail): ?>
+        <?php if ($detail->section_id != $section): ?>
+            <?php $section = $detail->section_id; ?>
+            <div class="inspection-section"><?php echo CHtml::encode($detail->section->name); ?></div>
+        <?php endif; ?>
+        <div class="inspection-item">
+            <span class="inspection-name"><?php echo CHtml::encode(CHtml::value($detail, 'module.name')); ?></span>
+            <?php if (CHtml::value($detail, 'checklistModule.type') == 'Text'): ?>
+                <span class="inspection-value"><?php echo CHtml::encode($detail->value); ?></span>
+            <?php else: ?>
+                <span class="inspection-value">Sebelum:
+                    <span class="inspection-mark <?php echo strtolower(CHtml::value($detail, 'checklistModule.color_indicator')); ?>"><?php echo CHtml::encode(CHtml::value($detail, 'checklistModule.name')); ?></span>
+                </span>
+                <span class="inspection-value">Sesudah:
+                    <?php if (empty($detail->checklist_module_id_after_service)): ?>
+                        belum diisi
+                    <?php else: ?>
+                        <span class="inspection-mark <?php echo strtolower(CHtml::value($detail, 'checklistModuleAfterService.color_indicator')); ?>"><?php echo CHtml::encode(CHtml::value($detail, 'checklistModuleAfterService.name')); ?></span>
+                    <?php endif; ?>
+                </span>
+            <?php endif; ?>
+        </div>
+    <?php endforeach; ?>
+    <?php if (empty($vehicleInspection->vehicleInspectionDetails)): ?>
+        <p class="page-note mb-0">Belum ada hasil pemeriksaan.</p>
+    <?php endif; ?>
+</div>

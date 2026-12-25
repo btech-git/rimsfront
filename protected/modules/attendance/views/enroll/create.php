@@ -4,7 +4,12 @@
 /* @var $profile EmployeeFaceProfile|null */
 $baseUrl = Yii::app()->request->baseUrl;
 ?>
-<h3>Daftar Wajah: <?php echo CHtml::encode($employee->name); ?></h3>
+<div class="page-header">
+    <h1 class="page-title">Daftar Wajah: <?php echo CHtml::encode($employee->name); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('index'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+    </div>
+</div>
 <?php $this->renderPartial('/_nav'); ?>
 
 <div class="row g-3">
@@ -17,8 +22,8 @@ $baseUrl = Yii::app()->request->baseUrl;
             </div>
         </div>
         <div class="d-flex flex-wrap gap-2 mb-2">
-            <button type="button" id="btn-capture" class="btn btn-primary btn-sm" disabled><i class="bi-camera"></i> Ambil sampel dari kamera</button>
-            <label class="btn btn-outline-secondary btn-sm mb-0">
+            <button type="button" id="btn-capture" class="btn btn-primary" disabled><i class="bi-camera"></i> Ambil sampel dari kamera</button>
+            <label class="btn btn-outline-secondary mb-0">
                 <i class="bi-upload"></i> Unggah foto
                 <input type="file" id="enroll-file" accept="image/jpeg,image/png" multiple class="d-none" />
             </label>
@@ -37,11 +42,11 @@ $baseUrl = Yii::app()->request->baseUrl;
                 <div class="mt-2"><img src="<?php echo $this->createUrl('photo', array('employeeId' => $employee->id)); ?>" class="rounded" style="max-height: 120px" alt="Foto referensi saat ini" /></div>
             </div>
         <?php endif; ?>
-        <h6>Sampel (<span id="sample-count">0</span>)</h6>
+        <h2 class="form-section-title">Sampel (<span id="sample-count">0</span>)</h2>
         <div id="sample-list" class="d-flex flex-wrap gap-2 mb-3"></div>
         <div id="enroll-message" class="alert d-none"></div>
-        <button type="button" id="btn-save" class="btn btn-success" disabled><i class="bi-save"></i> Simpan data wajah</button>
-        <?php echo CHtml::link('Batal', array('index'), array('class' => 'btn btn-link')); ?>
+        <button type="button" id="btn-save" class="btn btn-primary" disabled><i class="bi-save"></i> Simpan data wajah</button>
+        <?php echo CHtml::link('Batal', array('index'), array('class' => 'btn btn-outline-secondary')); ?>
     </div>
 </div>
 

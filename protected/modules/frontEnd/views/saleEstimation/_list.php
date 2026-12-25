@@ -1,4 +1,8 @@
 <div class="<?php echo !$isSubmitted ? '' : 'd-none'; ?>" id="master-list">
+    <ol class="steps">
+        <li class="is-current" aria-current="step"><span>1</span> Pilih produk dan jasa</li>
+        <li><span>2</span> Isi data estimasi</li>
+    </ol>
     
     <?php $this->widget('zii.widgets.jui.CJuiTabs', array(
         'tabs' => array(
@@ -27,12 +31,9 @@
         'id' => 'view_tab',
     )); ?>
     
-    <div class="d-grid">
-        <div class="row">
-            <div class="col text-center">
-                <?php echo CHtml::htmlButton('Next', array('id' => 'next-button', 'class'=>'btn btn-success btn-sm')); ?>
-            </div>
-        </div>
+    <div class="form-actions">
+        <span class="page-note me-auto align-self-center" id="chosen-count" aria-live="polite"></span>
+        <?php echo CHtml::htmlButton('Lanjut <i class="bi-arrow-right"></i>', array('id' => 'next-button', 'class' => 'btn btn-primary')); ?>
     </div>
 </div>
 
@@ -41,6 +42,7 @@
         $('#next-button').on('click', function() {
             $('#master-list').addClass('d-none');
             $('#transaction-form').removeClass('d-none');
+            window.scrollTo(0, 0);
         });
     });
 </script>

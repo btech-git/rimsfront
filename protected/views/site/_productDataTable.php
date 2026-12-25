@@ -1,11 +1,11 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($productDataProvider); ?>
 </div>
 
-<div class="table-responsive" id="product-data-grid">
+<div class="table-responsive table-list" id="product-data-grid">
     <table class="table table-sm table-bordered table-hover" id="product-data-table">
         <thead>
-            <tr class="table-primary">
+            <tr>
                 <th>ID</th>
                 <th>Code</th>
                 <th>Name</th>

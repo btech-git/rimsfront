@@ -4,8 +4,8 @@
     <div class="form">
         <?php echo CHtml::errorSummary($registrationTransaction->header); ?>
 
-            <fieldset class="border border-secondary rounded mb-3 p-3">
-                <legend class="float-none w-auto text-dark px-1">Customer Vehicle Data</legend>
+            <fieldset class="form-section">
+                <legend class="form-section-title">Customer dan Kendaraan</legend>
                 <div class="row">
                     <div class="col">
                         <?php if (!empty($customer)): ?>
@@ -25,8 +25,8 @@
                 </div>
             </fieldset>
         
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">FORM REGISTRASI</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Data Registrasi</legend>
             <div class="row">
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($registrationTransaction->header, 'transaction_date', array('class' => 'form-label', 'label' => 'Tanggal')); ?>
@@ -48,10 +48,10 @@
                 <div class="col">
                     <?php echo CHtml::label('BR/GR', false, array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownList($registrationTransaction->header, 'repair_type', array(
-                        '' => '-- Pilih Service --',
+                        '' => 'Pilih Service',
                         'GR' => 'GR',
                         'BR' => 'BR',
-                    ), array('class' => 'form-control')); ?>
+                    ), array('class' => 'form-select')); ?>
                     <?php echo CHtml::error($registrationTransaction->header,'repair_type'); ?>
                 </div>
             </div>
@@ -72,8 +72,8 @@
                         "branch_id" => 1, //User::model()->findByPk(Yii::app()->user->getId())->branch_id,
                         "position_id" => 1,
                     )), "id", "name"), array(
-                        'class' => 'form-control', 
-                        "empty" => "--Assign Mechanic--"
+                        'class' => 'form-select', 
+                        "empty" => "Pilih Mechanic"
                     )); ?>
                     <?php echo CHtml::error($registrationTransaction->header,'employee_id_assign_mechanic'); ?>
                 </div>
@@ -84,8 +84,8 @@
                     <?php echo CHtml::activeDropDownlist($registrationTransaction->header, 'employee_id_sales_person', CHtml::listData(Employee::model()->findAllByAttributes(array(
                         "position_id" => 2,
                     )), "id", "name"), array(
-                        'class' => 'form-control', 
-                        "empty" => "--Assign Sales--"
+                        'class' => 'form-select', 
+                        "empty" => "Pilih Sales"
                     )); ?>
                     <?php echo CHtml::error($registrationTransaction->header,'employee_id_sales_person'); ?>
                 </div>
@@ -93,7 +93,7 @@
                     <?php echo CHtml::label('Asuransi', false, array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($registrationTransaction->header,'insurance_company_id',CHtml::listData(InsuranceCompany::model()->findAll(),'id','name'),array(
                         'prompt'=>'-- Tanpa Asuransi --',
-                        'class' => 'form-control'
+                        'class' => 'form-select'
                     )); ?>
                 </div>
             </div>
@@ -115,8 +115,8 @@
             </div>
         </fieldset>
 
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">SUKU CADANG - SPAREPARTS</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Suku Cadang</legend>
             <div class="detail" id="detail-product">
                 <?php $this->renderPartial('_detailProduct', array(
                     'registrationTransaction' => $registrationTransaction,
@@ -124,27 +124,23 @@
             </div>
         </fieldset>
 
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">JASA PERBAIKAN - SERVICE</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Jasa</legend>
             <div class="detail" id="detail-service">
                 <?php $this->renderPartial('_detailService', array('registrationTransaction' => $registrationTransaction,)); ?>
             </div>
         </fieldset>
 
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">TOTAL TRANSAKSI</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Total Transaksi</legend>
             <div class="detail" id="detail-total">
                 <?php $this->renderPartial('_detailTotal', array('registrationTransaction' => $registrationTransaction,)); ?>
             </div>
         </fieldset>
 
-        <div class="d-grid">
-            <div class="row">
-                <div class="col text-center">
-                    <?php echo CHtml::submitButton('Cancel', array('name' => 'Cancel', 'confirm' => 'Are you sure you want to cancel?', 'class'=>'btn btn-danger')); ?>
-                    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class'=>'btn btn-success')); ?>
-                </div>
-            </div>
+        <div class="form-actions">
+            <?php echo CHtml::link('Batal', array('admin'), array('class' => 'btn btn-outline-secondary', 'onclick' => 'return confirm("Batalkan? Data yang belum disimpan akan hilang.");')); ?>
+            <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
             <?php echo IdempotentManager::generate(); ?>
         </div>
     </div>

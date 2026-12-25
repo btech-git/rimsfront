@@ -2,15 +2,15 @@
     <h3>Data Mobil Keluar Bengkel</h3>
 </div>
 
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($vehicleTransactionListSummary->dataProvider); ?>
 </div>
 
-<div class="table-responsive">
+<div class="table-responsive table-list">
     <?php echo CHtml::beginForm(); ?>
     <table class="table table-bordered table-striped">
         <thead>
-            <tr class="table-primary">
+            <tr>
                 <th class="text-center" style="min-width: 50px">#</th>
                 <th class="text-center" style="min-width: 100px">Plat #</th>
                 <th class="text-center" style="min-width: 200px">Kendaraan</th>
@@ -66,15 +66,15 @@
                     </td>
                     <td>
                         <?php if(!empty($invoiceHeader) && !empty($registrationTransaction)): ?>
-                            <?php $paymentInDetail = PaymentInDetail::model()->findByAttributes(array('invoice_header_id' => $invoiceHeader->id)); ?>
+                            <?php $paymentInDetail = PaymentInDetail::model()->findByAttributes(array('invoice_header_id' => CHtml::value($invoiceHeader, 'id'))); ?>
                             <?php echo CHtml::encode(CHtml::value($paymentInDetail, 'paymentIn.payment_number')); ?>
                         <?php endif; ?>
                     </td>
-                    <td><?php echo CHtml::encode(CHtml::value($registrationTransaction, 'status')); ?></td>
-                    <td><?php echo CHtml::encode(CHtml::value($data, 'status_location')); ?></td>
+                    <td><?php echo Ui::status(CHtml::value($registrationTransaction, 'status')); ?></td>
+                    <td><?php echo Ui::status(CHtml::value($data, 'status_location')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'exitUser.username')); ?></td>
                     <td>
-                        <?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMM yyyy H:m:s", CHtml::value($data, 'exit_datetime'))); ?>
+                        <?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMM yyyy HH:mm", CHtml::value($data, 'exit_datetime'))); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

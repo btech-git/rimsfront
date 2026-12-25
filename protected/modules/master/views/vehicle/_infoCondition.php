@@ -3,7 +3,7 @@
     <div>
         <table class="table table-bordered table-striped">
             <thead>
-                <tr class="table-info">
+                <tr>
                     <th>Tanggal</th>
                     <th>Jam</th>
                     <th>Kondisi Awal</th>
@@ -28,7 +28,7 @@
                         <td><?php echo CHtml::encode(CHtml::value($conditionRecommendation, 'final_condition')); ?></td>
                         <td><?php echo CHtml::encode(CHtml::value($conditionRecommendation, 'final_recommendation')); ?></td>
                         <td><?php echo CHtml::encode(CHtml::value($conditionRecommendation, 'note')); ?></td>
-                        <td><?php echo CHtml::link('Update', array("updateRecommendation", "id" => $conditionRecommendation->id), array('class' => 'btn btn-warning btn-sm')); ?></td>
+                        <td><?php echo CHtml::link('<i class="bi-pencil"></i> Ubah', array("updateRecommendation", "id" => $conditionRecommendation->id), array('class' => 'btn btn-outline-secondary btn-sm')); ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

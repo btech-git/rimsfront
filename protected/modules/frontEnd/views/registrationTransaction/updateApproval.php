@@ -15,6 +15,14 @@ $this->menu=array(
     array('label'=>'Manage RegistrationTransaction', 'url'=>array('admin')),
 );
 ?>
+
+<div class="page-header d-print-none">
+    <h1 class="page-title">Persetujuan Registrasi <?php echo CHtml::encode($registrationTransaction->transaction_number); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Detail', array('view', 'id' => $registrationTransaction->id), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+    </div>
+</div>
+
 <div id="maOutcontent">
     <?php echo $this->renderPartial('_Approval', array(
         'model' => $model,

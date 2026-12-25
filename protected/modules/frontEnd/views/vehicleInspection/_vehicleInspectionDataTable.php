@@ -1,12 +1,12 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($registrationTransactionDataProvider); ?>
 </div>
 
-<div class="table-responsive">
+<div class="table-responsive table-list">
     <?php echo CHtml::beginForm(); ?>
     <table class="table table-bordered table-striped">
         <thead>
-            <tr class="table-primary">
+            <tr>
                 <th style="width: 10%">
                     Plat #
                 </th>
@@ -65,11 +65,11 @@
                 </th>
                 <th>
                     <?php echo CHtml::activeDropDownList($registrationTransaction, 'repair_type', array(
-                        '' => '-- All --',
+                        '' => 'Semua',
                         'GR' => 'GR',
                         'BR' => 'BR',
                     ), array(
-                        'class' => 'form-control',
+                        'class' => 'form-select',
                         'onchange' => CHtml::ajax(array(
                             'type' => 'POST',
                             'url' => CController::createUrl('ajaxHtmlUpdateRegistrationTable'),
@@ -99,12 +99,12 @@
                         <?php foreach ($vehicleInspections as $vehicleInspection): ?>
                             <?php echo CHtml::encode(CHtml::value($vehicleInspection, 'inspection.name')); ?>
                             <?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy", CHtml::value($vehicleInspection, 'inspection_date'))); ?>
-                            <?php echo CHtml::encode(CHtml::value($vehicleInspection, 'status')); ?>
+                            <?php echo Ui::status(CHtml::value($vehicleInspection, 'status')); ?>
                         <?php endforeach; ?>
                     </td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-plus"></i> Inspect', array("create", "registrationId" => $data->id), array('class' => 'btn btn-success btn-sm')); ?>
-                        <?php //echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id), array('class' => 'btn btn-warning btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-plus-lg"></i> Inspeksi', array("create", "registrationId" => $data->id), array('class' => 'btn btn-primary btn-sm')); ?>
+                        <?php //echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Ubah', 'aria-label' => 'Ubah')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

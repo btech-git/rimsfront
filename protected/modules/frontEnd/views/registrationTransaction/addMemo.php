@@ -8,16 +8,15 @@ $this->breadcrumbs = array(
 );
 ?>
 
-<div class="row d-print-none">
-    <div class="col d-flex justify-content-start">
-        <h4>Show BR/GR #<?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'id')); ?></h4>
+<div class="page-header d-print-none">
+    <h1 class="page-title">Tambah Memo <?php echo CHtml::encode($registrationTransaction->header->transaction_number); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Detail', array('view', 'id' => $registrationTransaction->header->id), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
     </div>
 </div>
-
-<hr />
 <div>
 <?php echo CHtml::beginForm(); ?>
-    <table class="table table-bordered table-striped">
+    <table class="table detail-table">
         <tbody>
             <tr>
                 <td>Transaction #</td>
@@ -27,7 +26,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Date</td>
-                <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy H:m:s", CHtml::value($registrationTransaction->header, 'transaction_date'))); ?></td>
+                <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMMM yyyy HH:mm", CHtml::value($registrationTransaction->header, 'transaction_date'))); ?></td>
                 <td>Type</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'customer.customer_type')); ?></td>
             </tr>
@@ -39,7 +38,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Document Status</td>
-                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'status')); ?></td>
+                <td><?php echo Ui::status(CHtml::value($registrationTransaction->header, 'status')); ?></td>
                 <td>Mobile Phone</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'customer.mobile_phone')); ?></td>
             </tr>
@@ -51,7 +50,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Vehicle Status</td>
-                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'vehicle.status_location')); ?></td>
+                <td><?php echo Ui::status(CHtml::value($registrationTransaction->header, 'vehicle.status_location')); ?></td>
                 <td>Plate #</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'vehicle.plate_number')); ?></td>
             </tr>
@@ -79,7 +78,7 @@ $this->breadcrumbs = array(
             </tr>
             <tr>
                 <td>Status Service</td>
-                <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'service_status')); ?></td>
+                <td><?php echo Ui::status(CHtml::value($registrationTransaction->header, 'service_status')); ?></td>
                 <td>SO #</td>
                 <td><?php echo CHtml::encode(CHtml::value($registrationTransaction->header, 'sales_order_number')); ?></td>
             </tr>
@@ -95,23 +94,19 @@ $this->breadcrumbs = array(
         </tbody>
     </table>
 
-    <hr />
+    <fieldset class="form-section">
+        <legend class="form-section-title">Memo Baru</legend>
+        <?php echo CHtml::textArea('Memo', $memo, array(
+            'class' => 'form-control',
+            'rows' => 3,
+            'maxLength' => 100,
+            'aria-label' => 'Memo',
+        )); ?>
+    </fieldset>
 
-    <table class="table table-bordered table-responsive">
-        <tbody>
-            <tr>
-                <td>Tambah Memo</td>
-                <td>
-                    <?php echo CHtml::textArea('Memo', $memo, array(
-                        'class' => 'form-control',
-                        'size' => 10, 
-                        'maxLength' => 100
-                    )); ?>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    
-    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class' => 'btn btn-success')); ?>
-    <?php echo IdempotentManager::generate(); ?>
+    <div class="form-actions">
+        <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'class' => 'btn btn-primary')); ?>
+        <?php echo IdempotentManager::generate(); ?>
+    </div>
+<?php echo CHtml::endForm(); ?>
 </div>

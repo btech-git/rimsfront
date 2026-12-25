@@ -1,19 +1,19 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($vehicleDataProvider); ?>
 </div>
 
-<div class="table-responsive" id="vehicle-data-grid">
+<div class="table-responsive table-list" id="vehicle-data-grid">
     <table class="table table-sm table-bordered table-hover" id="vehicle-data-table">
         <thead>
-            <tr class="table-primary">
-                <th style="text-align: center">ID</th>
-                <th style="text-align: center">Plat #</th>
-                <th style="text-align: center">Kendaraan</th>
-                <th style="text-align: center">Warna</th>
-                <th style="text-align: center">KM</th>
-                <th style="text-align: center">Customer</th>
-                <th style="text-align: center">Tipe</th>
-                <th style="text-align: center">Status</th>
+            <tr>
+                <th>ID</th>
+                <th>Plat #</th>
+                <th>Kendaraan</th>
+                <th>Warna</th>
+                <th>KM</th>
+                <th>Customer</th>
+                <th>Tipe</th>
+                <th>Status</th>
                 <th style="width: 170px"></th>
             </tr>
         </thead>
@@ -35,10 +35,10 @@
                     </td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.name')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'customer.customer_type')); ?></td>
-                    <td><?php echo CHtml::encode(CHtml::value($vehicle, 'status_location')); ?></td>
+                    <td><?php echo Ui::status(CHtml::value($vehicle, 'status_location')); ?></td>
                     <td>
-                        <?php echo CHtml::link('update', array("/master/vehicle/updateLocation", "id" => $vehicle->id), array('class' => 'btn btn-warning btn-sm')); ?>
-                        <?php echo CHtml::link('condition', array("/master/vehicle/addRecommendation", "id" => $vehicle->id), array('class' => 'btn btn-success btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-geo-alt"></i> Lokasi', array("/master/vehicle/updateLocation", "id" => $vehicle->id), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-clipboard-plus"></i> Kondisi', array("/master/vehicle/addRecommendation", "id" => $vehicle->id), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

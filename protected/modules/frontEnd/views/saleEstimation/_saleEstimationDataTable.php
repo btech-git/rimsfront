@@ -1,12 +1,12 @@
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($dataProvider); ?>
 </div>
 
-<div class="table-responsive">
+<div class="table-responsive table-list">
     <?php echo CHtml::beginForm(); ?>
     <table class="table table-bordered table-striped">
         <thead>
-            <tr class="table-primary">
+            <tr>
                 <th style="min-width: 200px">
                     Estimasi #
                 </th>
@@ -71,7 +71,12 @@
                     <?php echo CHtml::activeDropDownlist($model, 'employee_id_sale_person', CHtml::listData(Employee::model()->findAllByAttributes(array(
                         "position_id" => 2,
                     )), "id", "name"), array(
-                        'class' => 'form-control',
+                        'onchange' => CHtml::ajax(array(
+                            'type' => 'POST',
+                            'url' => CController::createUrl('ajaxHtmlUpdateSaleEstimationTable'),
+                            'update' => '#sale_estimation_data_container',
+                        )),
+                        'class' => 'form-select',
                         "empty" => "--Salesman--"
                     )); ?>
                 </th>
@@ -93,11 +98,11 @@
                     </td>
                     <td class="text-end"><?php echo CHtml::encode(CHtml::value($data, 'vehicle_mileage')); ?></td>
                     <td><?php echo CHtml::encode(CHtml::value($data, 'employeeIdSalesPerson.name')); ?></td>
-                    <td><?php echo CHtml::encode(CHtml::value($data, 'status')); ?></td>
+                    <td><?php echo Ui::status(CHtml::value($data, 'status')); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-search"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-info btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-eye"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Lihat detail', 'aria-label' => 'Lihat detail')); ?>
                         <?php if (!empty($vehicleId)): ?>
-                            <?php echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id, "vehicleId" => $vehicleId), array('class' => 'btn btn-warning btn-sm')); ?>
+                            <?php echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id, "vehicleId" => $vehicleId), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Ubah', 'aria-label' => 'Ubah')); ?>
                         <?php endif; ?>
                     </td>
                 </tr>

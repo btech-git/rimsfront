@@ -1,42 +1,32 @@
-<div class="container">
-    <div class="position-absolute top-50 start-50 translate-middle">
-        <div class="card border-secondary text-bg-light">
-            <div class="card-body">
-                <div class="text-center">
-                    <img src="<?php echo Yii::app()->baseUrl . '/images/rap-logo.png' ?>" width="150px" />
-                </div>
-                <br />
-                <h5 class="card-title text-center text-primary mb-4">USER LOGIN</h5>
-                <?php echo CHtml::beginForm(); ?>
-                    <div class="input-group mb-3">
-                        <div class="input-group-text bg-white">
-                            <i class="bi-person-fill"></i>
-                        </div>
-                        <?php echo CHtml::activeTextField($model, 'username', array('autofocus' => 'autofocus', 'class' => 'form-control border-start-0', 'placeholder' => 'Username')); ?>
-                        <?php echo CHtml::error($model, 'username', array('class' => 'invalid-feedback d-block')); ?>
-                    </div>
-                    <div class="input-group mb-3">
-                        <div class="input-group-text bg-white">
-                            <i class="bi-lock-fill"></i>
-                        </div>
-                        <?php echo CHtml::activePasswordField($model, 'password', array('class' => 'form-control border-start-0', 'placeholder' => 'Password')) ?>
-                        <?php echo CHtml::error($model, 'password', array('class' => 'invalid-feedback d-block')); ?>
-                    </div>
-                    <div class="input-group mb-3">
-                        <div class="input-group-text bg-white">
-                            <i class="bi-building-fill"></i>
-                        </div>
-                        <?php echo CHtml::activeDropDownList($model, 'branchId', CHtml::listData(Branch::model()->findAllByAttributes(array('status' => 'Active')), 'id', 'name'), array(
-                            'class' => 'form-control border-start-0', 
-                            'empty' => '-- Select Branch --'
-                        )); ?>
-                        <?php echo CHtml::error($model, 'branchId', array('class' => 'invalid-feedback d-block')); ?>
-                    </div>
-                    <div class="d-grid">
-                        <?php echo CHtml::submitButton("Login", array('class' => 'btn btn-primary btn-sm')); ?>
-                    </div>
-                <?php echo CHtml::endForm(); ?>
+<?php
+/* @var $this SiteController */
+/* @var $model LoginForm */
+$branches = CHtml::listData(Branch::model()->findAllByAttributes(array('status' => 'Active')), 'id', 'name');
+?>
+<div class="login-page">
+    <div class="login-card">
+        <img src="<?php echo Yii::app()->baseUrl . '/images/rap-logo.png'; ?>" width="150" class="d-block mb-4" alt="RAPERIND Motor" />
+        <h1>Masuk</h1>
+        <p class="text-muted mb-4">Gunakan akun RIMS Anda dan pilih branch tempat bertugas.</p>
+        <?php echo CHtml::beginForm(); ?>
+            <div class="mb-3">
+                <?php echo CHtml::activeLabel($model, 'username', array('label' => 'Username', 'class' => 'form-label')); ?>
+                <?php echo CHtml::activeTextField($model, 'username', array('autofocus' => 'autofocus', 'autocomplete' => 'username', 'autocapitalize' => 'none', 'class' => 'form-control')); ?>
+                <?php echo CHtml::error($model, 'username', array('class' => 'invalid-feedback d-block')); ?>
             </div>
-        </div>
+            <div class="mb-3">
+                <?php echo CHtml::activeLabel($model, 'password', array('label' => 'Password', 'class' => 'form-label')); ?>
+                <?php echo CHtml::activePasswordField($model, 'password', array('autocomplete' => 'current-password', 'class' => 'form-control')); ?>
+                <?php echo CHtml::error($model, 'password', array('class' => 'invalid-feedback d-block')); ?>
+            </div>
+            <div class="mb-4">
+                <?php echo CHtml::activeLabel($model, 'branchId', array('label' => 'Branch', 'class' => 'form-label')); ?>
+                <?php echo CHtml::activeDropDownList($model, 'branchId', $branches, array('class' => 'form-select', 'empty' => 'Pilih Branch')); ?>
+                <?php echo CHtml::error($model, 'branchId', array('class' => 'invalid-feedback d-block')); ?>
+            </div>
+            <div class="d-grid">
+                <?php echo CHtml::submitButton('Masuk', array('class' => 'btn btn-primary')); ?>
+            </div>
+        <?php echo CHtml::endForm(); ?>
     </div>
 </div>

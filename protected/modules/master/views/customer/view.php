@@ -8,22 +8,16 @@ $this->breadcrumbs=array(
 );
 ?>
 
-<div class="row d-print-none">
-    <div class="col d-flex justify-content-start">
-        <h4>Show Customer #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h4>
-    </div>
-    <div class="col d-flex justify-content-end">
-        <div class="d-gap">
-            <?php echo CHtml::link('Manage', array("admin"), array('class' => 'btn btn-info btn-sm')); ?>
-            <?php echo CHtml::link('Edit', array("update", 'id' => $model->id), array('class' => 'btn btn-warning btn-sm')); ?>
-        </div>
+<div class="page-header d-print-none">
+    <h1 class="page-title">Detail Customer #<?php echo CHtml::encode(CHtml::value($model, 'id')); ?></h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array("admin"), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+        <?php echo CHtml::link('<i class="bi-pencil"></i> Ubah', array("update", 'id' => $model->id), array('class' => 'btn btn-primary btn-sm')); ?>
     </div>
 </div>
 
-<hr />
-
 <?php echo CHtml::beginForm(); ?>
-    <table class="table table-bordered table-striped">
+    <table class="table detail-table">
         <tbody>
             <tr>
                 <th>Nama</th>
@@ -63,7 +57,7 @@ $this->breadcrumbs=array(
             </tr>
             <tr>
                 <th>Status</th>
-                <td><?php echo CHtml::encode(CHtml::value($model, 'status')); ?></td>
+                <td><?php echo Ui::status(CHtml::value($model, 'status')); ?></td>
                 <th>Tanggal Lahir</th>
                 <td><?php echo CHtml::encode(CHtml::value($model, 'birthdate')); ?></td>
             </tr>
@@ -93,8 +87,8 @@ $this->breadcrumbs=array(
     </table>
 <?php echo CHtml::endForm(); ?>
 
-<fieldset class="border border-secondary rounded mb-3 p-3">
-    <legend class="float-none w-auto text-dark px-1">Vehicle List</legend>
+<fieldset class="form-section">
+    <legend class="form-section-title">Daftar Kendaraan</legend>
     <div class="row">
         <div class="col">
             <?php $this->renderPartial('_infoVehicle', array(
@@ -104,8 +98,8 @@ $this->breadcrumbs=array(
     </div>
 </fieldset>
 
-<fieldset class="border border-secondary rounded mb-3 p-3">
-    <legend class="float-none w-auto text-dark px-1">History Data Transaksi</legend>
+<fieldset class="form-section">
+    <legend class="form-section-title">Riwayat Transaksi</legend>
     <div class="row">
         <div class="col">
             <?php $this->renderPartial('_infoHistory', array(

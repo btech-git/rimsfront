@@ -7,7 +7,12 @@ $lng = (float) $log->longitude;
 $delta = 0.003;
 $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlencode(($lng - $delta) . ',' . ($lat - $delta) . ',' . ($lng + $delta) . ',' . ($lat + $delta)) . '&layer=mapnik&marker=' . rawurlencode($lat . ',' . $lng);
 ?>
-<h3>Detail Absensi</h3>
+<div class="page-header">
+    <h1 class="page-title">Detail Absensi</h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-arrow-left"></i> Daftar', array('index'), array('class' => 'btn btn-outline-secondary btn-sm')); ?>
+    </div>
+</div>
 <?php $this->renderPartial('/_nav'); ?>
 
 <div class="row g-3">
@@ -24,22 +29,22 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlenco
         <?php endif; ?>
     </div>
     <div class="col-md-5">
-        <table class="table table-sm">
-            <tr><th>Karyawan</th><td><?php echo CHtml::encode($log->getEmployeeName()); ?></td></tr>
-            <tr><th>Cabang (perangkat)</th><td><?php echo CHtml::encode(($log->branch ? $log->branch->name : '') . ($log->device ? ' - ' . $log->device->name : '')); ?></td></tr>
-            <tr><th>Jenis</th><td><?php echo CHtml::encode($log->getTypeLabel()); ?></td></tr>
-            <tr><th>Waktu server</th><td><?php echo CHtml::encode(date('d/m/Y H:i:s', strtotime($log->log_datetime))); ?></td></tr>
-            <tr><th>Waktu perangkat</th><td><?php echo CHtml::encode($log->device_datetime); ?></td></tr>
+        <table class="table detail-table detail-pairs">
+            <tr><td>Karyawan</td><td><?php echo CHtml::encode($log->getEmployeeName()); ?></td></tr>
+            <tr><td>Cabang (perangkat)</td><td><?php echo CHtml::encode(($log->branch ? $log->branch->name : '') . ($log->device ? ' - ' . $log->device->name : '')); ?></td></tr>
+            <tr><td>Jenis</td><td><?php echo CHtml::encode($log->getTypeLabel()); ?></td></tr>
+            <tr><td>Waktu server</td><td><?php echo CHtml::encode(date('d/m/Y H:i:s', strtotime($log->log_datetime))); ?></td></tr>
+            <tr><td>Waktu perangkat</td><td><?php echo CHtml::encode($log->device_datetime); ?></td></tr>
             <tr>
-                <th>Verifikasi wajah</th>
+                <td>Verifikasi wajah</td>
                 <td>
                     <span class="badge <?php echo $log->verification_status === EmployeeAttendanceLog::STATUS_VERIFIED ? 'bg-success' : 'bg-danger'; ?>"><?php echo CHtml::encode($log->getStatusLabel()); ?></span>
                     jarak terdekat <?php echo CHtml::encode($log->face_distance); ?> (batas <?php echo CHtml::encode($threshold); ?>)
                 </td>
             </tr>
-            <tr><th>Koordinat</th><td><?php echo CHtml::link(CHtml::encode($log->latitude . ', ' . $log->longitude), $log->getMapUrl(), array('target' => '_blank', 'rel' => 'noopener')); ?></td></tr>
+            <tr><td>Koordinat</td><td><?php echo CHtml::link(CHtml::encode($log->latitude . ', ' . $log->longitude), $log->getMapUrl(), array('target' => '_blank', 'rel' => 'noopener')); ?></td></tr>
             <tr>
-                <th>Akurasi GPS</th>
+                <td>Akurasi GPS</td>
                 <td>
                     <?php echo $log->location_accuracy !== null ? (int) round($log->location_accuracy) . ' m' : '-'; ?>
                     <?php if ($this->module->warnLocationAccuracy > 0 && $log->location_accuracy > $this->module->warnLocationAccuracy): ?>
@@ -47,8 +52,8 @@ $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlenco
                     <?php endif; ?>
                 </td>
             </tr>
-            <tr><th>IP</th><td><?php echo CHtml::encode($log->ip_address); ?></td></tr>
-            <tr><th>Perangkat</th><td class="small text-break"><?php echo CHtml::encode($log->user_agent); ?></td></tr>
+            <tr><td>IP</td><td><?php echo CHtml::encode($log->ip_address); ?></td></tr>
+            <tr><td>Perangkat</th><td class="small text-break"><?php echo CHtml::encode($log->user_agent); ?></td></tr>
         </table>
     </div>
     <div class="col-12">

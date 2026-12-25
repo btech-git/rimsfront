@@ -7,27 +7,21 @@ $this->breadcrumbs = array(
 'Manage',
 );
 ?>
-<div class="row d-print-none">
-    <div class="col d-flex justify-content-start">
-        <h4>Manage Payment</h4>
-    </div>
-    <div class="col d-flex justify-content-end">
-        <div class="d-gap">
-            <?php echo CHtml::link('Add', array("invoiceList"), array('class' => 'btn btn-success btn-sm')); ?>
-        </div>
+<div class="page-header d-print-none">
+    <h1 class="page-title">Daftar Pembayaran</h1>
+    <div class="page-actions">
+        <?php echo CHtml::link('<i class="bi-plus-lg"></i> Tambah', array("invoiceList"), array('class' => 'btn btn-primary btn-sm')); ?>
     </div>
 </div>
 
-<hr />
-
-<div style="text-align: right">
+<div class="result-count">
     <?php echo ReportHelper::summaryText($dataProvider); ?>
 </div>
 
-<div class="table-responsive">
+<div class="table-responsive table-list">
     <table class="table table-bordered table-striped">
         <thead>
-            <tr class="table-primary">
+            <tr>
                 <th style="min-width: 200px">Payment #</th>
                 <th style="min-width: 150px">Tanggal</th>
                 <th style="min-width: 150px">Customer</th>
@@ -50,6 +44,9 @@ $this->breadcrumbs = array(
                 <th></th>
                 <th></th>
                 <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -64,8 +61,8 @@ $this->breadcrumbs = array(
                     <td><?php //echo CHtml::encode(CHtml::value($data, 'approvalStatus')); ?></td>
                     <td><?php echo CHtml::encode(Yii::app()->dateFormatter->format("d MMM yyyy", CHtml::value($data, 'created_datetime'))); ?></td>
                     <td>
-                        <?php echo CHtml::link('<i class="bi-search"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-info btn-sm')); ?>
-                        <?php //echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id), array('class' => 'btn btn-warning btn-sm')); ?>
+                        <?php echo CHtml::link('<i class="bi-eye"></i>', array("view", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Lihat detail', 'aria-label' => 'Lihat detail')); ?>
+                        <?php //echo CHtml::link('<i class="bi-pencil"></i>', array("update", "id" => $data->id), array('class' => 'btn btn-outline-secondary btn-sm btn-icon', 'title' => 'Ubah', 'aria-label' => 'Ubah')); ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

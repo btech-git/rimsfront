@@ -4,8 +4,8 @@
     <div class="form">
         <?php echo CHtml::errorSummary($paymentIn->header); ?>
 
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">FORM PAYMENT</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Data Pembayaran</legend>
             <div class="row">
                 <div class="col">
                     <?php echo CHtml::activeLabelEx($paymentIn->header, 'payment_date', array('class' => 'form-label', 'label' => 'Tanggal')); ?>
@@ -27,8 +27,8 @@
                 <div class="col">
                     <?php echo CHtml::label('Payment Type', false, array('class' => 'form-label')); ?>
                     <?php echo CHtml::activeDropDownlist($paymentIn->header, 'payment_type_id', CHtml::listData(PaymentType::model()->findAll(), 'id', 'name'), array(
-                        'prompt' => '[--Select Payment Type--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Payment Type',
+                        'class' => 'form-select',
                         'onchange' => '
                             if ($(this).val() == 6) {
                                 $("#' . CHtml::activeId($paymentIn->header, 'nomor_giro') . '").prop("readonly", false);
@@ -57,8 +57,8 @@
                     <?php echo CHtml::activeLabelEx($paymentIn->header, 'company_bank_id', array('class' => 'form-label')); ?>
                     <?php $company = Company::model()->findByPk($paymentIn->header->branch->company_id); ?>
                     <?php echo CHtml::activeDropDownlist($paymentIn->header, 'company_bank_id', CHtml::listData(CompanyBank::model()->findAllByAttributes(array('company_id' => 7, 'status' => 'Active'), array('order' => 'account_name')), 'id', 'accountNameAndNumber'), array(
-                        'prompt' => '[--Select Company Bank--]',
-                        'class' => 'form-control',
+                        'prompt' => 'Pilih Company Bank',
+                        'class' => 'form-select',
                     )); ?>
                     <?php echo CHtml::error($paymentIn->header,'company_bank_id'); ?>
                 </div>
@@ -99,8 +99,8 @@
             </div>
         </fieldset>
 
-        <fieldset class="border border-secondary rounded mb-3 p-3">
-            <legend class="float-none w-auto text-dark px-1">Detail Payment</legend>
+        <fieldset class="form-section">
+            <legend class="form-section-title">Detail Pembayaran</legend>
             <div class="detail" id="detail-product">
                 <?php $this->renderPartial('_detail', array(
                     'paymentIn' => $paymentIn,
@@ -108,13 +108,9 @@
             </div>
         </fieldset>
 
-        <div class="d-grid">
-            <div class="row">
-                <div class="col text-center">
-                    <?php echo CHtml::submitButton('Cancel', array('name' => 'Cancel', 'confirm' => 'Are you sure you want to cancel?', 'class'=>'btn btn-danger')); ?>
-                    <?php echo CHtml::submitButton('Submit', array('name' => 'Submit', 'confirm' => 'Are you sure you want to save?', 'class'=>'btn btn-success')); ?>
-                </div>
-            </div>
+        <div class="form-actions">
+            <?php echo CHtml::submitButton('Batal', array('name' => 'Cancel', 'confirm' => 'Batalkan? Data yang belum disimpan akan hilang.', 'class' => 'btn btn-outline-secondary')); ?>
+            <?php echo CHtml::submitButton('Simpan', array('name' => 'Submit', 'confirm' => 'Simpan data ini?', 'class' => 'btn btn-primary')); ?>
             <?php echo IdempotentManager::generate(); ?>
         </div>
     </div>
