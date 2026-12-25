@@ -74,8 +74,8 @@
                                 'class' => "btn btn-outline-dark",
                                 'onclick' => CHtml::ajax(array(
                                     'type' => 'POST',
-                                    'url' => CController::createUrl('ajaxHtmlRemoveProductDetail', array('id' => $registrationTransaction->header->id, 'index' => $i)),
-                                    'update' => '#detail-product',
+                                    'url' => CController::createUrl('ajaxHtmlRemoveServiceDetail', array('id' => $registrationTransaction->header->id, 'index' => $i)),
+                                    'update' => '#detail-service',
                                 )),
                             )); ?>
                         <?php else: ?>
@@ -83,8 +83,8 @@
                                 'class' => "btn btn-danger",
                                 'onclick' => CHtml::ajax(array(
                                     'type' => 'POST',
-                                    'url' => CController::createUrl('ajaxHtmlRemoveProductDetail', array('id' => $registrationTransaction->header->id, 'index' => $i)),
-                                    'update' => '#detail-product',
+                                    'url' => CController::createUrl('ajaxHtmlRemoveServiceDetail', array('id' => $registrationTransaction->header->id, 'index' => $i)),
+                                    'update' => '#detail-service',
                                 )),
                             )); ?>
                         <?php endif; ?>

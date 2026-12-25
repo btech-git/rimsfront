@@ -49,6 +49,12 @@ class VehicleInspectionDetail extends CActiveRecord
 		// NOTE: you may need to adjust the relation name and the related
 		// class name for the relations automatically generated below.
 		return array(
+			'vehicleInspection' => array(self::BELONGS_TO, 'VehicleInspection', 'vehicle_inspection_id'),
+			'section' => array(self::BELONGS_TO, 'InspectionSection', 'section_id'),
+			'module' => array(self::BELONGS_TO, 'InspectionModule', 'module_id'),
+			'checklistType' => array(self::BELONGS_TO, 'InspectionChecklistType', 'checklist_type_id'),
+			'checklistModule' => array(self::BELONGS_TO, 'InspectionChecklistModule', 'checklist_module_id'),
+			'checklistModuleAfterService' => array(self::BELONGS_TO, 'InspectionChecklistModule', 'checklist_module_id_after_service'),
 		);
 	}
 

@@ -54,7 +54,7 @@ class SiteController extends Controller {
         }
 
         if (isset($_GET['Product'])) {
-            $vehicle->attributes = $_GET['Product'];
+            $product->attributes = $_GET['Product'];
         }
         
         if (isset($_GET['Service'])) {
@@ -62,7 +62,7 @@ class SiteController extends Controller {
         }
         
         if (isset($_GET['ResetFilter'])) {
-            $this->redirect(array('marketing'));
+            $this->redirect(array('index'));
         }
         
         $this->render('index', array(

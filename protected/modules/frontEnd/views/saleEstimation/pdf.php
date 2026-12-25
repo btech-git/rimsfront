@@ -200,7 +200,7 @@ function tanggal($date) {
                         <td style="font-weight: bold; text-align:right; font-size: 11px">Rp. <?php echo number_format($saleEstimationHeader->grand_total, 2, ',', '.') ?> &nbsp; </td>
                     </tr>
                     <tr>
-                        <td style="text-align: center"><?php echo CHtml::encode(CHtml::value($saleEstimationHeader, 'user.username')); ?></td>
+                        <td style="text-align: center"><?php echo CHtml::encode(CHtml::value($saleEstimationHeader, 'userIdCreated.username')); ?></td>
                         <td colspan="2">* Note: Jasa Perbaikan & Suku Cadang diluar Estimasi, akan diinformasikan lebih lanjut</td>
                     </tr>
                 </table>

@@ -41,7 +41,7 @@ $this->menu=array(
                 </tr>
                 <tr>
                     <th>Warna</th>
-                    <td><?php echo CHtml::encode(CHtml::value($vehicle, 'colors.name')); ?></td>
+                    <td><?php echo CHtml::encode(CHtml::value($vehicle, 'color.name')); ?></td>
                     <th>Tahun</th>
                     <td><?php echo CHtml::encode(CHtml::value($vehicle, 'year')); ?></td>
                 </tr>
